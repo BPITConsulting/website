@@ -57,7 +57,7 @@ if (Get-ManagementScope -Identity $scopeName -ErrorAction SilentlyContinue) {
 }
 
 # 3. Allow Mail.Send within that scope only (one assignment per app).
-$assignment = "Contact form Mail.Send - $primary - $appId"
+$assignment = "ContactForm-MailSend-$appId"   # max. 64 characters
 if (-not (Get-ManagementRoleAssignment -Identity $assignment -ErrorAction SilentlyContinue)) {
   New-ManagementRoleAssignment -Name $assignment -App $appId -Role 'Application Mail.Send' -CustomResourceScope $scopeName | Out-Null
 }
