@@ -58,13 +58,12 @@ the Azure CLI, Node.js and the Exchange Online module.
    alias) and `MAIL_TO=…` (default `hello@bpitconsulting.be`). At the end it
    prints the endpoint and the managed identity id.
 
-2. **Mail permission** (a new PowerShell session: type `pwsh`), as an Exchange administrator:
+2. **Mail permission** (PowerShell without profile: type `pwsh -NoProfile`), as an Exchange administrator:
    ```powershell
    ./setup-mail.ps1 -PrincipalId <object id> -AppId <app id> -Mailbox hello@bpitconsulting.be
    ```
-   Don't use Az cmdlets in the same session: the Az and Exchange modules load clashing
-   versions of `Microsoft.OData.Core`. If that error still appears, start `pwsh -NoProfile`
-   and add `-Device`.
+   The Cloud Shell profile loads the Az module, which clashes with the Exchange module
+   (`Microsoft.OData.Core`); hence `-NoProfile`. Add `-Device` if signing in fails.
    Add `-CreateSharedMailbox` if hello@ does not exist yet (a shared mailbox needs no
    licence). The check at the end must show `InScope: True`. It can take a few minutes
    (up to an hour) before sending works.
@@ -85,7 +84,7 @@ To update the code later, run `./deploy.sh` again.
 ### If RBAC for Applications refuses the managed identity
 
 Use an app registration instead: create one in Entra ID (no API permissions), a client
-secret, run `setup-mail.ps1` with its *enterprise application* object id, and add the app
+secret, run `setup-mail.ps1` with its app id and *enterprise application* object id, and add the app
 settings `GRAPH_TENANT_ID`, `GRAPH_CLIENT_ID` and `GRAPH_CLIENT_SECRET` to the Function
 App. `graph.js` uses those when they are set.
 

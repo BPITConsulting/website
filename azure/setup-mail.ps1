@@ -8,7 +8,8 @@
     ./setup-mail.ps1 -PrincipalId <principalId> -AppId <appId> -Mailbox hello@bpitconsulting.be
   deploy.sh prints both ids. The app id also comes from Bash:
     az ad sp show --id <principalId> --query appId -o tsv
-  If the module error persists: pwsh -NoProfile, then add -Device to sign in with a code.
+  In Cloud Shell, start it with: pwsh -NoProfile (the default profile loads Az, which
+  clashes with the Exchange module). Add -Device if signing in does not work.
   Add -CreateSharedMailbox to create the shared mailbox if it does not exist yet.
   Running it again is safe.
 #>
@@ -16,7 +17,7 @@ param(
   [Parameter(Mandatory)] [string] $PrincipalId,
   [Parameter(Mandatory)] [string] $AppId,
   [string] $Mailbox = 'hello@bpitconsulting.be',
-  [string] $DisplayName = 'func-bpitconsulting-contact',
+  [string] $DisplayName = 'Contact form bpitconsulting.be',
   [switch] $CreateSharedMailbox,
   [switch] $Device
 )
@@ -41,26 +42,28 @@ if ($primary -ne $Mailbox) {
   Write-Warning "$Mailbox is an alias of $primary. Set MAIL_FROM to $primary (deploy.sh: MAIL=$primary)."
 }
 
-# 1. Make the managed identity known to Exchange.
+# 1. Make the managed identity (or app registration) known to Exchange.
 if (-not (Get-ServicePrincipal -Identity $appId -ErrorAction SilentlyContinue)) {
-  New-ServicePrincipal -AppId $appId -ObjectId $PrincipalId -DisplayName $DisplayName | Out-Null
+  New-ServicePrincipal -AppId $appId -ObjectId $PrincipalId -DisplayName "$DisplayName ($appId)" | Out-Null
 }
 
 # 2. A scope that contains only this mailbox.
 $scopeName = "Contact form - $primary"
 $filter = "PrimarySmtpAddress -eq '$primary'"
 if (Get-ManagementScope -Identity $scopeName -ErrorAction SilentlyContinue) {
-  Set-ManagementScope -Identity $scopeName -RecipientRestrictionFilter $filter
+  Set-ManagementScope -Identity $scopeName -RecipientRestrictionFilter $filter -WarningAction SilentlyContinue
 } else {
   New-ManagementScope -Name $scopeName -RecipientRestrictionFilter $filter | Out-Null
 }
 
-# 3. Allow Mail.Send within that scope only.
-$assignment = "Contact form Mail.Send - $primary"
+# 3. Allow Mail.Send within that scope only (one assignment per app).
+$assignment = "Contact form Mail.Send - $primary - $appId"
 if (-not (Get-ManagementRoleAssignment -Identity $assignment -ErrorAction SilentlyContinue)) {
   New-ManagementRoleAssignment -Name $assignment -App $appId -Role 'Application Mail.Send' -CustomResourceScope $scopeName | Out-Null
 }
 
 Write-Host "`nCheck (InScope must be True for the mailbox, False for any other):"
-Test-ServicePrincipalAuthorization -Identity $appId -Resource $primary | Format-Table RoleName, GrantedPermissions, InScope
+$check = Test-ServicePrincipalAuthorization -Identity $appId -Resource $primary
+if (-not $check) { throw "No Mail.Send assignment found for app $appId." }
+$check | Format-Table RoleName, GrantedPermissions, InScope
 Write-Host "Permissions can take up to an hour to apply (usually a few minutes)."

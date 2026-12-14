@@ -50,7 +50,7 @@ Done.
   Endpoint:            $ENDPOINT
   Managed identity:    object id $PRINCIPAL, app id $APPID
 
-Next: allow the function to send from $MAIL_FROM (once), in a new Cloud Shell PowerShell session (type pwsh):
+Next: allow the function to send from $MAIL_FROM (once), in PowerShell without profile (type pwsh -NoProfile):
   ./setup-mail.ps1 -PrincipalId $PRINCIPAL -AppId $APPID -Mailbox $MAIL_FROM
 
 Then test it:
