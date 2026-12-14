@@ -9,6 +9,8 @@ string is written once per language with t("Nederlands", "English").
 from __future__ import annotations
 
 import datetime as _dt
+import functools
+import hashlib
 import html
 import json
 import os
@@ -56,6 +58,11 @@ def e(s: str) -> str:
     return html.escape(s, quote=True)
 
 
+@functools.cache
+def asset_hash(p: str) -> str:
+    return hashlib.sha256((ROOT / "assets" / p).read_bytes()).hexdigest()[:10]
+
+
 class Ctx:
     """Per-page rendering context: knows how to build relative URLs."""
 
@@ -66,7 +73,10 @@ class Ctx:
         self.prefix = "../" * self.depth
 
     def asset(self, p: str) -> str:
-        return f"{self.prefix}assets/{p}"
+        # Content-hash query string: browsers fetch the new file as soon as it changes.
+        if p.startswith("fonts/"):  # referenced verbatim from tokens.css; never changes
+            return f"{self.prefix}assets/{p}"
+        return f"{self.prefix}assets/{p}?v={asset_hash(p)}"
 
     def url(self, key: str, lang: str | None = None, anchor: str = "") -> str:
         lang = lang or self.lang
@@ -97,7 +107,7 @@ def logo(c: Ctx) -> str:
     def img(variant: str) -> str:
         return (f'<img class="logo logo--{variant}" src="{c.asset(f"img/logo{'-dark' if variant == 'dark' else ''}.png")}" '
                 f'srcset="{c.asset(f"img/logo{'-dark' if variant == 'dark' else ''}@2x.png")} 2x" '
-                f'alt="BP IT Consulting" width="256" height="256">')
+                f'alt="BP IT Consulting" width="72" height="72">')
     return img("light") + img("dark")
 
 
