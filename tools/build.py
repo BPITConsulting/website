@@ -16,7 +16,7 @@ import pathlib
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-from icons import LOGO_MARK, icon  # noqa: E402
+from icons import icon  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE_URL = "https://www.bpitconsulting.be"
@@ -92,6 +92,15 @@ def nav_items(c: Ctx) -> list[tuple[str, str]]:
     ]
 
 
+def logo(c: Ctx) -> str:
+    """The original BP IT Consulting logo; the dark variant has light lettering."""
+    def img(variant: str) -> str:
+        return (f'<img class="logo logo--{variant}" src="{c.asset(f"img/logo{'-dark' if variant == 'dark' else ''}.png")}" '
+                f'srcset="{c.asset(f"img/logo{'-dark' if variant == 'dark' else ''}@2x.png")} 2x" '
+                f'alt="BP IT Consulting" width="256" height="256">')
+    return img("light") + img("dark")
+
+
 def header(c: Ctx) -> str:
     links = "".join(
         f'<a class="nav-link" href="{c.url(k)}"{" aria-current=\"page\"" if k == c.key else ""}>{e(label)}</a>'
@@ -104,7 +113,7 @@ def header(c: Ctx) -> str:
 <header class="site-header">
   <div class="container">
     <a class="brand" href="{c.url('home')}" aria-label="BP IT Consulting, {t('naar de startpagina', 'home')}">
-      {LOGO_MARK}<span>BP IT Consulting<small>{t("Odoo-partner", "Odoo partner")}</small></span>
+      {logo(c)}
     </a>
     <nav class="nav" id="site-nav" aria-label="{t('Hoofdmenu', 'Main menu')}">
       {links}
@@ -133,7 +142,7 @@ def footer(c: Ctx) -> str:
   <div class="container">
     <div class="footer-grid">
       <div class="footer-about">
-        <a class="brand" href="{c.url('home')}">{LOGO_MARK}<span>BP IT Consulting<small>{t("Odoo-partner", "Odoo partner")}</small></span></a>
+        <a class="brand brand--footer" href="{c.url('home')}" aria-label="BP IT Consulting">{logo(c)}</a>
         <p>{t("Consultancy met toegevoegde waarde voor uw business, zodat u zich kan focussen op wat echt belangrijk is.",
               "Consultancy that adds real value to your business, so you can focus on what really matters.")}</p>
       </div>
@@ -250,7 +259,7 @@ def layout(c: Ctx, title: str, description: str, body: str) -> str:
 <meta property="og:description" content="{e(description)}">
 <meta property="og:image" content="{SITE_URL}/assets/img/logo-original.jpg">
 <meta property="og:locale" content="{'nl_BE' if c.lang == 'nl' else 'en_US'}">
-<link rel="icon" href="{c.asset('img/favicon.svg')}" type="image/svg+xml">
+<link rel="icon" href="{c.asset('img/favicon.png')}" type="image/png">
 <link rel="apple-touch-icon" href="{c.asset('img/apple-touch-icon.png')}">
 <link rel="preload" href="{c.asset('fonts/figtree-latin-wght-normal.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{c.asset('css/tokens.css')}">

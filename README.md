@@ -16,9 +16,10 @@ The BP IT Consulting website: a fast, static, bilingual (NL/EN) site hosted on G
 assets/css/tokens.css   design tokens (colours, spacing, radius, type, motion)
 assets/css/site.css     components & layout, using tokens only
 assets/js/site.js       theme toggle, mobile menu, scroll reveal, mailto forms
-assets/img, assets/fonts
+assets/img              original logo (light + dark-mode variant), photos, client logos
+assets/fonts
 tools/build.py          ALL page content (Dutch + English) and templates
-tools/icons.py          inline SVG icons and the logo mark
+tools/icons.py          inline SVG icons
 index.html, odoo/, …    generated Dutch pages
 en/…                    generated English pages
 ```

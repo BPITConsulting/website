@@ -55,14 +55,3 @@ def icon(name: str, cls: str = "") -> str:
     c = f' class="{cls}"' if cls else ""
     return (f'<svg{c} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
             f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{PATHS[name]}</svg>')
-
-
-# Brand mark: the orange BP disc, simplified for small sizes.
-LOGO_MARK = (
-    '<svg viewBox="0 0 40 40" aria-hidden="true">'
-    '<circle cx="21" cy="20" r="18" fill="#F4783A"/>'
-    '<path d="M10.5 8.5h7.2c4.1 0 6.6 2.1 6.6 5.3 0 2-1 3.5-2.7 4.3 2.3.7 3.7 2.5 3.7 4.9 0 3.6-2.8 5.9-7.2 5.9h-7.6Z'
-    'm4.3 3.6v4.8h2.8c1.6 0 2.5-.9 2.5-2.4s-.9-2.4-2.5-2.4Zm0 8.2v5.1h3.1c1.8 0 2.8-.9 2.8-2.6 0-1.6-1-2.5-2.8-2.5Z" fill="#FFFFFF"/>'
-    '<path d="M10.5 28.9h4.3v7.6a18 18 0 0 1-4.3-2.2Z" fill="#FFFFFF"/>'
-    '</svg>'
-)
