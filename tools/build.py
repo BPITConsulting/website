@@ -946,6 +946,64 @@ def page_contact(c: Ctx) -> str:
                   body)
 
 
+# Old Odoo URLs (from the old sitemap) → (page key, anchor). Generated for "/" and "/en/".
+OLD_URLS = {
+    "home": ("home", ""),
+    "portfolio": ("odoo", ""),
+    "about-us": ("about", ""),
+    "cv": ("about", ""),
+    "contactus": ("contact", ""),
+    "appointment": ("contact", ""),
+    "calendar": ("contact", ""),
+    "helpdesk": ("contact", ""),
+    "helpdesk/klantenservice-1": ("contact", ""),
+    "helpdesk/klantenservice-1/knowledgebase": ("faq", ""),
+    "3d-printing": ("print", ""),
+    "privacy": ("home", ""),
+    "terms": ("home", ""),
+    "website/info": ("home", ""),
+    "shop": ("home", ""),
+    "blog": ("monitoring", ""),
+    "blog/odoo-6": ("odoo", ""),
+    "blog/odoo-6/bp-it-consulting-is-een-odoo-learning-partner-9": ("about", ""),
+    "blog/scom-4": ("monitoring", ""),
+    "blog/scom-4/create-windows-service-monitors-5": ("monitoring", ""),
+    "blog/scom-4/file-count-management-pack-4": ("monitoring", ""),
+    "blog/scom-4/file-count-management-pack-updated-8": ("monitoring", ""),
+    "blog/scom-4/html-report-certificate-expiration-1": ("monitoring", ""),
+    "blog/scom-4/powershell-monitor-6": ("monitoring", ""),
+    "blog/scom-4/quick-tip-exchange-queue-length-monitor-2": ("monitoring", ""),
+    "blog/scom-4/servers-without-perf-data-7": ("monitoring", ""),
+    "blog/squaredup-5": ("monitoring", ""),
+    "blog/squaredup-5/visualize-windows-update-info-from-sccm-in-squared-up-3": ("monitoring", ""),
+}
+
+# Fallback for any other old URL, by prefix (checked in the 404 page).
+OLD_PREFIXES = [("blog/odoo", "odoo"), ("blog", "monitoring"), ("shop", "home"), ("helpdesk", "contact"),
+                ("appointment", "contact"), ("calendar", "contact"), ("web", "home")]
+
+
+def redirect_page(old: str, lang: str, key: str, anchor: str) -> str:
+    """A tiny page that forwards an old Odoo URL to its new home (meta refresh + JS)."""
+    depth = (old.count("/") + 1) + (1 if lang == "en" else 0)
+    target_rel = "../" * depth + PAGES[key][0 if lang == "nl" else 1] + (f"#{anchor}" if anchor else "")
+    target_abs = f"{SITE_URL}/{PAGES[key][0 if lang == 'nl' else 1]}"
+    label = "Deze pagina is verhuisd" if lang == "nl" else "This page has moved"
+    return f"""<!DOCTYPE html>
+<html lang="{'nl-BE' if lang == 'nl' else 'en'}">
+<head>
+<meta charset="utf-8">
+<title>{label} · BP IT Consulting</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="{target_abs}">
+<meta http-equiv="refresh" content="0; url={target_rel}">
+<script>location.replace({json.dumps(target_rel)} + location.search)</script>
+</head>
+<body><p>{label}: <a href="{target_rel}">{target_abs}</a></p></body>
+</html>
+"""
+
+
 def page_404(c: Ctx) -> str:
     # Served from any depth by GitHub Pages, so use absolute paths from the site root.
     # BASE_PATH is "/website/" on github.io and "/" on a custom domain (set by CI).
@@ -962,7 +1020,16 @@ def page_404(c: Ctx) -> str:
     </div>
   </div>
 </section>"""
-    return layout(c, t("Pagina niet gevonden", "Page not found"), t("Pagina niet gevonden", "Page not found"), body)
+    targets = {key: [PAGES[key][0], PAGES[key][1]] for _, key in OLD_PREFIXES}
+    script = f"""<script>(function(){{
+  var base={json.dumps(BASE_PATH)}, p=location.pathname;
+  if(p.indexOf(base)!==0)return; p=p.slice(base.length);
+  var en=p.indexOf("en/")===0; if(en)p=p.slice(3);
+  var rules={json.dumps(OLD_PREFIXES)}, t={json.dumps(targets)};
+  for(var i=0;i<rules.length;i++){{var r=rules[i][0];
+    if(p===r||p.indexOf(r+"/")===0||p.indexOf(r+"-")===0){{location.replace(base+t[rules[i][1]][en?1:0]);return;}}}}
+}})();</script>"""
+    return layout(c, t("Pagina niet gevonden", "Page not found"), t("Pagina niet gevonden", "Page not found"), script + body)
 
 
 import page_monitoring  # noqa: E402
@@ -998,6 +1065,15 @@ def main() -> None:
             urls.append(c.abs_url(key, lang))
     LANG = "nl"
     write("404.html", page_404(Ctx("404", "nl")))
+
+    # Redirects from the old Odoo website, without overwriting a real page.
+    real = {v for pair in PAGES.values() for v in pair}
+    for old, (key, anchor) in OLD_URLS.items():
+        for lang in ("nl", "en"):
+            rel = (f"en/{old}/" if lang == "en" else f"{old}/")
+            if rel in real:
+                continue
+            write(f"{rel}index.html", redirect_page(old, lang, key, anchor))
 
     sitemap = "".join(f"<url><loc>{u}</loc></url>" for u in urls)
     write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sitemap}</urlset>\n')

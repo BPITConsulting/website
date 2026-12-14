@@ -51,7 +51,14 @@
   </div>
 </header>
 <main id="main">
-
+<script>(function(){
+  var base="/", p=location.pathname;
+  if(p.indexOf(base)!==0)return; p=p.slice(base.length);
+  var en=p.indexOf("en/")===0; if(en)p=p.slice(3);
+  var rules=[["blog/odoo", "odoo"], ["blog", "monitoring"], ["shop", "home"], ["helpdesk", "contact"], ["appointment", "contact"], ["calendar", "contact"], ["web", "home"]], t={"odoo": ["odoo/", "en/odoo/"], "monitoring": ["monitoring/", "en/monitoring/"], "home": ["", "en/"], "contact": ["contact/", "en/contact/"]};
+  for(var i=0;i<rules.length;i++){var r=rules[i][0];
+    if(p===r||p.indexOf(r+"/")===0||p.indexOf(r+"-")===0){location.replace(base+t[rules[i][1]][en?1:0]);return;}}
+})();</script>
 <section class="page-header" style="padding-block: var(--space-section)">
   <div class="container">
     <span class="eyebrow">404</span>
