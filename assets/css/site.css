@@ -477,3 +477,16 @@ fieldset.field { border: 0; padding: 0; }
 .callout--accent { background: var(--color-accent-muted); }
 .callout--accent .icon-tile { color: var(--color-text-accent); }
 .callout--accent p { color: var(--color-text-primary); }
+
+/* ---- Monitoring page ---------------------------------------------------- */
+.status--warning { color: var(--color-text-warning); }
+.price { gap: var(--spacing-2); }
+.price .tag { align-self: flex-start; }
+.price-amount { color: var(--color-text-primary) !important; margin-top: var(--spacing-2); }
+.price-amount b { font-size: var(--font-size-2xl); font-weight: var(--font-weight-semibold); letter-spacing: -0.02em; }
+.price-amount span { font-size: var(--font-size-sm); color: var(--color-text-secondary); }
+.numbered { padding-left: var(--spacing-5); display: grid; gap: var(--spacing-2); color: var(--color-text-secondary); }
+.numbered li::marker { color: var(--color-text-accent); font-weight: var(--font-weight-semibold); }
+.callout h3 { font-size: var(--font-size-base); margin-bottom: var(--spacing-1); }
+@media (min-width: 48rem) { .rows--compact .row { grid-template-columns: 9rem 1fr auto; } }
+@media (min-width: 60rem) { .split > .rows--compact .row, .split .rows--compact .row { grid-template-columns: 8rem 1fr auto; gap: var(--spacing-1) var(--spacing-5); } }

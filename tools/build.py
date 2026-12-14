@@ -42,6 +42,7 @@ COMPANY = {
 PAGES = {
     "home": ("", "en/"),
     "odoo": ("odoo/", "en/odoo/"),
+    "monitoring": ("monitoring/", "en/monitoring/"),
     "print": ("3d-printen/", "en/3d-printing/"),
     "faq": ("faq/", "en/faq/"),
     "about": ("over-ons/", "en/about/"),
@@ -96,6 +97,7 @@ class Ctx:
 def nav_items(c: Ctx) -> list[tuple[str, str]]:
     return [
         ("odoo", "Odoo"),
+        ("monitoring", "Monitoring"),
         ("print", t("3D-printen", "3D printing")),
         ("faq", "FAQ"),
         ("about", t("Over ons", "About")),
@@ -161,6 +163,8 @@ def footer(c: Ctx) -> str:
         <h2>{t("Diensten", "Services")}</h2>
         <ul>
           <li><a href="{c.url('odoo')}">{t("Odoo-implementatie", "Odoo implementation")}</a></li>
+          <li><a href="{c.url('monitoring')}">{t("Monitoring met SCOM", "Monitoring with SCOM")}</a></li>
+          <li><a href="{c.url('monitoring', anchor='vmware')}">{t("VMware-management pack", "VMware management pack")}</a></li>
           <li><a href="{c.url('odoo', anchor='hosting')}">{t("Hosting & licenties", "Hosting & licences")}</a></li>
           <li><a href="{c.url('faq', anchor='support')}">{t("Support & SLA", "Support & SLA")}</a></li>
           <li><a href="{c.url('print')}">{t("3D-printen", "3D printing")}</a></li>
@@ -383,6 +387,10 @@ def page_home(c: Ctx) -> str:
          t("Eén geïntegreerd platform voor verkoop, boekhouding, voorraad, projecten en meer, op maat ingericht.",
            "One integrated platform for sales, accounting, inventory, projects and more, set up to fit."),
          c.url("odoo")),
+        ("server", t("Monitoring met SCOM", "Monitoring with SCOM"),
+         t("SCOM-implementatie en -optimalisatie, maatwerk management packs, SquaredUp-dashboards en ons eigen VMware-management pack.",
+           "SCOM implementation and optimisation, custom management packs, SquaredUp dashboards and our own VMware management pack."),
+         c.url("monitoring")),
         ("life-buoy", t("Support & SLA", "Support & SLA"),
          t("Supportabonnementen met duidelijke reactie- en oplostijden, opgevolgd in Odoo Helpdesk.",
            "Support subscriptions with clear response and resolution times, tracked in Odoo Helpdesk."),
@@ -775,6 +783,14 @@ def page_faq(c: Ctx) -> str:
              t("<p>Met een supportabonnement met SLA-afspraken: duidelijke reactie- en oplostijden, opgevolgd in Odoo Helpdesk met dashboards en waarschuwingen.</p>",
                "<p>Through a support subscription with SLA agreements: clear response and resolution times, tracked in Odoo Helpdesk with dashboards and alerts.</p>")),
         ]),
+        ("monitoring", "Monitoring", [
+            ("scom-versions", t("Met welke SCOM-versies werken jullie?", "Which SCOM versions do you work with?"),
+             t("<p>Met alle recente versies, van SCOM 2012 tot 2025. We migreren ook bestaande omgevingen naar SCOM 2022 of 2025.</p>",
+               "<p>All recent versions, from SCOM 2012 to 2025. We also migrate existing environments to SCOM 2022 or 2025.</p>")),
+            ("vmware-mp", t("Hoe test ik het VMware-management pack?", "How do I try the VMware management pack?"),
+             t("<p>Download de laatste release op GitHub, importeer de management packs en vraag een gratis proeflicentie van 30 dagen aan. Alle info staat op de <a href=\"../monitoring/#vmware\">monitoringpagina</a>.</p>",
+               "<p>Download the latest release on GitHub, import the management packs and request a free 30-day trial licence. Everything is on the <a href=\"../monitoring/#vmware\">monitoring page</a>.</p>")),
+        ]),
         ("print", t("3D-printen", "3D printing"), [
             ("files", t("Welke bestanden kan ik aanleveren?", "Which files can I send?"),
              t("<p>STL- of 3MF-bestanden. U ontvangt binnen 24 uur een offerte, verzending inbegrepen.</p>",
@@ -815,7 +831,8 @@ def page_about(c: Ctx) -> str:
     facts = [
         (t("Rol", "Role"), t("Zaakvoerder & consultant", "Managing director & consultant")),
         (t("Ervaring", "Experience"), t("15 jaar in het Microsoft-ecosysteem", "15 years in the Microsoft ecosystem")),
-        (t("Specialisatie", "Specialism"), t("Odoo, infrastructuur, processen", "Odoo, infrastructure, processes")),
+        (t("Specialisatie", "Specialism"), t("Odoo, SCOM-monitoring, infrastructuur", "Odoo, SCOM monitoring, infrastructure")),
+        (t("Certificaten", "Certifications"), "MCSE Cloud Platform & Infrastructure, ITIL v3"),
         (t("Regio", "Region"), t("Wevelgem · heel België", "Wevelgem · all of Belgium")),
         (t("Talen", "Languages"), t("Nederlands, Engels", "Dutch, English")),
     ]
@@ -941,9 +958,14 @@ def page_404(c: Ctx) -> str:
     return layout(c, t("Pagina niet gevonden", "Page not found"), t("Pagina niet gevonden", "Page not found"), body)
 
 
+import page_monitoring  # noqa: E402
+
+page_monitoring.b = sys.modules[__name__]
+
 RENDERERS = {
     "home": page_home,
     "odoo": page_odoo,
+    "monitoring": page_monitoring.page_monitoring,
     "print": page_print,
     "faq": page_faq,
     "about": page_about,
