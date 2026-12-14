@@ -185,6 +185,7 @@ def footer(c: Ctx) -> str:
         <h2>Contact</h2>
         <ul>
           <li><a href="mailto:{COMPANY['email']}">{COMPANY['email']}</a></li>
+          <li><a href="tel:{COMPANY['phone_raw']}">{COMPANY['phone']}</a></li>
           <li><a href="{COMPANY['maps']}" rel="noopener" target="_blank">{COMPANY['street']}<br>{COMPANY['postal']} {COMPANY['city']}</a></li>
           <li><span class="text-secondary">{t("BTW", "VAT")} {COMPANY['vat']}</span></li>
         </ul>
