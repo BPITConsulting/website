@@ -46,6 +46,23 @@ def page_monitoring(c: b.Ctx) -> str:
         for i, (ic, a, d) in enumerate(services)
     )
 
+    health_items = [
+        t("Management servers, databases en de datawarehouse: grootte, groei en opkuis", "Management servers, databases and the data warehouse: size, growth and grooming"),
+        t("Agents: grijze en niet-beheerde agents, versies en load balancing", "Agents: grey and unmanaged agents, versions and load balancing"),
+        t("Management packs: verouderde, overbodige en ontbrekende packs, overrides", "Management packs: outdated, unnecessary and missing packs, overrides"),
+        t("Alerting: de luidste regels en monitors, ruis en wat niemand opvolgt", "Alerting: the noisiest rules and monitors, noise and what nobody follows up"),
+        t("Notificaties, Run As-accounts, back-up en updatestatus", "Notifications, Run As accounts, backup and update level"),
+    ]
+    health = "".join(f"<li>{icon('check-circle')}<span>{x}</span></li>" for x in health_items)
+    migration_items = [
+        t("Inventaris van management packs, overrides en maatwerk, en opkuis vooraf", "Inventory of management packs, overrides and custom work, and clean-up first"),
+        t("Keuze tussen een in-place upgrade en een nieuwe omgeving naast de oude", "Choosing between an in-place upgrade and a new environment side by side"),
+        t("Agents tijdelijk naar beide omgevingen laten rapporteren: geen blinde vlekken", "Agents reporting to both environments for a while: no blind spots"),
+        t("Dashboards (SquaredUp) en koppelingen zoals TOPdesk mee overzetten", "Moving dashboards (SquaredUp) and integrations such as TOPdesk along"),
+        t("Uitfaseren van de oude omgeving en overdracht aan uw team", "Decommissioning the old environment and handover to your team"),
+    ]
+    migration = "".join(f"<li>{icon('check-circle')}<span>{x}</span></li>" for x in migration_items)
+
     features = [
         (t("Inventaris", "Inventory"),
          t("vCenter, datacenters, clusters, ESXi-hosts, datastores en virtuele machines, met hun onderlinge relaties, in SCOM-views en diagrammen.",
@@ -117,7 +134,7 @@ def page_monitoring(c: b.Ctx) -> str:
                          "For more than 15 years I have been building, optimising and migrating SCOM environments, from SMEs to enterprises. With custom management packs and clear dashboards, monitoring becomes a tool instead of a stream of noise.")}</p>
       <div class="cluster">
         <a class="btn btn--primary" href="#vmware">{t("Ontdek het VMware-management pack", "Discover the VMware management pack")} {icon('arrow-right', 'arrow')}</a>
-        <a class="btn btn--secondary" href="{c.url('contact')}">{t("Plan een health check", "Book a health check")}</a>
+        <a class="btn btn--secondary" href="#health-check">{t("Plan een health check", "Book a health check")}</a>
       </div>
     </div>
     <div class="board" aria-hidden="true">
@@ -145,6 +162,38 @@ def page_monitoring(c: b.Ctx) -> str:
       <h2 id="services-title">{t("SCOM-expertise, van opzet tot dagelijkse werking", "SCOM expertise, from set-up to daily operation")}</h2>
     </div>
     <div class="grid">{service_cards}</div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="offers-title">
+  <div class="container stack" style="--stack-gap: var(--spacing-8)">
+    <div class="section-head" style="margin-bottom: 0">
+      <span class="eyebrow">{t("Aanbod", "Offers")}</span>
+      <h2 id="offers-title">{t("Health check of migratie: een duidelijk afgebakende opdracht", "Health check or migration: a clearly scoped assignment")}</h2>
+      <p class="lead">{t("De twee vragen die ik het vaakst krijg. Na een kort intakegesprek krijgt u een voorstel met een vaste prijs.",
+                         "The two questions I get most often. After a short intake call you get a proposal at a fixed price.")}</p>
+    </div>
+    <div class="grid" style="--min-child: 22rem">
+      <article class="card" id="health-check" data-reveal>
+        <span class="icon-tile">{icon('shield')}</span>
+        <h3>{t("SCOM health check", "SCOM health check")}</h3>
+        <p>{t("Een grondige doorlichting van uw bestaande omgeving, met een rapport dat zegt wat goed zit, wat beter kan en waar u eerst aan begint.",
+              "A thorough review of your existing environment, with a report that says what is fine, what can be better and where to start.")}</p>
+        <ul class="checklist">{health}</ul>
+        <p class="supporting">{t("Resultaat: een rapport met bevindingen en prioriteiten, een bespreking ervan, en op vraag de uitvoering van de verbeteringen.",
+                                  "Result: a report with findings and priorities, a walkthrough, and on request the implementation of the improvements.")}</p>
+      </article>
+      <article class="card" id="migratie" data-reveal style="--reveal-delay: 80ms">
+        <span class="icon-tile">{icon('layers')}</span>
+        <h3>{t("Migratie naar SCOM 2022 of 2025", "Migration to SCOM 2022 or 2025")}</h3>
+        <p>{t("SCOM 2019 krijgt geen nieuwe functies meer. Ik breng uw omgeving naar een nieuwe versie, en ruim meteen op wat niet meer nodig is.",
+              "SCOM 2019 no longer gets new features. I move your environment to a newer version, and clean up what is no longer needed along the way.")}</p>
+        <ul class="checklist">{migration}</ul>
+        <p class="supporting">{t("Ervaring: migratie van SCOM 2019 naar 2022 bij een vakbond, en de voorbereiding ervan bij een internationale retailgroep.",
+                                  "Experience: migration from SCOM 2019 to 2022 at a trade union, and preparing it at an international retail group.")}</p>
+      </article>
+    </div>
+    <div><a class="btn btn--primary" href="{c.url('contact')}">{t("Vraag een voorstel aan", "Ask for a proposal")} {icon('arrow-right', 'arrow')}</a></div>
   </div>
 </section>
 

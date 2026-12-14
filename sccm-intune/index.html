@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="nl-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Endpointbeheer met SCCM en Intune · BP IT Consulting</title>
+<meta name="description" content="Microsoft Configuration Manager (SCCM) en Intune: uitrol van Windows, updatebeheer, softwaredistributie, Windows 11-migraties en rapportering. Plus PKI, Windows Server en DPM.">
+<meta name="theme-color" content="#F6F5F3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141518" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://www.bpitconsulting.be/sccm-intune/"><link rel="alternate" hreflang="nl-BE" href="https://www.bpitconsulting.be/sccm-intune/"><link rel="alternate" hreflang="en" href="https://www.bpitconsulting.be/en/sccm-intune/"><link rel="alternate" hreflang="x-default" href="https://www.bpitconsulting.be/sccm-intune/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BP IT Consulting">
+<meta property="og:title" content="Endpointbeheer met SCCM en Intune · BP IT Consulting">
+<meta property="og:description" content="Microsoft Configuration Manager (SCCM) en Intune: uitrol van Windows, updatebeheer, softwaredistributie, Windows 11-migraties en rapportering. Plus PKI, Windows Server en DPM.">
+<meta property="og:image" content="https://www.bpitconsulting.be/assets/img/logo-original.jpg">
+<meta property="og:locale" content="nl_BE">
+
+<link rel="icon" href="../assets/img/favicon.png?v=6faf3733d2" type="image/png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png?v=efde02ba84">
+<link rel="preload" href="../assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/tokens.css?v=b96d9814a2">
+<link rel="stylesheet" href="../assets/css/site.css?v=7c5c3b8ade">
+<script>try{var m=localStorage.getItem("bpit-theme");if(m)document.documentElement.dataset.theme=m}catch(_){}</script>
+<script src="../assets/js/site.js?v=fe37813b8d" defer></script>
+
+</head>
+<body>
+
+<a class="skip-link" href="#main">Ga naar de inhoud</a>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="../" aria-label="BP IT Consulting, naar de startpagina">
+      <img class="logo logo--light" src="../assets/img/logo.png?v=0cbea13b97" srcset="../assets/img/logo@2x.png?v=12639f55d5 2x" alt="BP IT Consulting" width="72" height="72"><img class="logo logo--dark" src="../assets/img/logo-dark.png?v=3818010cc6" srcset="../assets/img/logo-dark@2x.png?v=0dacbcd407 2x" alt="BP IT Consulting" width="72" height="72">
+    </a>
+    <nav class="nav" id="site-nav" aria-label="Hoofdmenu">
+      <a class="nav-link" href="../odoo/">Odoo</a><a class="nav-link" href="../monitoring/">Monitoring</a><a class="nav-link" href="../sccm-intune/" aria-current="page">SCCM &amp; Intune</a><a class="nav-link" href="../3d-printen/">3D-printen</a><a class="nav-link" href="../blog/">Blog</a><a class="nav-link" href="../faq/">FAQ</a><a class="nav-link" href="../over-ons/">Over ons</a><a class="nav-link" href="../contact/">Contact</a>
+      <a class="btn btn--primary nav-cta" href="../contact/">Plan een kennismaking</a>
+    </nav>
+    <div class="header-actions">
+      <a class="lang-switch" href="../en/sccm-intune/" hreflang="en" lang="en"
+         aria-label="Read this page in English">EN</a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false"
+        data-label-dark="Donkere modus inschakelen"
+        data-label-light="Lichte modus inschakelen"
+        aria-label="Kleurmodus wisselen">
+        <span class="theme-icon-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span><span class="theme-icon-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-14.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>
+      </button>
+      <button class="icon-btn menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-nav"
+        aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <a class="btn btn--primary btn--sm header-cta" href="../contact/">Plan een kennismaking</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<section class="hero">
+  <div class="container split">
+    <div class="hero-copy">
+      <span class="eyebrow">Endpointbeheer · Configuration Manager & Intune</span>
+      <h1 class="display">Elke pc, laptop en kassa <em>up-to-date en onder controle.</em></h1>
+      <p class="lead">Al meer dan 15 jaar richt ik Microsoft Configuration Manager (SCCM) in: Windows uitrollen, updates en software verdelen, en rapporteren, van enkele tientallen tot duizenden toestellen. Vandaag ook met Intune, vanuit de cloud.</p>
+      <div class="cluster">
+        <a class="btn btn--primary" href="../contact/">Plan een kennismaking <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        <a class="btn btn--secondary" href="#diensten">Bekijk de diensten</a>
+      </div>
+    </div>
+    <div class="board" aria-hidden="true">
+      <div class="board-inner">
+        <div class="board-head"><strong>Uitrol · deze week</strong><span class="tag">Configuration Manager</span></div>
+        <div class="board-rows">
+          <div class="board-row"><span class="app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><span><b>Windows 11 24H2</b><small>Kassa's, golf 2</small></span><span class="status status--progress">92 %</span></div>
+          <div class="board-row"><span class="app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg></span><span><b>Updates december</b><small>Servers, onderhoudsvenster zondag</small></span><span class="status status--live">Conform</span></div>
+          <div class="board-row"><span class="app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg></span><span><b>Microsoft 365 Apps</b><small>Back-office-pc's</small></span><span class="status status--live">Geïnstalleerd</span></div>
+          <div class="board-row"><span class="app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3"/></svg></span><span><b>Clientcertificaten</b><small>3 toestellen zonder geldig certificaat</small></span><span class="status status--warning">Actie</span></div>
+        </div>
+        <div class="board-stats">
+          <div class="stat"><b>2.000+</b><span>endpoints per omgeving</span></div>
+          <div class="stat"><b>15+</b><span>jaar ervaring</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--muted" aria-labelledby="diensten">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Diensten</span>
+      <h2 id="diensten">Alles rond het beheer van uw toestellen</h2>
+    </div>
+    <div class="grid"><article class="card" data-reveal style="--reveal-delay:0ms"><span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><h3>Uitrol van besturingssystemen</h3><p>Eén gestandaardiseerde Windows-installatie per toesteltype, automatisch uitgerold via het netwerk: voor kantoor-pc's, laptops en ook kassasystemen.</p></article><article class="card" data-reveal style="--reveal-delay:80ms"><span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg></span><h3>Updatebeheer</h3><p>Doordachte updateflows voor clients en servers, met test- en productiegroepen en onderhoudsvensters, zodat updates tijdig én zonder verrassingen landen.</p></article><article class="card" data-reveal style="--reveal-delay:160ms"><span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg></span><h3>Softwaredistributie</h3><p>Applicaties verpakken en verdelen, verplicht of via Software Center, met opvolging van wat waar geïnstalleerd is.</p></article><article class="card" data-reveal style="--reveal-delay:0ms"><span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg></span><h3>Windows-migraties</h3><p>Gestructureerde overstap naar een nieuwe Windows-versie: aanpak, pilot, uitrol in golven en opvolging tot het laatste toestel.</p></article><article class="card" data-reveal style="--reveal-delay:80ms"><span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg></span><h3>Intune & co-management</h3><p>Toestellen beheren vanuit de cloud met Microsoft Intune, alleen of samen met Configuration Manager, voor wie hybride of volledig cloud wil werken.</p></article><article class="card" data-reveal style="--reveal-delay:160ms"><span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg></span><h3>Rapportering & compliance</h3><p>Rapporten en dashboards over updatestatus, software en hardware, zodat u op elk moment weet hoe uw toestellen ervoor staan.</p></article></div>
+    <div class="callout callout--accent" data-reveal style="margin-top: var(--spacing-8)">
+      <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+      <div><h3>Nog Windows 10-toestellen in gebruik?</h3>
+      <p>Sinds 14 oktober 2025 krijgt Windows 10 geen gratis beveiligingsupdates meer. Met Configuration Manager of Intune brengt u alle toestellen gecontroleerd naar Windows 11, en ziet u meteen welke hardware dat niet aankan.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="infra-title">
+  <div class="container split">
+    <div class="stack">
+      <span class="eyebrow">Infrastructuur</span>
+      <h2 id="infra-title">En alles wat erbij hoort</h2>
+      <p class="text-secondary">Endpointbeheer staat niet los van de rest van uw Microsoft-omgeving. Ook die onderdelen zet ik op en onderhoud ik.</p>
+    </div>
+    <div class="rows rows--compact"><div class="row"><h3>Interne PKI</h3><p>Een eigen certificaatautoriteit (Active Directory Certificate Services) voor HTTPS-communicatie in Configuration Manager, servers en interne toepassingen.</p></div><div class="row"><h3>Windows Server & Active Directory</h3><p>Group Policy, WSUS en WDS, en het uitrollen van nieuwe virtuele servers.</p></div><div class="row"><h3>Back-up met DPM</h3><p>Opzet en onderhoud van System Center Data Protection Manager, zodat herstel betrouwbaar werkt.</p></div><div class="row"><h3>Automatisatie</h3><p>PowerShell en MDT om terugkerend werk te automatiseren.</p></div><div class="row"><h3>Monitoring</h3><p>Wie SCCM heeft, heeft vaak ook SCOM. Alles over monitoring vindt u op de <a href="../monitoring/">monitoringpagina</a>.</p></div></div>
+  </div>
+</section>
+
+<section class="section section--muted" aria-labelledby="approach-title">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Aanpak</span>
+      <h2 id="approach-title">Van analyse tot nazorg</h2>
+      <p class="lead">Voor een nieuwe omgeving, een migratie of een health check van wat er al staat.</p>
+    </div>
+    <div class="steps"><div class="step" data-reveal style="--reveal-delay:0ms"><h3>Analyse</h3><p>Uw toestellen, netwerk, locaties en noden in kaart: wat moet beheerd worden, en hoe streng?</p></div><div class="step" data-reveal style="--reveal-delay:80ms"><h3>Ontwerp</h3><p>Architectuur, collecties, updateflows en de keuze tussen Configuration Manager, Intune of beide.</p></div><div class="step" data-reveal style="--reveal-delay:160ms"><h3>Opbouw & pilot</h3><p>Inrichting en een test op een kleine groep toestellen, voor de echte uitrol start.</p></div><div class="step" data-reveal style="--reveal-delay:240ms"><h3>Uitrol</h3><p>Gefaseerd, in golven, met opvolging van elk toestel dat niet meteen meewil.</p></div><div class="step" data-reveal style="--reveal-delay:320ms"><h3>Overdracht & nazorg</h3><p>Documentatie, kennisoverdracht aan uw team en ondersteuning wanneer u ze nodig hebt.</p></div></div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="experience-title">
+  <div class="container split">
+    <div class="stack">
+      <span class="eyebrow">Ervaring</span>
+      <h2 id="experience-title">Endpointbeheer in de praktijk</h2>
+      <p class="text-secondary">Een selectie van opdrachten rond Configuration Manager.</p>
+      <div class="cluster" style="--cluster-gap: var(--spacing-2)"><span class="tag">Configuration Manager (SCCM / MECM)</span><span class="tag">Intune</span><span class="tag">Windows 10 / 11</span><span class="tag">Windows Server</span><span class="tag">Active Directory</span><span class="tag">Group Policy</span><span class="tag">WSUS</span><span class="tag">WDS</span><span class="tag">MDT</span><span class="tag">AD CS (PKI)</span><span class="tag">DPM</span><span class="tag">PowerShell</span><span class="tag">Azure</span></div>
+      <div class="cluster" style="--cluster-gap: var(--spacing-2)">
+        <a class="btn btn--secondary btn--sm" href="../assets/docs/cv-bert-pinoy.pdf?v=3326478a93" download="CV Bert Pinoy.pdf" type="application/pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg> Download mijn cv</a>
+        <a class="btn btn--secondary btn--sm" href="https://www.linkedin.com/in/pinoyb/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6Z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg> LinkedIn</a>
+      </div>
+    </div>
+    <div class="rows rows--compact"><div class="row"><h3>Retailketen</h3><p>Volledige Configuration Manager-omgeving opgezet: uitrol van Windows op back-office-pc's en kassasystemen, updateflows voor clients en servers, softwaredistributie en rapportering, plus een interne PKI.</p><span class="tag">Sinds 2024</span></div><div class="row"><h3>Internationale retailgroep</h3><p>Ondersteuning van het interne team rond SCCM, naast SCOM en SquaredUp.</p><span class="tag">Sinds 2021</span></div><div class="row"><h3>Diverse klanten</h3><p>Consultancy rond SCCM: health checks, verbetering van bestaande omgevingen en opzet van nieuwe.</p><span class="tag">Sinds 2019</span></div><div class="row"><h3>RealDolmen</h3><p>SCCM-implementaties met nazorg en 3e-lijnsupport voor omgevingen tot 2.000+ endpoints, uitrol van Windows 7 en Office 2010, en de aanpak, presales en workshops voor Windows 10-migraties.</p><span class="tag">2010 – 2019</span></div></div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="blog-title">
+  <div class="container stack" style="--stack-gap: var(--spacing-6)">
+    <div class="section-head" style="margin-bottom: 0">
+      <span class="eyebrow">Blog</span>
+      <h2 id="blog-title">Van de blog</h2>
+    </div>
+    <div class="post-list"><a class="post-row" href="../blog/squaredup-5/visualize-windows-update-info-from-sccm-in-squared-up-3/"><span class="post-row__meta"><span class="tag">SquaredUp</span><span class="tag" title="Artikel in het Engels">EN</span></span><span class="post-row__text"><b lang="en">Visualize Windows Update info (from SCCM) in Squared Up</b><span lang="en">Today I want to show you guys a nice example of how we can use custom scripts to visualise data coming from SCCM in Squared Up dashboards on top of a SCOM platform. And…</span></span><span class="post-row__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a></div>
+    <div><a class="btn btn--secondary" href="../blog/">Alle artikels <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="cta-title">
+  <div class="container">
+    <div class="cta-band" data-reveal>
+      <h2 id="cta-title">Klaar om uw processen te vereenvoudigen?</h2>
+      <p>Vertel ons waar het vandaag knelt. We bekijken samen waar de grootste winst zit, vrijblijvend.</p>
+      <div class="cluster">
+        <a class="btn btn--primary" href="../contact/">Plan een kennismaking <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        <a class="btn btn--secondary" href="mailto:hello@bpitconsulting.be"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> hello@bpitconsulting.be</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand brand--footer" href="../" aria-label="BP IT Consulting"><img class="logo logo--light" src="../assets/img/logo.png?v=0cbea13b97" srcset="../assets/img/logo@2x.png?v=12639f55d5 2x" alt="BP IT Consulting" width="72" height="72"><img class="logo logo--dark" src="../assets/img/logo-dark.png?v=3818010cc6" srcset="../assets/img/logo-dark@2x.png?v=0dacbcd407 2x" alt="BP IT Consulting" width="72" height="72"></a>
+        <p>Consultancy met toegevoegde waarde voor uw business, zodat u zich kan focussen op wat echt belangrijk is.</p>
+      </div>
+      <div>
+        <h2>Diensten</h2>
+        <ul>
+          <li><a href="../odoo/">Odoo-implementatie</a></li>
+          <li><a href="../monitoring/">Monitoring met SCOM</a></li>
+          <li><a href="../sccm-intune/">Endpointbeheer (SCCM & Intune)</a></li>
+          <li><a href="../monitoring/#vmware">VMware-management pack</a></li>
+          <li><a href="../odoo/#hosting">Hosting & licenties</a></li>
+          <li><a href="../faq/#support">Support & SLA</a></li>
+          <li><a href="../3d-printen/">3D-printen</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Bedrijf</h2>
+        <ul>
+          <li><a href="../over-ons/">Over ons</a></li>
+          <li><a href="../odoo/#cases">Klanten</a></li>
+          <li><a href="../blog/">Blog</a></li>
+          <li><a href="../faq/">FAQ</a></li>
+          <li><a href="../contact/">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="mailto:hello@bpitconsulting.be">hello@bpitconsulting.be</a></li>
+          <li><a href="tel:+32491621266">+32 491 62 12 66</a></li>
+          <li><a href="https://www.openstreetmap.org/search?query=Menenstraat%20413%2C%208560%20Wevelgem" rel="noopener" target="_blank">Menenstraat 413<br>8560 Wevelgem</a></li>
+          <li><span class="text-secondary">BTW BE0731.635.861</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 BP IT Consulting</span>
+      <span>Deze website gebruikt geen cookies en geen trackers.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

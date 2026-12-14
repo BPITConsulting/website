@@ -203,7 +203,9 @@ p { text-wrap: pretty; }
   .nav .nav-cta { display: flex; margin-top: var(--spacing-3); }
   .header-actions { margin-left: auto; }
 }
-@media (min-width: 64rem) { .nav .nav-cta { display: none; } }
+@media (min-width: 64rem) { .nav .nav-cta { display: none; } .nav a.nav-link { white-space: nowrap; } }
+/* 8 menu items: between 64rem and 80rem the header button makes room ("Contact" stays in the menu). */
+@media (min-width: 64rem) and (max-width: 79.99rem) { .header-cta { display: none; } }
 
 /* ---- Hero -------------------------------------------------------------- */
 .hero { padding-block: var(--spacing-16) var(--space-section); overflow: hidden; }

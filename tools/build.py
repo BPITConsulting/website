@@ -47,6 +47,7 @@ PAGES = {
     "home": ("", "en/"),
     "odoo": ("odoo/", "en/odoo/"),
     "monitoring": ("monitoring/", "en/monitoring/"),
+    "sccm": ("sccm-intune/", "en/sccm-intune/"),
     "print": ("3d-printen/", "en/3d-printing/"),
     "faq": ("faq/", "en/faq/"),
     "about": ("over-ons/", "en/about/"),
@@ -103,6 +104,7 @@ def nav_items(c: Ctx) -> list[tuple[str, str]]:
     return [
         ("odoo", "Odoo"),
         ("monitoring", "Monitoring"),
+        ("sccm", "SCCM & Intune"),
         ("print", t("3D-printen", "3D printing")),
         ("blog", "Blog"),
         ("faq", "FAQ"),
@@ -170,6 +172,7 @@ def footer(c: Ctx) -> str:
         <ul>
           <li><a href="{c.url('odoo')}">{t("Odoo-implementatie", "Odoo implementation")}</a></li>
           <li><a href="{c.url('monitoring')}">{t("Monitoring met SCOM", "Monitoring with SCOM")}</a></li>
+          <li><a href="{c.url('sccm')}">{t("Endpointbeheer (SCCM & Intune)", "Endpoint management (SCCM & Intune)")}</a></li>
           <li><a href="{c.url('monitoring', anchor='vmware')}">{t("VMware-management pack", "VMware management pack")}</a></li>
           <li><a href="{c.url('odoo', anchor='hosting')}">{t("Hosting & licenties", "Hosting & licences")}</a></li>
           <li><a href="{c.url('faq', anchor='support')}">{t("Support & SLA", "Support & SLA")}</a></li>
@@ -402,6 +405,14 @@ def page_home(c: Ctx) -> str:
          t("SCOM-implementatie en -optimalisatie, maatwerk management packs, SquaredUp-dashboards en ons eigen VMware-management pack.",
            "SCOM implementation and optimisation, custom management packs, SquaredUp dashboards and our own VMware management pack."),
          c.url("monitoring")),
+        ("monitor", t("Endpointbeheer", "Endpoint management"),
+         t("Windows, updates en software uitrollen naar al uw toestellen met Configuration Manager (SCCM) en Intune.",
+           "Deploying Windows, updates and software to all your devices with Configuration Manager (SCCM) and Intune."),
+         c.url("sccm")),
+        ("box", t("VMware-management pack", "VMware management pack"),
+         t("Ons eigen management pack brengt VMware vSphere in SCOM: gezondheid, vCenter-alarmen en prestatiedata, zonder agents op ESXi.",
+           "Our own management pack brings VMware vSphere into SCOM: health, vCenter alarms and performance data, with no agents on ESXi."),
+         c.url("monitoring", anchor="vmware")),
         ("life-buoy", t("Support & SLA", "Support & SLA"),
          t("Supportabonnementen met duidelijke reactie- en oplostijden, opgevolgd in Odoo Helpdesk.",
            "Support subscriptions with clear response and resolution times, tracked in Odoo Helpdesk."),
@@ -830,6 +841,17 @@ def page_faq(c: Ctx) -> str:
              t("<p>Download de laatste release op GitHub, importeer de management packs en vraag een gratis proeflicentie van 30 dagen aan. Alle info staat op de <a href=\"../monitoring/#vmware\">monitoringpagina</a>.</p>",
                "<p>Download the latest release on GitHub, import the management packs and request a free 30-day trial licence. Everything is on the <a href=\"../monitoring/#vmware\">monitoring page</a>.</p>")),
         ]),
+        ("sccm", t("Endpointbeheer", "Endpoint management"), [
+            ("sccm-intune", t("Configuration Manager (SCCM) of Intune: wat hebben we nodig?", "Configuration Manager (SCCM) or Intune: which do we need?"),
+             t("<p>Dat hangt af van uw omgeving. Configuration Manager is sterk on-premises: uitrol van Windows over het netwerk, servers, en toestellen zonder vaste internetverbinding, zoals kassa's. Intune beheert toestellen vanuit de cloud, ook buiten het bedrijfsnetwerk. Met co-management combineert u beide. In een kort gesprek bekijken we wat bij u past.</p>",
+               "<p>It depends on your environment. Configuration Manager is strong on-premises: deploying Windows over the network, servers, and devices without a permanent internet connection, such as tills. Intune manages devices from the cloud, also outside the company network. Co-management combines both. A short conversation shows what fits you.</p>")),
+            ("windows-11", t("Moeten we nog naar Windows 11?", "Do we still need to move to Windows 11?"),
+             t("<p>Ja: Windows 10 krijgt sinds 14 oktober 2025 geen gratis beveiligingsupdates meer. We brengen in kaart welke toestellen klaar zijn, testen met een pilotgroep en rollen in golven uit.</p>",
+               "<p>Yes: since 14 October 2025, Windows 10 no longer gets free security updates. We map which devices are ready, test with a pilot group and roll out in waves.</p>")),
+            ("pos", t("Kunnen jullie ook kassasystemen beheren?", "Can you manage point-of-sale systems too?"),
+             t("<p>Ja. Kassa's en andere speciale toestellen krijgen hun eigen Windows-installatie en updateflow, met onderhoudsvensters buiten de openingsuren. Meer op de <a href=\"../sccm-intune/\">pagina over endpointbeheer</a>.</p>",
+               "<p>Yes. Tills and other special devices get their own Windows build and update flow, with maintenance windows outside opening hours. More on the <a href=\"../sccm-intune/\">endpoint management page</a>.</p>")),
+        ]),
         ("print", t("3D-printen", "3D printing"), [
             ("files", t("Welke bestanden kan ik aanleveren?", "Which files can I send?"),
              t("<p>STL- of 3MF-bestanden. U ontvangt binnen 24 uur een offerte, verzending inbegrepen.</p>",
@@ -1061,14 +1083,16 @@ def page_404(c: Ctx) -> str:
 
 import page_blog  # noqa: E402
 import page_monitoring  # noqa: E402
+import page_sccm  # noqa: E402
 
-page_monitoring.b = page_blog.b = sys.modules[__name__]
+page_monitoring.b = page_sccm.b = page_blog.b = sys.modules[__name__]
 BLOG_RENDERERS = page_blog.register(PAGES)
 
 RENDERERS = {
     "home": page_home,
     "odoo": page_odoo,
     "monitoring": page_monitoring.page_monitoring,
+    "sccm": page_sccm.page_sccm,
     "print": page_print,
     "faq": page_faq,
     "about": page_about,

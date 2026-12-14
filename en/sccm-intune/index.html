@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Endpoint management with SCCM and Intune · BP IT Consulting</title>
+<meta name="description" content="Microsoft Configuration Manager (SCCM) and Intune: Windows deployment, update management, software deployment, Windows 11 migrations and reporting. Plus PKI, Windows Server and DPM.">
+<meta name="theme-color" content="#F6F5F3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141518" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://www.bpitconsulting.be/en/sccm-intune/"><link rel="alternate" hreflang="nl-BE" href="https://www.bpitconsulting.be/sccm-intune/"><link rel="alternate" hreflang="en" href="https://www.bpitconsulting.be/en/sccm-intune/"><link rel="alternate" hreflang="x-default" href="https://www.bpitconsulting.be/sccm-intune/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BP IT Consulting">
+<meta property="og:title" content="Endpoint management with SCCM and Intune · BP IT Consulting">
+<meta property="og:description" content="Microsoft Configuration Manager (SCCM) and Intune: Windows deployment, update management, software deployment, Windows 11 migrations and reporting. Plus PKI, Windows Server and DPM.">
+<meta property="og:image" content="https://www.bpitconsulting.be/assets/img/logo-original.jpg">
+<meta property="og:locale" content="en_US">
+
+<link rel="icon" href="../../assets/img/favicon.png?v=6faf3733d2" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png?v=efde02ba84">
+<link rel="preload" href="../../assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/tokens.css?v=b96d9814a2">
+<link rel="stylesheet" href="../../assets/css/site.css?v=7c5c3b8ade">
+<script>try{var m=localStorage.getItem("bpit-theme");if(m)document.documentElement.dataset.theme=m}catch(_){}</script>
+<script src="../../assets/js/site.js?v=fe37813b8d" defer></script>
+
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="../../en/" aria-label="BP IT Consulting, home">
+      <img class="logo logo--light" src="../../assets/img/logo.png?v=0cbea13b97" srcset="../../assets/img/logo@2x.png?v=12639f55d5 2x" alt="BP IT Consulting" width="72" height="72"><img class="logo logo--dark" src="../../assets/img/logo-dark.png?v=3818010cc6" srcset="../../assets/img/logo-dark@2x.png?v=0dacbcd407 2x" alt="BP IT Consulting" width="72" height="72">
+    </a>
+    <nav class="nav" id="site-nav" aria-label="Main menu">
+      <a class="nav-link" href="../../en/odoo/">Odoo</a><a class="nav-link" href="../../en/monitoring/">Monitoring</a><a class="nav-link" href="../../en/sccm-intune/" aria-current="page">SCCM &amp; Intune</a><a class="nav-link" href="../../en/3d-printing/">3D printing</a><a class="nav-link" href="../../en/blog/">Blog</a><a class="nav-link" href="../../en/faq/">FAQ</a><a class="nav-link" href="../../en/about/">About</a><a class="nav-link" href="../../en/contact/">Contact</a>
+      <a class="btn btn--primary nav-cta" href="../../en/contact/">Book an intro call</a>
+    </nav>
+    <div class="header-actions">
+      <a class="lang-switch" href="../../sccm-intune/" hreflang="nl" lang="nl"
+         aria-label="Lees deze pagina in het Nederlands">NL</a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false"
+        data-label-dark="Switch to dark mode"
+        data-label-light="Switch to light mode"
+        aria-label="Toggle color mode">
+        <span class="theme-icon-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span><span class="theme-icon-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-14.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>
+      </button>
+      <button class="icon-btn menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-nav"
+        aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <a class="btn btn--primary btn--sm header-cta" href="../../en/contact/">Book an intro call</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<section class="hero">
+  <div class="container split">
+    <div class="hero-copy">
+      <span class="eyebrow">Endpoint management · Configuration Manager & Intune</span>
+      <h1 class="display">Every PC, laptop and till <em>up to date and under control.</em></h1>
+      <p class="lead">For more than 15 years I have been setting up Microsoft Configuration Manager (SCCM): deploying Windows, distributing updates and software, and reporting, from a few dozen to thousands of devices. Today with Intune too, from the cloud.</p>
+      <div class="cluster">
+        <a class="btn btn--primary" href="../../en/contact/">Book an introduction <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        <a class="btn btn--secondary" href="#diensten">See the services</a>
+      </div>
+    </div>
+    <div class="board" aria-hidden="true">
+      <div class="board-inner">
+        <div class="board-head"><strong>Deployments · this week</strong><span class="tag">Configuration Manager</span></div>
+        <div class="board-rows">
+          <div class="board-row"><span class="app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><span><b>Windows 11 24H2</b><small>Tills, wave 2</small></span><span class="status status--progress">92 %</span></div>
+          <div class="board-row"><span class="app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg></span><span><b>December updates</b><small>Servers, Sunday maintenance window</small></span><span class="status status--live">Compliant</span></div>
+          <div class="board-row"><span class="app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg></span><span><b>Microsoft 365 Apps</b><small>Back-office PCs</small></span><span class="status status--live">Installed</span></div>
+          <div class="board-row"><span class="app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3"/></svg></span><span><b>Client certificates</b><small>3 devices without a valid certificate</small></span><span class="status status--warning">Action</span></div>
+        </div>
+        <div class="board-stats">
+          <div class="stat"><b>2.000+</b><span>endpoints per environment</span></div>
+          <div class="stat"><b>15+</b><span>years of experience</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--muted" aria-labelledby="diensten">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Services</span>
+      <h2 id="diensten">Everything around managing your devices</h2>
+    </div>
+    <div class="grid"><article class="card" data-reveal style="--reveal-delay:0ms"><span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><h3>Operating system deployment</h3><p>One standardised Windows build per device type, deployed automatically over the network: for office PCs, laptops and point-of-sale systems too.</p></article><article class="card" data-reveal style="--reveal-delay:80ms"><span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg></span><h3>Update management</h3><p>Well-designed update flows for clients and servers, with test and production groups and maintenance windows, so updates land on time and without surprises.</p></article><article class="card" data-reveal style="--reveal-delay:160ms"><span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg></span><h3>Software deployment</h3><p>Packaging and distributing applications, required or through Software Center, with a clear view of what is installed where.</p></article><article class="card" data-reveal style="--reveal-delay:0ms"><span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg></span><h3>Windows migrations</h3><p>A structured move to a new Windows version: approach, pilot, roll-out in waves and follow-up until the last device.</p></article><article class="card" data-reveal style="--reveal-delay:80ms"><span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg></span><h3>Intune & co-management</h3><p>Managing devices from the cloud with Microsoft Intune, on its own or together with Configuration Manager, for hybrid or cloud-only organisations.</p></article><article class="card" data-reveal style="--reveal-delay:160ms"><span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg></span><h3>Reporting & compliance</h3><p>Reports and dashboards on update status, software and hardware, so you always know where your devices stand.</p></article></div>
+    <div class="callout callout--accent" data-reveal style="margin-top: var(--spacing-8)">
+      <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+      <div><h3>Still running Windows 10 devices?</h3>
+      <p>Since 14 October 2025, Windows 10 no longer gets free security updates. With Configuration Manager or Intune you move every device to Windows 11 in a controlled way, and see straight away which hardware can't make the jump.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="infra-title">
+  <div class="container split">
+    <div class="stack">
+      <span class="eyebrow">Infrastructure</span>
+      <h2 id="infra-title">And everything that comes with it</h2>
+      <p class="text-secondary">Endpoint management doesn't stand on its own. I also set up and maintain the rest of your Microsoft environment.</p>
+    </div>
+    <div class="rows rows--compact"><div class="row"><h3>Internal PKI</h3><p>Your own certificate authority (Active Directory Certificate Services) for HTTPS communication in Configuration Manager, servers and internal applications.</p></div><div class="row"><h3>Windows Server & Active Directory</h3><p>Group Policy, WSUS and WDS, and deploying new virtual servers.</p></div><div class="row"><h3>Backup with DPM</h3><p>Setting up and maintaining System Center Data Protection Manager, so restores work reliably.</p></div><div class="row"><h3>Automation</h3><p>PowerShell and MDT to automate recurring work.</p></div><div class="row"><h3>Monitoring</h3><p>If you run SCCM, you often run SCOM too. Everything about monitoring is on the <a href="../../en/monitoring/">monitoring page</a>.</p></div></div>
+  </div>
+</section>
+
+<section class="section section--muted" aria-labelledby="approach-title">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Approach</span>
+      <h2 id="approach-title">From analysis to aftercare</h2>
+      <p class="lead">For a new environment, a migration or a health check of what you already have.</p>
+    </div>
+    <div class="steps"><div class="step" data-reveal style="--reveal-delay:0ms"><h3>Analysis</h3><p>Mapping your devices, network, sites and needs: what must be managed, and how strictly?</p></div><div class="step" data-reveal style="--reveal-delay:80ms"><h3>Design</h3><p>Architecture, collections, update flows and the choice between Configuration Manager, Intune or both.</p></div><div class="step" data-reveal style="--reveal-delay:160ms"><h3>Build & pilot</h3><p>Set-up and a test on a small group of devices, before the real roll-out starts.</p></div><div class="step" data-reveal style="--reveal-delay:240ms"><h3>Roll-out</h3><p>In phases and waves, following up every device that doesn't cooperate straight away.</p></div><div class="step" data-reveal style="--reveal-delay:320ms"><h3>Handover & aftercare</h3><p>Documentation, knowledge transfer to your team and support when you need it.</p></div></div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="experience-title">
+  <div class="container split">
+    <div class="stack">
+      <span class="eyebrow">Experience</span>
+      <h2 id="experience-title">Endpoint management in practice</h2>
+      <p class="text-secondary">A selection of assignments around Configuration Manager.</p>
+      <div class="cluster" style="--cluster-gap: var(--spacing-2)"><span class="tag">Configuration Manager (SCCM / MECM)</span><span class="tag">Intune</span><span class="tag">Windows 10 / 11</span><span class="tag">Windows Server</span><span class="tag">Active Directory</span><span class="tag">Group Policy</span><span class="tag">WSUS</span><span class="tag">WDS</span><span class="tag">MDT</span><span class="tag">AD CS (PKI)</span><span class="tag">DPM</span><span class="tag">PowerShell</span><span class="tag">Azure</span></div>
+      <div class="cluster" style="--cluster-gap: var(--spacing-2)">
+        <a class="btn btn--secondary btn--sm" href="../../assets/docs/cv-bert-pinoy.pdf?v=3326478a93" download="CV Bert Pinoy.pdf" type="application/pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg> Download my CV</a>
+        <a class="btn btn--secondary btn--sm" href="https://www.linkedin.com/in/pinoyb/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6Z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg> LinkedIn</a>
+      </div>
+    </div>
+    <div class="rows rows--compact"><div class="row"><h3>Retail chain</h3><p>Set up a complete Configuration Manager environment: Windows deployment for back-office PCs and point-of-sale systems, update flows for clients and servers, software deployment and reporting, plus an internal PKI.</p><span class="tag">Since 2024</span></div><div class="row"><h3>International retail group</h3><p>Supporting the internal team on SCCM, alongside SCOM and SquaredUp.</p><span class="tag">Since 2021</span></div><div class="row"><h3>Various clients</h3><p>SCCM consultancy: health checks, improving existing environments and setting up new ones.</p><span class="tag">Since 2019</span></div><div class="row"><h3>RealDolmen</h3><p>SCCM implementations with aftercare and third-line support for environments up to 2,000+ endpoints, Windows 7 and Office 2010 roll-outs, and the approach, presales and workshops for Windows 10 migrations.</p><span class="tag">2010 – 2019</span></div></div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="blog-title">
+  <div class="container stack" style="--stack-gap: var(--spacing-6)">
+    <div class="section-head" style="margin-bottom: 0">
+      <span class="eyebrow">Blog</span>
+      <h2 id="blog-title">From the blog</h2>
+    </div>
+    <div class="post-list"><a class="post-row" href="../../en/blog/squaredup-5/visualize-windows-update-info-from-sccm-in-squared-up-3/"><span class="post-row__meta"><span class="tag">SquaredUp</span></span><span class="post-row__text"><b lang="en">Visualize Windows Update info (from SCCM) in Squared Up</b><span lang="en">Today I want to show you guys a nice example of how we can use custom scripts to visualise data coming from SCCM in Squared Up dashboards on top of a SCOM platform. And…</span></span><span class="post-row__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a></div>
+    <div><a class="btn btn--secondary" href="../../en/blog/">All articles <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="cta-title">
+  <div class="container">
+    <div class="cta-band" data-reveal>
+      <h2 id="cta-title">Ready to simplify your processes?</h2>
+      <p>Tell us where things get stuck today. Together we find where the biggest gain is, with no obligation.</p>
+      <div class="cluster">
+        <a class="btn btn--primary" href="../../en/contact/">Book an intro call <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        <a class="btn btn--secondary" href="mailto:hello@bpitconsulting.be"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> hello@bpitconsulting.be</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand brand--footer" href="../../en/" aria-label="BP IT Consulting"><img class="logo logo--light" src="../../assets/img/logo.png?v=0cbea13b97" srcset="../../assets/img/logo@2x.png?v=12639f55d5 2x" alt="BP IT Consulting" width="72" height="72"><img class="logo logo--dark" src="../../assets/img/logo-dark.png?v=3818010cc6" srcset="../../assets/img/logo-dark@2x.png?v=0dacbcd407 2x" alt="BP IT Consulting" width="72" height="72"></a>
+        <p>Consultancy that adds real value to your business, so you can focus on what really matters.</p>
+      </div>
+      <div>
+        <h2>Services</h2>
+        <ul>
+          <li><a href="../../en/odoo/">Odoo implementation</a></li>
+          <li><a href="../../en/monitoring/">Monitoring with SCOM</a></li>
+          <li><a href="../../en/sccm-intune/">Endpoint management (SCCM & Intune)</a></li>
+          <li><a href="../../en/monitoring/#vmware">VMware management pack</a></li>
+          <li><a href="../../en/odoo/#hosting">Hosting & licences</a></li>
+          <li><a href="../../en/faq/#support">Support & SLA</a></li>
+          <li><a href="../../en/3d-printing/">3D printing</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Company</h2>
+        <ul>
+          <li><a href="../../en/about/">About</a></li>
+          <li><a href="../../en/odoo/#cases">Clients</a></li>
+          <li><a href="../../en/blog/">Blog</a></li>
+          <li><a href="../../en/faq/">FAQ</a></li>
+          <li><a href="../../en/contact/">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="mailto:hello@bpitconsulting.be">hello@bpitconsulting.be</a></li>
+          <li><a href="tel:+32491621266">+32 491 62 12 66</a></li>
+          <li><a href="https://www.openstreetmap.org/search?query=Menenstraat%20413%2C%208560%20Wevelgem" rel="noopener" target="_blank">Menenstraat 413<br>8560 Wevelgem</a></li>
+          <li><span class="text-secondary">VAT BE0731.635.861</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 BP IT Consulting</span>
+      <span>This website uses no cookies and no trackers.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
