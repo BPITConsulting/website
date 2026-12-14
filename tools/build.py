@@ -34,6 +34,7 @@ COMPANY = {
     "country": "BE",
     "vat": "BE0731.635.861",
     "vat_raw": "BE0731635861",
+    "linkedin": "https://www.linkedin.com/in/pinoyb/",
     "maps": "https://www.openstreetmap.org/search?query=Menenstraat%20413%2C%208560%20Wevelgem",
 }
 
@@ -236,7 +237,7 @@ def json_ld(c: Ctx) -> str:
             "addressCountry": COMPANY["country"],
         },
         "areaServed": "BE",
-        "founder": {"@type": "Person", "name": "Bert Pinoy"},
+        "founder": {"@type": "Person", "name": "Bert Pinoy", "sameAs": [COMPANY["linkedin"]]},
         "knowsAbout": ["Odoo", "ERP", "Peppol e-invoicing", "IT infrastructure", "3D printing"],
     }
     return f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>'
@@ -841,6 +842,7 @@ def page_about(c: Ctx) -> str:
     <aside class="profile">
       <figure class="portrait"><img src="{c.asset('img/bert.webp')}" alt="{t('Portret van Bert Pinoy', 'Portrait of Bert Pinoy')}" width="200" height="200"></figure>
       <div><h2 style="font-size: var(--font-size-xl)">Bert Pinoy</h2><p class="text-secondary">{t("Zaakvoerder en consultant", "Managing director and consultant")}</p></div>
+      <div><a class="btn btn--secondary btn--sm" href="{COMPANY['linkedin']}" target="_blank" rel="noopener me">{icon('linkedin')} {t("Bekijk mijn LinkedIn-profiel", "View my LinkedIn profile")}</a></div>
       <dl class="facts">{facts_html}</dl>
       <img class="partner-badge" src="{c.asset('img/odoo-learning-partner.svg')}" alt="Odoo Learning Partner" width="176" height="88">
     </aside>
