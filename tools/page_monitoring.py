@@ -244,6 +244,7 @@ def page_monitoring(c: b.Ctx) -> str:
     <div class="rows rows--compact">{exp_rows}</div>
   </div>
 </section>
+{b.page_blog.latest_block(c, ("scom-4", "squaredup-5"))}
 {b.cta_band(c)}"""
     return b.layout(c, t("Monitoring met SCOM", "Monitoring with SCOM"),
                     t("SCOM-implementatie, -migratie en -optimalisatie, maatwerk management packs en SquaredUp-dashboards. Plus het BP IT VMware vSphere Management Pack voor SCOM.",

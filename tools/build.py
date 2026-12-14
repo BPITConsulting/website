@@ -72,6 +72,7 @@ class Ctx:
 
     def __init__(self, key: str, lang: str):
         self.key, self.lang = key, lang
+        self.canonical_lang = None  # set when the canonical URL is the other language
         self.path = PAGES[key][0 if lang == "nl" else 1] if key in PAGES else ("" if lang == "nl" else "en/")
         self.depth = self.path.count("/")
         self.prefix = "../" * self.depth
@@ -101,6 +102,7 @@ def nav_items(c: Ctx) -> list[tuple[str, str]]:
         ("odoo", "Odoo"),
         ("monitoring", "Monitoring"),
         ("print", t("3D-printen", "3D printing")),
+        ("blog", "Blog"),
         ("faq", "FAQ"),
         ("about", t("Over ons", "About")),
         ("contact", "Contact"),
@@ -177,6 +179,7 @@ def footer(c: Ctx) -> str:
         <ul>
           <li><a href="{c.url('about')}">{t("Over ons", "About")}</a></li>
           <li><a href="{c.url('odoo', anchor='cases')}">{t("Klanten", "Clients")}</a></li>
+          <li><a href="{c.url('blog')}">Blog</a></li>
           <li><a href="{c.url('faq')}">FAQ</a></li>
           <li><a href="{c.url('contact')}">Contact</a></li>
         </ul>
@@ -255,8 +258,8 @@ def layout(c: Ctx, title: str, description: str, body: str) -> str:
     full_title = title if c.key == "home" else f"{title} · BP IT Consulting"
     alternates = ""
     canonical = ""
-    if c.key in PAGES:
-        canonical = f'<link rel="canonical" href="{c.abs_url(c.key, c.lang)}">'
+    if c.key in PAGES and c.canonical_lang is None:
+        canonical = f'<link rel="canonical" href="{c.abs_url(c.key, c.canonical_lang or c.lang)}">'
         alternates = (
             f'<link rel="alternate" hreflang="nl-BE" href="{c.abs_url(c.key, "nl")}">'
             f'<link rel="alternate" hreflang="en" href="{c.abs_url(c.key, "en")}">'
@@ -278,6 +281,7 @@ def layout(c: Ctx, title: str, description: str, body: str) -> str:
 <meta property="og:description" content="{e(description)}">
 <meta property="og:image" content="{SITE_URL}/assets/img/logo-original.jpg">
 <meta property="og:locale" content="{'nl_BE' if c.lang == 'nl' else 'en_US'}">
+{f'<link rel="canonical" href="{c.abs_url(c.key, c.canonical_lang)}">' if c.canonical_lang else ''}
 <link rel="icon" href="{c.asset('img/favicon.png')}" type="image/png">
 <link rel="apple-touch-icon" href="{c.asset('img/apple-touch-icon.png')}">
 <link rel="preload" href="{c.asset('fonts/figtree-latin-wght-normal.woff2')}" as="font" type="font/woff2" crossorigin>
@@ -963,23 +967,10 @@ OLD_URLS = {
     "terms": ("home", ""),
     "website/info": ("home", ""),
     "shop": ("home", ""),
-    "blog": ("monitoring", ""),
-    "blog/odoo-6": ("odoo", ""),
-    "blog/odoo-6/bp-it-consulting-is-een-odoo-learning-partner-9": ("about", ""),
-    "blog/scom-4": ("monitoring", ""),
-    "blog/scom-4/create-windows-service-monitors-5": ("monitoring", ""),
-    "blog/scom-4/file-count-management-pack-4": ("monitoring", ""),
-    "blog/scom-4/file-count-management-pack-updated-8": ("monitoring", ""),
-    "blog/scom-4/html-report-certificate-expiration-1": ("monitoring", ""),
-    "blog/scom-4/powershell-monitor-6": ("monitoring", ""),
-    "blog/scom-4/quick-tip-exchange-queue-length-monitor-2": ("monitoring", ""),
-    "blog/scom-4/servers-without-perf-data-7": ("monitoring", ""),
-    "blog/squaredup-5": ("monitoring", ""),
-    "blog/squaredup-5/visualize-windows-update-info-from-sccm-in-squared-up-3": ("monitoring", ""),
 }
 
 # Fallback for any other old URL, by prefix (checked in the 404 page).
-OLD_PREFIXES = [("blog/odoo", "odoo"), ("blog", "monitoring"), ("shop", "home"), ("helpdesk", "contact"),
+OLD_PREFIXES = [("blog", "blog"), ("shop", "home"), ("helpdesk", "contact"),
                 ("appointment", "contact"), ("calendar", "contact"), ("web", "home")]
 
 
@@ -1032,9 +1023,11 @@ def page_404(c: Ctx) -> str:
     return layout(c, t("Pagina niet gevonden", "Page not found"), t("Pagina niet gevonden", "Page not found"), script + body)
 
 
+import page_blog  # noqa: E402
 import page_monitoring  # noqa: E402
 
-page_monitoring.b = sys.modules[__name__]
+page_monitoring.b = page_blog.b = sys.modules[__name__]
+BLOG_RENDERERS = page_blog.register(PAGES)
 
 RENDERERS = {
     "home": page_home,
@@ -1044,6 +1037,7 @@ RENDERERS = {
     "faq": page_faq,
     "about": page_about,
     "contact": page_contact,
+    **BLOG_RENDERERS,
 }
 
 
@@ -1062,7 +1056,8 @@ def main() -> None:
         for key, render in RENDERERS.items():
             c = Ctx(key, lang)
             write(f"{c.path}index.html", render(c))
-            urls.append(c.abs_url(key, lang))
+            if c.canonical_lang in (None, lang):  # only canonical URLs in the sitemap
+                urls.append(c.abs_url(key, lang))
     LANG = "nl"
     write("404.html", page_404(Ctx("404", "nl")))
 

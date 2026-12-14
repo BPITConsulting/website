@@ -2,11 +2,153 @@
 <html lang="nl-BE">
 <head>
 <meta charset="utf-8">
-<title>Deze pagina is verhuisd · BP IT Consulting</title>
-<meta name="robots" content="noindex">
-<link rel="canonical" href="https://www.bpitconsulting.be/monitoring/">
-<meta http-equiv="refresh" content="0; url=../../../monitoring/">
-<script>location.replace("../../../monitoring/" + location.search)</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quick Tip: Exchange Queue Length Monitor · BP IT Consulting</title>
+<meta name="description" content="I’m currently busy at several customers setting up SCOM infrastructures. At one of those customers there were complaints by users that email messages were…">
+<meta name="theme-color" content="#F6F5F3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141518" media="(prefers-color-scheme: dark)">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BP IT Consulting">
+<meta property="og:title" content="Quick Tip: Exchange Queue Length Monitor · BP IT Consulting">
+<meta property="og:description" content="I’m currently busy at several customers setting up SCOM infrastructures. At one of those customers there were complaints by users that email messages were…">
+<meta property="og:image" content="https://www.bpitconsulting.be/assets/img/logo-original.jpg">
+<meta property="og:locale" content="nl_BE">
+<link rel="canonical" href="https://www.bpitconsulting.be/en/blog/scom-4/quick-tip-exchange-queue-length-monitor-2/">
+<link rel="icon" href="../../../assets/img/favicon.png?v=6faf3733d2" type="image/png">
+<link rel="apple-touch-icon" href="../../../assets/img/apple-touch-icon.png?v=efde02ba84">
+<link rel="preload" href="../../../assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/css/tokens.css?v=ed8697c50d">
+<link rel="stylesheet" href="../../../assets/css/site.css?v=e9ed3eaaf1">
+<script>try{var m=localStorage.getItem("bpit-theme");if(m)document.documentElement.dataset.theme=m}catch(_){}</script>
+<script src="../../../assets/js/site.js?v=c85934db81" defer></script>
+
 </head>
-<body><p>Deze pagina is verhuisd: <a href="../../../monitoring/">https://www.bpitconsulting.be/monitoring/</a></p></body>
+<body>
+
+<a class="skip-link" href="#main">Ga naar de inhoud</a>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="../../../" aria-label="BP IT Consulting, naar de startpagina">
+      <img class="logo logo--light" src="../../../assets/img/logo.png?v=0cbea13b97" srcset="../../../assets/img/logo@2x.png?v=12639f55d5 2x" alt="BP IT Consulting" width="72" height="72"><img class="logo logo--dark" src="../../../assets/img/logo-dark.png?v=3818010cc6" srcset="../../../assets/img/logo-dark@2x.png?v=0dacbcd407 2x" alt="BP IT Consulting" width="72" height="72">
+    </a>
+    <nav class="nav" id="site-nav" aria-label="Hoofdmenu">
+      <a class="nav-link" href="../../../odoo/">Odoo</a><a class="nav-link" href="../../../monitoring/">Monitoring</a><a class="nav-link" href="../../../3d-printen/">3D-printen</a><a class="nav-link" href="../../../blog/">Blog</a><a class="nav-link" href="../../../faq/">FAQ</a><a class="nav-link" href="../../../over-ons/">Over ons</a><a class="nav-link" href="../../../contact/">Contact</a>
+      <a class="btn btn--primary nav-cta" href="../../../contact/">Plan een kennismaking</a>
+    </nav>
+    <div class="header-actions">
+      <a class="lang-switch" href="../../../en/blog/scom-4/quick-tip-exchange-queue-length-monitor-2/" hreflang="en" lang="en"
+         aria-label="Read this page in English">EN</a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false"
+        data-label-dark="Donkere modus inschakelen"
+        data-label-light="Lichte modus inschakelen"
+        aria-label="Kleurmodus wisselen">
+        <span class="theme-icon-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span><span class="theme-icon-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-14.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>
+      </button>
+      <button class="icon-btn menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-nav"
+        aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <a class="btn btn--primary btn--sm header-cta" href="../../../contact/">Plan een kennismaking</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<article class="section post" style="padding-top: var(--spacing-12)">
+  <div class="container post-layout">
+    <div class="post-main">
+      <p class="breadcrumb"><a href="../../../blog/">Blog</a> / <a href="../../../blog/scom-4/">SCOM</a></p>
+      <h1 lang="en">Quick Tip: Exchange Queue Length Monitor</h1>
+      <p class="post-byline supporting">Bert Pinoy · BP IT Consulting · Artikel in het Engels</p>
+      <div class="prose post-body" lang="en"><p>Hi,</p>
+<p>I’m currently busy at several customers setting up SCOM infrastructures. At one of those customers there were complaints by users that email messages were queued. When looking at the queues on the exchange servers they were actually HUGE.</p>
+<p>Due to the fact Exchange was already monitored in SCOM I thought we would have seen this but that was not the case. In the Exchange Management pack there is <strong>NO</strong> monitor to check the actual queue length although there are rules which collect the queue lengths. I think this is not OK as it is really important to be notified when messages get queued in Exchange.</p>
+<p>Therefore I created a custom Powershell monitor to check this. I created the monitor using the SquaredUp Powershell management pack, this management pack adds Powershell support everywhere throughout SCOM (where you would expect that by default :)) The management pack can be downloaded here: <a href="https://squaredup.com/content/management-packs/free-powershell-management-pack/" target="_blank" rel="noopener">https://squaredup.com/content/management-packs/free-powershell-management-pack/</a></p>
+<p>This is the powershell script itself:</p>
+<p><em># Any Arguments specified will be sent to the script as a single string.</em></p>
+<p><em># If you need to send multiple values, delimit them with a space, semicolon or other separator and then use split.</em></p>
+<p><em>param([string]$Arguments)</em></p>
+<p><em>$ScomAPI = New-Object -comObject “MOM.ScriptAPI”</em></p>
+<p><em>$PropertyBag = $ScomAPI.CreatePropertyBag()</em></p>
+<p><em># Example of use below, in this case return the length of the string passed in and we’ll set health state based on that.</em></p>
+<p><em># Since the health state comparison is string based in this template we’ll need to create a state value and return it.</em></p>
+<p><em># Ensure you return a unique value per health state (e.g. a service status), or a unique combination of values.</em></p>
+<p><em>Add-PSSnapin Microsoft.Exchange.Management.PowerShell.SnapIn;</em></p>
+<p><em>$queue = ((Get-Queue | Select-Object @{ n = “MessageCount”; e = { [int]($_.MessageCount) } }).MessageCount | measure-object -sum).sum</em></p>
+<p><em>$PropertyBag.AddValue(“Length”,$queue)</em></p>
+<p><em>if($queue -gt 500) {</em></p>
+<p><em>$PropertyBag.AddValue(“State”,”OverThreshold”)</em></p>
+<p><em>}</em></p>
+<p><em>else</em></p>
+<p><em>{</em></p>
+<p><em>$PropertyBag.AddValue(“State”,”UnderThreshold”)</em></p>
+<p><em>}</em></p>
+<p><em># Send output to SCOM</em></p>
+<p><em>$PropertyBag</em></p>
+<p>The monitor will become critical when the messagecount exceeds 500 messages, this can be increased or decreased if needed by changing “$queue -gt 500” accordingly.</p>
+<p>This monitor has helped my customer to prevent this issue from happening again.</p>
+<p>Hope this helps!</p></div>
+    </div>
+    <aside class="post-aside">
+      <div class="card">
+        <h2 style="font-size: var(--font-size-lg)">Hulp nodig met SCOM?</h2>
+        <p>Van health check tot maatwerk management packs en SquaredUp-dashboards.</p>
+        <a class="btn btn--primary btn--sm" href="../../../monitoring/">Meer info <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      </div>
+    </aside>
+  </div>
+</article>
+<section class="section section--muted" aria-labelledby="more-title">
+  <div class="container stack" style="--stack-gap: var(--spacing-6)">
+    <h2 id="more-title">Meer artikels</h2>
+    <div class="post-list"><a class="post-row" href="../../../blog/scom-4/file-count-management-pack-updated-8/"><span class="post-row__meta"><span class="tag">SCOM</span><span class="tag" title="Artikel in het Engels">EN</span></span><span class="post-row__text"><b lang="en">File Count Management Pack Updated!</b><span lang="en">I’ve updated the File count management pack, check it out: Location of registry key changes (HKLM/Software/Filecount –&gt; HKLM/Software/SCOM/Filecount) Added perf rule to…</span></span><span class="post-row__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a><a class="post-row" href="../../../blog/scom-4/servers-without-perf-data-7/"><span class="post-row__meta"><span class="tag">SCOM</span><span class="tag" title="Artikel in het Engels">EN</span></span><span class="post-row__text"><b lang="en">Servers without Perf Data</b><span lang="en">Sometimes it happens that a server stops reporting performance data to SCOM. But we still get alerted when a monitor gets critical. When do you notice this problem?…</span></span><span class="post-row__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a><a class="post-row" href="../../../blog/scom-4/powershell-monitor-6/"><span class="post-row__meta"><span class="tag">SCOM</span><span class="tag" title="Artikel in het Engels">EN</span></span><span class="post-row__text"><b lang="en">Powershell Monitor</b><span lang="en">I was working on a custom monitor at one of my customers using a powershell script. It involved creating a dataset to store some variables coming from a SQL database.…</span></span><span class="post-row__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a></div>
+    <div><a class="btn btn--secondary" href="../../../blog/">Alle artikels <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand brand--footer" href="../../../" aria-label="BP IT Consulting"><img class="logo logo--light" src="../../../assets/img/logo.png?v=0cbea13b97" srcset="../../../assets/img/logo@2x.png?v=12639f55d5 2x" alt="BP IT Consulting" width="72" height="72"><img class="logo logo--dark" src="../../../assets/img/logo-dark.png?v=3818010cc6" srcset="../../../assets/img/logo-dark@2x.png?v=0dacbcd407 2x" alt="BP IT Consulting" width="72" height="72"></a>
+        <p>Consultancy met toegevoegde waarde voor uw business, zodat u zich kan focussen op wat echt belangrijk is.</p>
+      </div>
+      <div>
+        <h2>Diensten</h2>
+        <ul>
+          <li><a href="../../../odoo/">Odoo-implementatie</a></li>
+          <li><a href="../../../monitoring/">Monitoring met SCOM</a></li>
+          <li><a href="../../../monitoring/#vmware">VMware-management pack</a></li>
+          <li><a href="../../../odoo/#hosting">Hosting & licenties</a></li>
+          <li><a href="../../../faq/#support">Support & SLA</a></li>
+          <li><a href="../../../3d-printen/">3D-printen</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Bedrijf</h2>
+        <ul>
+          <li><a href="../../../over-ons/">Over ons</a></li>
+          <li><a href="../../../odoo/#cases">Klanten</a></li>
+          <li><a href="../../../blog/">Blog</a></li>
+          <li><a href="../../../faq/">FAQ</a></li>
+          <li><a href="../../../contact/">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="mailto:hello@bpitconsulting.be">hello@bpitconsulting.be</a></li>
+          <li><a href="tel:+32491621266">+32 491 62 12 66</a></li>
+          <li><a href="https://www.openstreetmap.org/search?query=Menenstraat%20413%2C%208560%20Wevelgem" rel="noopener" target="_blank">Menenstraat 413<br>8560 Wevelgem</a></li>
+          <li><span class="text-secondary">BTW BE0731.635.861</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 BP IT Consulting</span>
+      <span>Deze website gebruikt geen cookies en geen trackers.</span>
+    </div>
+  </div>
+</footer>
+</body>
 </html>

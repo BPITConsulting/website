@@ -20,6 +20,8 @@ assets/img              original logo (light + dark-mode variant), photos, clien
 assets/fonts
 tools/build.py          ALL page content (Dutch + English) and templates
 tools/icons.py          inline SVG icons
+tools/page_*.py         monitoring and blog pages
+tools/blog_posts.json   blog posts migrated from the old site
 index.html, odoo/, …    generated Dutch pages
 en/…                    generated English pages
 ```
@@ -40,6 +42,14 @@ python3 -m http.server 8000
 ```
 
 Then open http://localhost:8000.
+
+### Blog posts
+
+Blog posts live in `tools/blog_posts.json` (newest first) and are rendered by `tools/page_blog.py`.
+Each post has a `slug`, a `category` (`scom-4`, `squaredup-5` or `odoo-6`), its `lang` (`nl` or `en`),
+a `title` and an HTML `body`. Images go in `assets/img/blog/<post>/` and are referenced in the body as
+`@@IMG:blog/<post>/1.webp:<width>:<height>:<alt text>@@`. Posts keep the URLs of the old Odoo website
+(`/blog/<category>/<slug>/`); the canonical URL is the version in the post's own language.
 
 To change the brand colour, edit the `--color-accent*` tokens in `assets/css/tokens.css`.
 

@@ -2,11 +2,159 @@
 <html lang="nl-BE">
 <head>
 <meta charset="utf-8">
-<title>Deze pagina is verhuisd · BP IT Consulting</title>
-<meta name="robots" content="noindex">
-<link rel="canonical" href="https://www.bpitconsulting.be/monitoring/">
-<meta http-equiv="refresh" content="0; url=../../../monitoring/">
-<script>location.replace("../../../monitoring/" + location.search)</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create Windows Service Monitors · BP IT Consulting</title>
+<meta name="description" content="I work at several customers managing their SCOM environment. In all those environments I come across the same questions eg.: Can you configure monitoring…">
+<meta name="theme-color" content="#F6F5F3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141518" media="(prefers-color-scheme: dark)">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BP IT Consulting">
+<meta property="og:title" content="Create Windows Service Monitors · BP IT Consulting">
+<meta property="og:description" content="I work at several customers managing their SCOM environment. In all those environments I come across the same questions eg.: Can you configure monitoring…">
+<meta property="og:image" content="https://www.bpitconsulting.be/assets/img/logo-original.jpg">
+<meta property="og:locale" content="nl_BE">
+<link rel="canonical" href="https://www.bpitconsulting.be/en/blog/scom-4/create-windows-service-monitors-5/">
+<link rel="icon" href="../../../assets/img/favicon.png?v=6faf3733d2" type="image/png">
+<link rel="apple-touch-icon" href="../../../assets/img/apple-touch-icon.png?v=efde02ba84">
+<link rel="preload" href="../../../assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/css/tokens.css?v=ed8697c50d">
+<link rel="stylesheet" href="../../../assets/css/site.css?v=e9ed3eaaf1">
+<script>try{var m=localStorage.getItem("bpit-theme");if(m)document.documentElement.dataset.theme=m}catch(_){}</script>
+<script src="../../../assets/js/site.js?v=c85934db81" defer></script>
+
 </head>
-<body><p>Deze pagina is verhuisd: <a href="../../../monitoring/">https://www.bpitconsulting.be/monitoring/</a></p></body>
+<body>
+
+<a class="skip-link" href="#main">Ga naar de inhoud</a>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="../../../" aria-label="BP IT Consulting, naar de startpagina">
+      <img class="logo logo--light" src="../../../assets/img/logo.png?v=0cbea13b97" srcset="../../../assets/img/logo@2x.png?v=12639f55d5 2x" alt="BP IT Consulting" width="72" height="72"><img class="logo logo--dark" src="../../../assets/img/logo-dark.png?v=3818010cc6" srcset="../../../assets/img/logo-dark@2x.png?v=0dacbcd407 2x" alt="BP IT Consulting" width="72" height="72">
+    </a>
+    <nav class="nav" id="site-nav" aria-label="Hoofdmenu">
+      <a class="nav-link" href="../../../odoo/">Odoo</a><a class="nav-link" href="../../../monitoring/">Monitoring</a><a class="nav-link" href="../../../3d-printen/">3D-printen</a><a class="nav-link" href="../../../blog/">Blog</a><a class="nav-link" href="../../../faq/">FAQ</a><a class="nav-link" href="../../../over-ons/">Over ons</a><a class="nav-link" href="../../../contact/">Contact</a>
+      <a class="btn btn--primary nav-cta" href="../../../contact/">Plan een kennismaking</a>
+    </nav>
+    <div class="header-actions">
+      <a class="lang-switch" href="../../../en/blog/scom-4/create-windows-service-monitors-5/" hreflang="en" lang="en"
+         aria-label="Read this page in English">EN</a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false"
+        data-label-dark="Donkere modus inschakelen"
+        data-label-light="Lichte modus inschakelen"
+        aria-label="Kleurmodus wisselen">
+        <span class="theme-icon-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span><span class="theme-icon-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-14.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>
+      </button>
+      <button class="icon-btn menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-nav"
+        aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <a class="btn btn--primary btn--sm header-cta" href="../../../contact/">Plan een kennismaking</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<article class="section post" style="padding-top: var(--spacing-12)">
+  <div class="container post-layout">
+    <div class="post-main">
+      <p class="breadcrumb"><a href="../../../blog/">Blog</a> / <a href="../../../blog/scom-4/">SCOM</a></p>
+      <h1 lang="en">Create Windows Service Monitors</h1>
+      <p class="post-byline supporting">Bert Pinoy · BP IT Consulting · Artikel in het Engels</p>
+      <div class="prose post-body" lang="en"><p>Hi,</p>
+<p>I work at several customers managing their SCOM environment. In all those environments I come across the same questions eg.:</p>
+<ul><li>Can you configure monitoring of Windows Service X on these servers?</li><li>Can you configure monitoring of Windows Service Y on all the Windows Servers?</li></ul>
+<p>This involves some steps to be taken:</p>
+<ul><li>Create a Windows Computer group containing the necessary servers (even for 1 server I tend to do that as this keeps things “cleaner” in SCOM)</li><li>Look for the service name of the service(s) that need to be monitored</li><li>Create a Windows Service monitor in SCOM using the Management Pack template available in the SCOM Console (under Authoring)</li></ul>
+<p>Performing those steps takes some time. Especially when you need to do it multiple times. I thought about a way to do this more efficiently/faster. Therefore I developed a powershell script in my spare time.</p>
+<p>Prerequisites of the script:</p>
+<ul><li>User running the script must be member of the SCOM Administrator group</li><li>The great OpsMgrExtended module of Tao Yang needs to be installed (<a href="https://github.com/tyconsulting/OpsMgrExtended-PS-Module" target="_blank" rel="noopener">GitHub – tyconsulting/OpsMgrExtended-PS-Module</a>)</li></ul>
+<p>Take note that I’ve tested the script directly on the SCOM management server.</p>
+<p>When the script launches you need to enter the FQDN of any SCOM management server in your environment</p>
+</p><figure class="post-figure"><a href="../../../assets/img/blog/create-windows-service-monitors/1.webp?v=f6be9e86e4" target="_blank" rel="noopener"><img src="../../../assets/img/blog/create-windows-service-monitors/1.webp?v=f6be9e86e4" alt="Create Windows Service Monitors (1)" width="352" height="243" loading="lazy"></a></figure><p>
+<p>After filling in the the FQDN the script launches and fetches all Windows Computers in your SCOM environment. At the top you can filter on any part of a Windows Computer name, might be handy in case of a lot of servers in your environment. In my lab I don’t really need that :).</p>
+<figure class="post-figure"><a href="../../../assets/img/blog/create-windows-service-monitors/2.webp?v=466f0dc13a" target="_blank" rel="noopener"><img src="../../../assets/img/blog/create-windows-service-monitors/2.webp?v=466f0dc13a" alt="Create Windows Service Monitors (2)" width="1013" height="513" loading="lazy"></a></figure>
+<p>Click any server you want to monitor services from and click the Add (&gt;&gt;&gt;) arrows. Add additional servers if needed (if you want to monitor the same service on multiple servers). In this case I’ll add my SQL server as I want to monitor some SQL service:</p>
+</p><figure class="post-figure"><a href="../../../assets/img/blog/create-windows-service-monitors/3.webp?v=32f0706939" target="_blank" rel="noopener"><img src="../../../assets/img/blog/create-windows-service-monitors/3.webp?v=32f0706939" alt="Create Windows Service Monitors (3)" width="1013" height="473" loading="lazy"></a></figure><p>
+<p>When the server is selected, click Get Services. The script will try to fetch services locally from that server using remote WMI. So be sure that is allowed. If everything goes well a list of installed services is shown.</p>
+<figure class="post-figure"><a href="../../../assets/img/blog/create-windows-service-monitors/4.webp?v=9feb38bdaa" target="_blank" rel="noopener"><img src="../../../assets/img/blog/create-windows-service-monitors/4.webp?v=9feb38bdaa" alt="Create Windows Service Monitors (4)" width="1011" height="952" loading="lazy"></a></figure>
+<p>Now you can scroll through the list and select the Windows services and add services (using &gt;&gt;&gt;) to be monitored. Multiple services can be added. Let’s add 2 services as an example.</p>
+</p><figure class="post-figure"><a href="../../../assets/img/blog/create-windows-service-monitors/5.webp?v=e8ddd00726" target="_blank" rel="noopener"><img src="../../../assets/img/blog/create-windows-service-monitors/5.webp?v=e8ddd00726" alt="Create Windows Service Monitors (5)" width="1011" height="947" loading="lazy"></a></figure><p>
+<p>There is also a checkbox “Monitor on all Windows Servers” there. This can be checked if you have 1 or more Windows Services you want to monitor on ALL Windows Servers in your environment. If you leave it unchecked, the script will create a computer group containing the servers selected previously. If you check it the monitor will be targeted to the All Windows Computers Group.</p>
+<p>Final step is adding a management pack prefix, I usually put the customer name there:</p>
+</p><figure class="post-figure"><a href="../../../assets/img/blog/create-windows-service-monitors/6.webp?v=252a6717ce" target="_blank" rel="noopener"><img src="../../../assets/img/blog/create-windows-service-monitors/6.webp?v=252a6717ce" alt="Create Windows Service Monitors (6)" width="987" height="308" loading="lazy"></a></figure><p>
+<p>Now everything is ready to generate the Management Pack. When clicking in the background the following things will happen:</p>
+<ul><li>A management pack will be created</li><li><p>Monitor on all Windows Servers UNCHECKED:</p><ul><li>A computer group will be created with all servers selected in the GUI</li><li>Necessary service monitors will be created and targeted to the newly created group</li></ul></li><li><p>Monitor on all Windows Servers CHECKED:</p><ul><li>Necessary service monitors will be created and targeted to the All Windows Computers Group</li></ul></li></ul>
+<p>Clicking the Reset button will simply clear all input and you can start all over.</p>
+<p>How does this look in SCOM:</p>
+<p>Management Pack</p>
+</p><figure class="post-figure"><a href="../../../assets/img/blog/create-windows-service-monitors/7.webp?v=2aa00f6b03" target="_blank" rel="noopener"><img src="../../../assets/img/blog/create-windows-service-monitors/7.webp?v=2aa00f6b03" alt="Create Windows Service Monitors (7)" width="874" height="112" loading="lazy"></a></figure><p>
+<p>Computer Group</p>
+<figure class="post-figure"><a href="../../../assets/img/blog/create-windows-service-monitors/8.webp?v=0083346f58" target="_blank" rel="noopener"><img src="../../../assets/img/blog/create-windows-service-monitors/8.webp?v=0083346f58" alt="Create Windows Service Monitors (8)" width="681" height="107" loading="lazy"></a></figure>
+<p>Service Monitors</p>
+</p><figure class="post-figure"><a href="../../../assets/img/blog/create-windows-service-monitors/9.webp?v=1a39ed755e" target="_blank" rel="noopener"><img src="../../../assets/img/blog/create-windows-service-monitors/9.webp?v=1a39ed755e" alt="Create Windows Service Monitors (9)" width="865" height="146" loading="lazy"></a></figure><p>
+<p>Doing this it only took me around 1 minute to setup monitoring of those services. When doing the same through the SCOM console it took me around 5 minutes. So when you need to create service monitors regularly it saves a lot of time.</p>
+<p>Hope this helps!</p></div>
+    </div>
+    <aside class="post-aside">
+      <div class="card">
+        <h2 style="font-size: var(--font-size-lg)">Hulp nodig met SCOM?</h2>
+        <p>Van health check tot maatwerk management packs en SquaredUp-dashboards.</p>
+        <a class="btn btn--primary btn--sm" href="../../../monitoring/">Meer info <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      </div>
+    </aside>
+  </div>
+</article>
+<section class="section section--muted" aria-labelledby="more-title">
+  <div class="container stack" style="--stack-gap: var(--spacing-6)">
+    <h2 id="more-title">Meer artikels</h2>
+    <div class="post-list"><a class="post-row" href="../../../blog/scom-4/file-count-management-pack-updated-8/"><span class="post-row__meta"><span class="tag">SCOM</span><span class="tag" title="Artikel in het Engels">EN</span></span><span class="post-row__text"><b lang="en">File Count Management Pack Updated!</b><span lang="en">I’ve updated the File count management pack, check it out: Location of registry key changes (HKLM/Software/Filecount –&gt; HKLM/Software/SCOM/Filecount) Added perf rule to…</span></span><span class="post-row__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a><a class="post-row" href="../../../blog/scom-4/servers-without-perf-data-7/"><span class="post-row__meta"><span class="tag">SCOM</span><span class="tag" title="Artikel in het Engels">EN</span></span><span class="post-row__text"><b lang="en">Servers without Perf Data</b><span lang="en">Sometimes it happens that a server stops reporting performance data to SCOM. But we still get alerted when a monitor gets critical. When do you notice this problem?…</span></span><span class="post-row__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a><a class="post-row" href="../../../blog/scom-4/powershell-monitor-6/"><span class="post-row__meta"><span class="tag">SCOM</span><span class="tag" title="Artikel in het Engels">EN</span></span><span class="post-row__text"><b lang="en">Powershell Monitor</b><span lang="en">I was working on a custom monitor at one of my customers using a powershell script. It involved creating a dataset to store some variables coming from a SQL database.…</span></span><span class="post-row__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a></div>
+    <div><a class="btn btn--secondary" href="../../../blog/">Alle artikels <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand brand--footer" href="../../../" aria-label="BP IT Consulting"><img class="logo logo--light" src="../../../assets/img/logo.png?v=0cbea13b97" srcset="../../../assets/img/logo@2x.png?v=12639f55d5 2x" alt="BP IT Consulting" width="72" height="72"><img class="logo logo--dark" src="../../../assets/img/logo-dark.png?v=3818010cc6" srcset="../../../assets/img/logo-dark@2x.png?v=0dacbcd407 2x" alt="BP IT Consulting" width="72" height="72"></a>
+        <p>Consultancy met toegevoegde waarde voor uw business, zodat u zich kan focussen op wat echt belangrijk is.</p>
+      </div>
+      <div>
+        <h2>Diensten</h2>
+        <ul>
+          <li><a href="../../../odoo/">Odoo-implementatie</a></li>
+          <li><a href="../../../monitoring/">Monitoring met SCOM</a></li>
+          <li><a href="../../../monitoring/#vmware">VMware-management pack</a></li>
+          <li><a href="../../../odoo/#hosting">Hosting & licenties</a></li>
+          <li><a href="../../../faq/#support">Support & SLA</a></li>
+          <li><a href="../../../3d-printen/">3D-printen</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Bedrijf</h2>
+        <ul>
+          <li><a href="../../../over-ons/">Over ons</a></li>
+          <li><a href="../../../odoo/#cases">Klanten</a></li>
+          <li><a href="../../../blog/">Blog</a></li>
+          <li><a href="../../../faq/">FAQ</a></li>
+          <li><a href="../../../contact/">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="mailto:hello@bpitconsulting.be">hello@bpitconsulting.be</a></li>
+          <li><a href="tel:+32491621266">+32 491 62 12 66</a></li>
+          <li><a href="https://www.openstreetmap.org/search?query=Menenstraat%20413%2C%208560%20Wevelgem" rel="noopener" target="_blank">Menenstraat 413<br>8560 Wevelgem</a></li>
+          <li><span class="text-secondary">BTW BE0731.635.861</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 BP IT Consulting</span>
+      <span>Deze website gebruikt geen cookies en geen trackers.</span>
+    </div>
+  </div>
+</footer>
+</body>
 </html>

@@ -2,11 +2,153 @@
 <html lang="nl-BE">
 <head>
 <meta charset="utf-8">
-<title>Deze pagina is verhuisd · BP IT Consulting</title>
-<meta name="robots" content="noindex">
-<link rel="canonical" href="https://www.bpitconsulting.be/monitoring/">
-<meta http-equiv="refresh" content="0; url=../../../monitoring/">
-<script>location.replace("../../../monitoring/" + location.search)</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>File Count Management Pack · BP IT Consulting</title>
+<meta name="description" content="I come at a lot of customers to implement or support SCOM. Sometimes the same questions or troubles come up. One of that questions is: “Is it possible to…">
+<meta name="theme-color" content="#F6F5F3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141518" media="(prefers-color-scheme: dark)">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BP IT Consulting">
+<meta property="og:title" content="File Count Management Pack · BP IT Consulting">
+<meta property="og:description" content="I come at a lot of customers to implement or support SCOM. Sometimes the same questions or troubles come up. One of that questions is: “Is it possible to…">
+<meta property="og:image" content="https://www.bpitconsulting.be/assets/img/logo-original.jpg">
+<meta property="og:locale" content="nl_BE">
+<link rel="canonical" href="https://www.bpitconsulting.be/en/blog/scom-4/file-count-management-pack-4/">
+<link rel="icon" href="../../../assets/img/favicon.png?v=6faf3733d2" type="image/png">
+<link rel="apple-touch-icon" href="../../../assets/img/apple-touch-icon.png?v=efde02ba84">
+<link rel="preload" href="../../../assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/css/tokens.css?v=ed8697c50d">
+<link rel="stylesheet" href="../../../assets/css/site.css?v=e9ed3eaaf1">
+<script>try{var m=localStorage.getItem("bpit-theme");if(m)document.documentElement.dataset.theme=m}catch(_){}</script>
+<script src="../../../assets/js/site.js?v=c85934db81" defer></script>
+
 </head>
-<body><p>Deze pagina is verhuisd: <a href="../../../monitoring/">https://www.bpitconsulting.be/monitoring/</a></p></body>
+<body>
+
+<a class="skip-link" href="#main">Ga naar de inhoud</a>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="../../../" aria-label="BP IT Consulting, naar de startpagina">
+      <img class="logo logo--light" src="../../../assets/img/logo.png?v=0cbea13b97" srcset="../../../assets/img/logo@2x.png?v=12639f55d5 2x" alt="BP IT Consulting" width="72" height="72"><img class="logo logo--dark" src="../../../assets/img/logo-dark.png?v=3818010cc6" srcset="../../../assets/img/logo-dark@2x.png?v=0dacbcd407 2x" alt="BP IT Consulting" width="72" height="72">
+    </a>
+    <nav class="nav" id="site-nav" aria-label="Hoofdmenu">
+      <a class="nav-link" href="../../../odoo/">Odoo</a><a class="nav-link" href="../../../monitoring/">Monitoring</a><a class="nav-link" href="../../../3d-printen/">3D-printen</a><a class="nav-link" href="../../../blog/">Blog</a><a class="nav-link" href="../../../faq/">FAQ</a><a class="nav-link" href="../../../over-ons/">Over ons</a><a class="nav-link" href="../../../contact/">Contact</a>
+      <a class="btn btn--primary nav-cta" href="../../../contact/">Plan een kennismaking</a>
+    </nav>
+    <div class="header-actions">
+      <a class="lang-switch" href="../../../en/blog/scom-4/file-count-management-pack-4/" hreflang="en" lang="en"
+         aria-label="Read this page in English">EN</a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false"
+        data-label-dark="Donkere modus inschakelen"
+        data-label-light="Lichte modus inschakelen"
+        aria-label="Kleurmodus wisselen">
+        <span class="theme-icon-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span><span class="theme-icon-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-14.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>
+      </button>
+      <button class="icon-btn menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-nav"
+        aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <a class="btn btn--primary btn--sm header-cta" href="../../../contact/">Plan een kennismaking</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<article class="section post" style="padding-top: var(--spacing-12)">
+  <div class="container post-layout">
+    <div class="post-main">
+      <p class="breadcrumb"><a href="../../../blog/">Blog</a> / <a href="../../../blog/scom-4/">SCOM</a></p>
+      <h1 lang="en">File Count Management Pack</h1>
+      <p class="post-byline supporting">Bert Pinoy · BP IT Consulting · Artikel in het Engels</p>
+      <div class="prose post-body" lang="en"><p>Hi,</p>
+<p>I come at a lot of customers to implement or support SCOM. Sometimes the same questions or troubles come up.</p>
+<p>One of that questions is: “Is it possible to monitor the count of files (with a specific extension) in a share?”</p>
+<p>The answer to this question is yes and no. There is a possibility to count files on Windows Servers that have an agent installed using this management pack: <a href="http://www.systemcentercentral.com/pack-catalog/file-system-management-pack-2/" target="_blank" rel="noopener">http://www.systemcentercentral.com/pack-catalog/file-system-management-pack-2/</a> but for shares located on non-Windows Servers, let’s say on a SAN for example I haven’t found a solution available.</p>
+<p>Therefore I created my own management pack to monitor the file count, independent of the location of the file share (Windows Server or not).</p>
+<p>In this post I describe how the management pack works. With the management pack you can count files with a specific extension (or no extension if everything should be counted) in a share (optionally also subfolders included).</p>
+<p>There is also the ability to add a specific age zo the given scenario is possible: Count if there are more then 20 files in a share (subfolders included) that are older then 10 minutes.</p>
+<p>First of all we need a seed discovery which is targeted to a registry key located on a SCOM agent monitored Windows Server.</p>
+<p>The value in the registry is located under SOFTWARE\Filecount. The value is “CSV” and it should contain the path to a CSV file. The server will be discovered as a “File Count Watcher Node”</p>
+</p><figure class="post-figure"><a href="../../../assets/img/blog/file-count-management-pack/1.webp?v=670e3096d9" target="_blank" rel="noopener"><img src="../../../assets/img/blog/file-count-management-pack/1.webp?v=670e3096d9" alt="File Count Management Pack (1)" width="768" height="298" loading="lazy"></a></figure><p>
+<p>Next stop is the csv file itself, for every share to be monitored it should contain a line with a specific syntax shown in the screenshot below</p>
+<figure class="post-figure"><a href="../../../assets/img/blog/file-count-management-pack/2.webp?v=71b2a58b7f" target="_blank" rel="noopener"><img src="../../../assets/img/blog/file-count-management-pack/2.webp?v=71b2a58b7f" alt="File Count Management Pack (2)" width="566" height="174" loading="lazy"></a></figure>
+<p>Different parameters are added:</p>
+<ul><li><p>ID</p><ul><li>Must be unique per share</li></ul></li><li><p>Share</p><ul><li>UNC path of the share</li></ul></li><li><p>Extension</p><ul><li>The extension of the files that needs to be counted, leave empty to count all files in the share</li></ul></li><li><p>Count</p><ul><li>How many files must be present for a critical state</li></ul></li><li><p>Time</p><ul><li>This is the time in minutes of the maximum file age of file count</li></ul></li><li><p>Recurse</p><ul><li>0 = No need to count files in subfolders</li><li>1 = Count also files in subfolders</li></ul></li></ul>
+<p>When the info is filled in, SCOM will discover every line as a “File Count Share”. The properties are used to configure the monitoring.</p>
+</p><figure class="post-figure"><a href="../../../assets/img/blog/file-count-management-pack/3.webp?v=185d045a63" target="_blank" rel="noopener"><img src="../../../assets/img/blog/file-count-management-pack/3.webp?v=185d045a63" alt="File Count Management Pack (3)" width="749" height="636" loading="lazy"></a></figure><p>
+<p>A monitor is also defined based on the properties filled in the csv file, but it’s basically a powershell script with necessary parameters.</p>
+<p>The core of the script is this command:</p>
+<p><em>$count  = Get-ChildItem -Recurse $strShare\$strExtension | where{$_.LastWriteTime -le (Get-Date).AddMinutes($strAge)}|Measure-Object |%{$_.Count}</em></p>
+<p>The file count is also gathered as a performance counter so it can be included in reporting or in a Squared Up dashboard for example.</p>
+</p><figure class="post-figure"><a href="../../../assets/img/blog/file-count-management-pack/4.webp?v=da97b00fce" target="_blank" rel="noopener"><img src="../../../assets/img/blog/file-count-management-pack/4.webp?v=da97b00fce" alt="File Count Management Pack (4)" width="768" height="385" loading="lazy"></a></figure><p>
+<p>The management pack is also configured to use a specific Run As account. This account needs rights on the shares: at least Read-only Share rights and Read-Only NTFS rights.</p>
+<figure class="post-figure"><a href="../../../assets/img/blog/file-count-management-pack/5.webp?v=efe19c6665" target="_blank" rel="noopener"><img src="../../../assets/img/blog/file-count-management-pack/5.webp?v=efe19c6665" alt="File Count Management Pack (5)" width="509" height="120" loading="lazy"></a></figure>
+<p>I’ve been able to help some customers already by using this management pack.</p>
+<p>The first customer where I set this up is a big hospital in Belgium where they use this management pack to monitor shares which are used to store (and process) images and movies made during surgery.</p>
+<p>The content should be processed from the network share and transferred somewhere else but sometimes the processing hangs and the share is getting full without anyone knowing. Since they have the management pack in place this hasn’t happened anymore.</p>
+<p>If you have interest in the management pack, I’ve made it available via GitHub: <a href="https://github.com/bpinoy/ManagementPacks/tree/master/File%20Count%20MP" target="_blank" rel="noopener">https://github.com/bpinoy/ManagementPacks/tree/master/File%20Count%20MP</a></p>
+<p>Hope this helps!</p></div>
+    </div>
+    <aside class="post-aside">
+      <div class="card">
+        <h2 style="font-size: var(--font-size-lg)">Hulp nodig met SCOM?</h2>
+        <p>Van health check tot maatwerk management packs en SquaredUp-dashboards.</p>
+        <a class="btn btn--primary btn--sm" href="../../../monitoring/">Meer info <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      </div>
+    </aside>
+  </div>
+</article>
+<section class="section section--muted" aria-labelledby="more-title">
+  <div class="container stack" style="--stack-gap: var(--spacing-6)">
+    <h2 id="more-title">Meer artikels</h2>
+    <div class="post-list"><a class="post-row" href="../../../blog/scom-4/file-count-management-pack-updated-8/"><span class="post-row__meta"><span class="tag">SCOM</span><span class="tag" title="Artikel in het Engels">EN</span></span><span class="post-row__text"><b lang="en">File Count Management Pack Updated!</b><span lang="en">I’ve updated the File count management pack, check it out: Location of registry key changes (HKLM/Software/Filecount –&gt; HKLM/Software/SCOM/Filecount) Added perf rule to…</span></span><span class="post-row__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a><a class="post-row" href="../../../blog/scom-4/servers-without-perf-data-7/"><span class="post-row__meta"><span class="tag">SCOM</span><span class="tag" title="Artikel in het Engels">EN</span></span><span class="post-row__text"><b lang="en">Servers without Perf Data</b><span lang="en">Sometimes it happens that a server stops reporting performance data to SCOM. But we still get alerted when a monitor gets critical. When do you notice this problem?…</span></span><span class="post-row__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a><a class="post-row" href="../../../blog/scom-4/powershell-monitor-6/"><span class="post-row__meta"><span class="tag">SCOM</span><span class="tag" title="Artikel in het Engels">EN</span></span><span class="post-row__text"><b lang="en">Powershell Monitor</b><span lang="en">I was working on a custom monitor at one of my customers using a powershell script. It involved creating a dataset to store some variables coming from a SQL database.…</span></span><span class="post-row__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a></div>
+    <div><a class="btn btn--secondary" href="../../../blog/">Alle artikels <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand brand--footer" href="../../../" aria-label="BP IT Consulting"><img class="logo logo--light" src="../../../assets/img/logo.png?v=0cbea13b97" srcset="../../../assets/img/logo@2x.png?v=12639f55d5 2x" alt="BP IT Consulting" width="72" height="72"><img class="logo logo--dark" src="../../../assets/img/logo-dark.png?v=3818010cc6" srcset="../../../assets/img/logo-dark@2x.png?v=0dacbcd407 2x" alt="BP IT Consulting" width="72" height="72"></a>
+        <p>Consultancy met toegevoegde waarde voor uw business, zodat u zich kan focussen op wat echt belangrijk is.</p>
+      </div>
+      <div>
+        <h2>Diensten</h2>
+        <ul>
+          <li><a href="../../../odoo/">Odoo-implementatie</a></li>
+          <li><a href="../../../monitoring/">Monitoring met SCOM</a></li>
+          <li><a href="../../../monitoring/#vmware">VMware-management pack</a></li>
+          <li><a href="../../../odoo/#hosting">Hosting & licenties</a></li>
+          <li><a href="../../../faq/#support">Support & SLA</a></li>
+          <li><a href="../../../3d-printen/">3D-printen</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Bedrijf</h2>
+        <ul>
+          <li><a href="../../../over-ons/">Over ons</a></li>
+          <li><a href="../../../odoo/#cases">Klanten</a></li>
+          <li><a href="../../../blog/">Blog</a></li>
+          <li><a href="../../../faq/">FAQ</a></li>
+          <li><a href="../../../contact/">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="mailto:hello@bpitconsulting.be">hello@bpitconsulting.be</a></li>
+          <li><a href="tel:+32491621266">+32 491 62 12 66</a></li>
+          <li><a href="https://www.openstreetmap.org/search?query=Menenstraat%20413%2C%208560%20Wevelgem" rel="noopener" target="_blank">Menenstraat 413<br>8560 Wevelgem</a></li>
+          <li><span class="text-secondary">BTW BE0731.635.861</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 BP IT Consulting</span>
+      <span>Deze website gebruikt geen cookies en geen trackers.</span>
+    </div>
+  </div>
+</footer>
+</body>
 </html>
