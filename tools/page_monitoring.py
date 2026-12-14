@@ -89,7 +89,7 @@ def page_monitoring(c: b.Ctx) -> str:
     )
 
     experience = [
-        (t("Overheid", "Government"), t("Sinds 2019", "Since 2019"),
+        (t("Vakbond", "Trade union"), t("Sinds 2019", "Since 2019"),
          t("Beheer en uitbreiding van de SCOM-omgeving, maatwerk management packs, SquaredUp-dashboards voor meerdere IT-teams, migratie van SCOM 2019 naar 2022 en integratie met TOPdesk.",
            "Managing and expanding the SCOM environment, custom management packs, SquaredUp dashboards for several IT teams, migration from SCOM 2019 to 2022 and integration with TOPdesk.")),
         (t("Internationale retailgroep", "International retail group"), t("Sinds 2021", "Since 2021"),
