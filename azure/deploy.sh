@@ -8,7 +8,9 @@ set -euo pipefail
 RG="${RG:-rg-bpitconsulting-contact}"
 LOCATION="${LOCATION:-westeurope}"
 NAME="${NAME:-func-bpitconsulting-contact}"
-MAIL="${MAIL:-hello@bpitconsulting.be}"
+# MAIL_FROM must be the primary address of the mailbox (hello@bpitconsulting.be is an alias of it).
+MAIL_FROM="${MAIL_FROM:-${MAIL:-hello@bpit.consulting}}"
+MAIL_TO="${MAIL_TO:-hello@bpitconsulting.be}"
 cd "$(dirname "$0")"
 
 echo "Subscription: $(az account show --query name -o tsv)"
@@ -23,7 +25,7 @@ az group create -n "$RG" -l "$LOCATION" -o none
 
 echo "Deploying resources (a few minutes)…"
 read -r ENDPOINT PRINCIPAL < <(az deployment group create -g "$RG" -n contact-form \
-  -f infra/main.bicep -p functionAppName="$NAME" mailFrom="$MAIL" mailTo="$MAIL" \
+  -f infra/main.bicep -p functionAppName="$NAME" mailFrom="$MAIL_FROM" mailTo="$MAIL_TO" \
   --query "[properties.outputs.endpoint.value, properties.outputs.principalId.value]" -o tsv | paste -sd' ')
 
 echo "Packaging the function…"
@@ -48,8 +50,8 @@ Done.
   Endpoint:            $ENDPOINT
   Managed identity:    object id $PRINCIPAL, app id $APPID
 
-Next: allow the function to send from $MAIL (once), in a new Cloud Shell PowerShell session (type pwsh):
-  ./setup-mail.ps1 -PrincipalId $PRINCIPAL -AppId $APPID -Mailbox $MAIL
+Next: allow the function to send from $MAIL_FROM (once), in a new Cloud Shell PowerShell session (type pwsh):
+  ./setup-mail.ps1 -PrincipalId $PRINCIPAL -AppId $APPID -Mailbox $MAIL_FROM
 
 Then test it:
   ./test-endpoint.sh $ENDPOINT

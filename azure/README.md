@@ -53,7 +53,9 @@ the Azure CLI, Node.js and the Exchange Online module.
    cd website/azure && ./deploy.sh
    ```
    Options: `RG=…`, `LOCATION=…` (default `westeurope`), `NAME=…` (default
-   `func-bpitconsulting-contact`, must be globally unique), `MAIL=…`. At the end it
+   `func-bpitconsulting-contact`, must be globally unique), `MAIL_FROM=…` (default
+   `hello@bpit.consulting`: the primary address of the mailbox, Graph cannot send from an
+   alias) and `MAIL_TO=…` (default `hello@bpitconsulting.be`). At the end it
    prints the endpoint and the managed identity id.
 
 2. **Mail permission** (a new PowerShell session: type `pwsh`), as an Exchange administrator:

@@ -8,8 +8,8 @@ param location string = resourceGroup().location
 @description('Name of the Function App, becomes <name>.azurewebsites.net. Must be globally unique.')
 param functionAppName string = 'func-bpitconsulting-contact'
 
-@description('Mailbox that sends the mail (shared mailbox in Microsoft 365).')
-param mailFrom string = 'hello@bpitconsulting.be'
+@description('Primary address of the mailbox that sends the mail (hello@bpitconsulting.be is an alias of it).')
+param mailFrom string = 'hello@bpit.consulting'
 
 @description('Where the form submissions go.')
 param mailTo string = 'hello@bpitconsulting.be'
