@@ -1,0 +1,15 @@
+{
+  "name": "bpitconsulting-contact",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Contact form for www.bpitconsulting.be: mails form submissions via Microsoft Graph",
+  "main": "src/functions/*.js",
+  "type": "commonjs",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "@azure/functions": "^4.17.1"
+  }
+}

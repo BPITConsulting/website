@@ -56,38 +56,64 @@
     revealables.forEach((el) => el.setAttribute("data-shown", ""));
   }
 
-  // ---- Forms → pre-filled e-mail (static hosting, no backend needed) -----
-  // Replace with a form service (e.g. Formspree) by setting data-endpoint.
+  // ---- Forms -----------------------------------------------------------
+  // Forms: with data-endpoint they post to the Azure Function (azure/README.md);
+  // without one, or when sending fails, a pre-filled e-mail opens in the visitor's mail app.
+  const INTERNAL = new Set(["form", "lang", "website2", "opened", "page"]);
+  const opened = Date.now();
+
   document.querySelectorAll("form[data-mailto]").forEach((form) => {
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (!form.reportValidity()) return;
-      const data = new FormData(form);
-      const status = form.querySelector(".form-status");
-      const endpoint = form.dataset.endpoint;
+    const status = form.querySelector(".form-status");
+    const error = form.querySelector(".form-error");
+    const button = form.querySelector('button[type="submit"]');
 
-      if (endpoint) {
-        try {
-          const res = await fetch(endpoint, { method: "POST", body: data, headers: { Accept: "application/json" } });
-          if (!res.ok) throw new Error(String(res.status));
-          form.reset();
-          status?.setAttribute("data-visible", "");
-          return;
-        } catch { /* fall back to e-mail below */ }
-      }
+    const show = (el, text) => { if (!el) return; if (text) el.textContent = text; el.hidden = false; el.setAttribute("data-visible", ""); el.focus?.(); };
+    const hide = (el) => { if (!el) return; el.hidden = el.classList.contains("form-error"); el.removeAttribute("data-visible"); };
 
+    const openMail = (data, lead) => {
       const subjectField = form.dataset.subjectField;
       const subject = `${form.dataset.subjectPrefix || ""}${subjectField ? data.get(subjectField) || "" : ""}`.trim();
       const lines = [];
       for (const [key, value] of data.entries()) {
-        if (value instanceof File || !String(value).trim()) continue;
+        if (INTERNAL.has(key) || value instanceof File || !String(value).trim()) continue;
         const label = form.querySelector(`[name="${CSS.escape(key)}"]`)?.closest(".field")?.querySelector("label, legend")?.textContent?.replace("*", "").trim() || key;
         lines.push(`${label}: ${value}`);
       }
       if (form.dataset.footer) lines.push("", form.dataset.footer);
-      const href = `mailto:${form.dataset.mailto}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
-      location.href = href;
-      status?.setAttribute("data-visible", "");
+      location.href = `mailto:${form.dataset.mailto}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
+      show(status, `${lead ? lead + " " : ""}${status?.dataset.mailtoText || ""}`);
+    };
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      hide(status); hide(error);
+      if (!form.reportValidity()) return;
+      const data = new FormData(form);
+      const endpoint = form.dataset.endpoint;
+      if (!endpoint) return openMail(data);
+
+      data.set("opened", String(opened));
+      data.set("page", location.pathname);
+      const en = document.documentElement.lang === "en";
+      button?.setAttribute("aria-busy", "true");
+      try {
+        const res = await fetch(endpoint, { method: "POST", body: data, headers: { Accept: "application/json" } });
+        if (res.ok) {
+          form.classList.add("form--sent");
+          show(status, status?.dataset.sent);
+          status?.setAttribute("tabindex", "-1");
+          status?.focus();
+          return;
+        }
+        let message = "";
+        try { message = (await res.json()).error || ""; } catch { /* no JSON */ }
+        if (res.status === 400 || res.status === 429) { if (message) return show(error, message + "."); }
+        openMail(data, en ? "Sending failed." : "Versturen lukte niet.");
+      } catch {
+        openMail(data, en ? "No connection." : "Geen verbinding.");
+      } finally {
+        button?.removeAttribute("aria-busy");
+      }
     });
   });
 })();

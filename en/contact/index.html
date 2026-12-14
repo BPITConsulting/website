@@ -18,10 +18,10 @@
 <link rel="icon" href="../../assets/img/favicon.png?v=6faf3733d2" type="image/png">
 <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png?v=efde02ba84">
 <link rel="preload" href="../../assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/css/tokens.css?v=ed8697c50d">
-<link rel="stylesheet" href="../../assets/css/site.css?v=e9ed3eaaf1">
+<link rel="stylesheet" href="../../assets/css/tokens.css?v=b96d9814a2">
+<link rel="stylesheet" href="../../assets/css/site.css?v=c7d1bfb2a1">
 <script>try{var m=localStorage.getItem("bpit-theme");if(m)document.documentElement.dataset.theme=m}catch(_){}</script>
-<script src="../../assets/js/site.js?v=c85934db81" defer></script>
+<script src="../../assets/js/site.js?v=fe37813b8d" defer></script>
 
 </head>
 <body>
@@ -81,6 +81,7 @@
     </div>
     <div class="card form-card">
       <form class="form" data-mailto="hello@bpitconsulting.be" data-subject-prefix="Website enquiry: " data-subject-field="subject">
+        <input type="hidden" name="form" value="contact"><input type="hidden" name="lang" value="en"><div class="hp" aria-hidden="true"><label for="contact-website2">Leave this field empty</label><input id="contact-website2" name="website2" tabindex="-1" autocomplete="off"></div>
         <div class="form-row">
           <div class="field"><label for="c-name">Name <span class="req">*</span></label><input class="input" id="c-name" name="name" autocomplete="name" required></div>
           <div class="field"><label for="c-company">Company</label><input class="input" id="c-company" name="company" autocomplete="organization"></div>
@@ -92,8 +93,7 @@
         <div class="field"><label for="c-subject">Subject <span class="req">*</span></label><input class="input" id="c-subject" name="subject" required></div>
         <div class="field"><label for="c-question">Your question <span class="req">*</span></label><textarea class="input" id="c-question" name="question" required></textarea></div>
         <div class="cluster"><button class="btn btn--primary" type="submit">Send <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button></div>
-        <p class="form-note">Sending opens your e-mail app with a pre-filled message.</p>
-        <p class="form-status" role="status">Your e-mail app has opened. Send the message from there.</p>
+        <p class="form-note">Sending opens your e-mail app with a pre-filled message.</p><p class="form-error" role="alert" hidden></p><p class="form-status" role="status" data-sent="Thank you, your message has been sent. We&#x27;ll get back to you as soon as possible." data-mailto-text="Your e-mail app has opened. Send the message from there.">Your e-mail app has opened. Send the message from there.</p>
       </form>
     </div>
   </div>

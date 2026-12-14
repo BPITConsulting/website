@@ -69,6 +69,8 @@
   --color-warning: light-dark(#946200, #FFCE2F);
   --color-text-warning: light-dark(#8A5A00, #FFCE2F);
   --color-error: light-dark(#C9303A, #FF705D);
+  --color-error-muted: light-dark(#FBE1E2, #FF705D2E);
+  --color-text-error: light-dark(#A8222B, #FF8A7A);
   --color-shadow: light-dark(#0000001A, #0000004D);
 
   /* ---- Spacing: 4px grid, expressed in rem --------------------------- */

@@ -33,7 +33,7 @@ jobs:
         run: python3 tools/build.py
       - name: Collect public files
         run: |
-          rsync -a --exclude '.git' --exclude '.github' --exclude 'tools' --exclude '_site' \
+          rsync -a --exclude '.git' --exclude '.github' --exclude 'tools' --exclude 'azure' --exclude '_site' \
             --exclude 'README.md' --exclude '.gitignore' ./ _site/
       - uses: actions/upload-pages-artifact@v3
         with:

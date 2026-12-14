@@ -442,6 +442,15 @@ fieldset.field { border: 0; padding: 0; }
 .form-note { font-size: var(--font-size-sm); color: var(--color-text-secondary); }
 .form-status { display: none; padding: var(--spacing-3) var(--spacing-4); border-radius: var(--radius-element); background: var(--color-success-muted); font-size: var(--font-size-sm); }
 .form-status[data-visible] { display: block; }
+.form-error { padding: var(--spacing-3) var(--spacing-4); border-radius: var(--radius-element); background: var(--color-error-muted); color: var(--color-text-error); font-size: var(--font-size-sm); }
+.form-error[hidden] { display: none; }
+.form-hint { display: block; margin-top: var(--spacing-1); font-size: var(--font-size-sm); color: var(--color-text-secondary); }
+input[type="file"].input { padding: var(--spacing-2); cursor: pointer; }
+input[type="file"].input::file-selector-button { margin-right: var(--spacing-3); padding: var(--spacing-1) var(--spacing-3); border: 1px solid var(--color-border-emphasized); border-radius: calc(var(--radius-element) - var(--spacing-1)); background: var(--color-background-muted); color: var(--color-text-primary); font: inherit; cursor: pointer; }
+/* Honeypot: invisible to people, bots fill it in */
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.form--sent > :not(.form-status) { display: none !important; }
+.btn[aria-busy="true"] { opacity: .7; pointer-events: none; }
 
 .contact-list { list-style: none; padding: 0; display: grid; border-top: var(--border-width) solid var(--color-border); }
 .contact-list li { display: grid; grid-template-columns: auto 1fr; gap: var(--spacing-4); align-items: center; padding-block: var(--spacing-4); border-bottom: var(--border-width) solid var(--color-border); }

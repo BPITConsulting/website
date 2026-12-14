@@ -22,6 +22,8 @@ from icons import icon  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE_URL = "https://www.bpitconsulting.be"
+# Azure Function that mails the forms (see azure/README.md). Empty: the forms open the visitor's e-mail app.
+CONTACT_ENDPOINT = os.environ.get("CONTACT_ENDPOINT", "")
 YEAR = _dt.date.today().year
 BASE_PATH = "/" + os.environ.get("BASE_PATH", "").strip("/") + "/" if os.environ.get("BASE_PATH", "").strip("/") else "/"
 
@@ -646,6 +648,25 @@ def page_odoo(c: Ctx) -> str:
                   body)
 
 
+def form_extra(c: "Ctx", kind: str) -> tuple[str, str]:
+    """Attributes and hidden fields shared by the forms that the Azure Function accepts."""
+    attrs = f' data-endpoint="{e(CONTACT_ENDPOINT)}"' if CONTACT_ENDPOINT else ""
+    hidden = (f'<input type="hidden" name="form" value="{kind}"><input type="hidden" name="lang" value="{c.lang}">'
+              f'<div class="hp" aria-hidden="true"><label for="{kind}-website2">{t("Laat dit veld leeg", "Leave this field empty")}</label>'
+              f'<input id="{kind}-website2" name="website2" tabindex="-1" autocomplete="off"></div>')
+    return attrs, hidden
+
+
+def form_messages(c: "Ctx", mailto_note: str, mailto_status: str) -> str:
+    sent = t("Bedankt, uw bericht is verstuurd. U krijgt zo snel mogelijk een antwoord.",
+             "Thank you, your message has been sent. We'll get back to you as soon as possible.")
+    note = (t("Uw bericht gaat rechtstreeks naar ons, uw e-mailadres gebruiken we enkel om te antwoorden.",
+              "Your message comes straight to us; we only use your e-mail address to reply.") if CONTACT_ENDPOINT else mailto_note)
+    return ((f'<p class="form-note">{note}</p>' if note else "")
+            + f'<p class="form-error" role="alert" hidden></p>'
+            f'<p class="form-status" role="status" data-sent="{e(sent)}" data-mailto-text="{e(mailto_status)}">{mailto_status}</p>')
+
+
 def page_print(c: Ctx) -> str:
     colors = [
         ("Black", "#1A1A1A"), ("Jade White", "#F2F2EE"), ("Orange", "#FF6A13"), ("Red", "#C12E1F"),
@@ -673,6 +694,13 @@ def page_print(c: Ctx) -> str:
     ]
     prefix = t("3D-printaanvraag: ", "3D print request: ")
     footer_note = t("(Vergeet niet uw STL- of 3MF-bestand als bijlage toe te voegen.)", "(Remember to attach your STL or 3MF file.)")
+    intro = (t("Vul het formulier in en voeg uw STL- of 3MF-bestand toe. U krijgt binnen 24 uur een offerte.",
+               "Fill in the form and attach your STL or 3MF file. You'll get a quote within 24 hours.") if CONTACT_ENDPOINT else
+             t("Vul het formulier in. Bij verzenden opent uw e-mailprogramma met een ingevuld bericht: voeg daar uw STL- of 3MF-bestand als bijlage toe.",
+               "Fill in the form. When you send it, your e-mail app opens with a pre-filled message: attach your STL or 3MF file there."))
+    f_attrs, f_hidden = form_extra(c, "print")
+    upload = (f'''<div class="field"><label for="p-files">{t("Bestanden", "Files")}</label><input class="input" id="p-files" name="files" type="file" multiple accept=".stl,.3mf,.step,.stp,.obj,.zip,.png,.jpg,.jpeg,.pdf"><small class="form-hint">{t("STL, 3MF, STEP, OBJ, ZIP, foto of PDF. Samen hoogstens 3 MB; grotere bestanden kan u daarna mailen.", "STL, 3MF, STEP, OBJ, ZIP, photo or PDF. Up to 3 MB in total; larger files can be e-mailed afterwards.")}</small></div>'''
+              if CONTACT_ENDPOINT else "")
     body = f"""
 {page_header(c, t("3D-printen", "3D printing"),
              t("Uw ontwerp, geprint en tot bij u geleverd", "Your design, printed and delivered to your door"),
@@ -708,8 +736,7 @@ def page_print(c: Ctx) -> str:
     <div class="stack">
       <span class="eyebrow">{t("Aanvraag", "Request")}</span>
       <h2 id="request-title">{t("Vraag uw offerte aan", "Request your quote")}</h2>
-      <p class="text-secondary">{t("Vul het formulier in. Bij verzenden opent uw e-mailprogramma met een ingevuld bericht: voeg daar uw STL- of 3MF-bestand als bijlage toe.",
-                                    "Fill in the form. When you send it, your e-mail app opens with a pre-filled message: attach your STL or 3MF file there.")}</p>
+      <p class="text-secondary">{intro}</p>
       <ul class="checklist">
         <li>{icon('clock')}<span>{t("Offerte binnen 24 uur", "Quote within 24 hours")}</span></li>
         <li>{icon('truck')}<span>{t("Verzending inbegrepen", "Shipping included")}</span></li>
@@ -717,7 +744,8 @@ def page_print(c: Ctx) -> str:
       </ul>
     </div>
     <div class="card form-card">
-      <form class="form" data-mailto="{COMPANY['email']}" data-subject-prefix="{e(prefix)}" data-subject-field="subject" data-footer="{e(footer_note)}">
+      <form class="form" data-mailto="{COMPANY['email']}" data-subject-prefix="{e(prefix)}" data-subject-field="subject" data-footer="{e(footer_note)}"{f_attrs}>
+        {f_hidden}
         <fieldset class="field">
           <legend>{t("Ik bestel als", "I'm ordering as")}</legend>
           <div class="segmented">
@@ -740,8 +768,9 @@ def page_print(c: Ctx) -> str:
         </div>
         <div class="field"><label for="p-subject">{t("Onderwerp", "Subject")} <span class="req">*</span></label><input class="input" id="p-subject" name="subject" required placeholder="{t('bv. vervangonderdeel voor fietsdrager', 'e.g. replacement part for a bike rack')}"></div>
         <div class="field"><label for="p-notes">{t("Toelichting", "Notes")}</label><textarea class="input" id="p-notes" name="notes" placeholder="{t('Aantal stuks, afmetingen, deadline…', 'Quantity, dimensions, deadline…')}"></textarea></div>
+        {upload}
         <div class="cluster"><button class="btn btn--primary" type="submit">{t("Aanvraag verzenden", "Send request")} {icon('arrow-right', 'arrow')}</button></div>
-        <p class="form-status" role="status">{t("Uw e-mailprogramma is geopend. Vergeet uw bestand niet toe te voegen.", "Your e-mail app has opened. Don't forget to attach your file.")}</p>
+        {form_messages(c, "", t("Uw e-mailprogramma is geopend. Vergeet uw bestand niet toe te voegen.", "Your e-mail app has opened. Don't forget to attach your file."))}
       </form>
     </div>
   </div>
@@ -903,6 +932,7 @@ def page_about(c: Ctx) -> str:
 
 def page_contact(c: Ctx) -> str:
     prefix = t("Contact via website: ", "Website enquiry: ")
+    f_attrs, f_hidden = form_extra(c, "contact")
     body = f"""
 {page_header(c, "Contact", t("Laten we kennismaken", "Let's get acquainted"),
              t("Bedankt voor uw interesse. Vul het formulier in en we nemen zo snel mogelijk contact met u op.",
@@ -926,7 +956,8 @@ def page_contact(c: Ctx) -> str:
       </div>
     </div>
     <div class="card form-card">
-      <form class="form" data-mailto="{COMPANY['email']}" data-subject-prefix="{e(prefix)}" data-subject-field="subject">
+      <form class="form" data-mailto="{COMPANY['email']}" data-subject-prefix="{e(prefix)}" data-subject-field="subject"{f_attrs}>
+        {f_hidden}
         <div class="form-row">
           <div class="field"><label for="c-name">{t("Naam", "Name")} <span class="req">*</span></label><input class="input" id="c-name" name="name" autocomplete="name" required></div>
           <div class="field"><label for="c-company">{t("Bedrijf", "Company")}</label><input class="input" id="c-company" name="company" autocomplete="organization"></div>
@@ -938,8 +969,8 @@ def page_contact(c: Ctx) -> str:
         <div class="field"><label for="c-subject">{t("Onderwerp", "Subject")} <span class="req">*</span></label><input class="input" id="c-subject" name="subject" required></div>
         <div class="field"><label for="c-question">{t("Uw vraag", "Your question")} <span class="req">*</span></label><textarea class="input" id="c-question" name="question" required></textarea></div>
         <div class="cluster"><button class="btn btn--primary" type="submit">{t("Verzenden", "Send")} {icon('arrow-right', 'arrow')}</button></div>
-        <p class="form-note">{t("Bij verzenden opent uw e-mailprogramma met een ingevuld bericht.", "Sending opens your e-mail app with a pre-filled message.")}</p>
-        <p class="form-status" role="status">{t("Uw e-mailprogramma is geopend. Verstuur het bericht daar.", "Your e-mail app has opened. Send the message from there.")}</p>
+        {form_messages(c, t("Bij verzenden opent uw e-mailprogramma met een ingevuld bericht.", "Sending opens your e-mail app with a pre-filled message."),
+                       t("Uw e-mailprogramma is geopend. Verstuur het bericht daar.", "Your e-mail app has opened. Send the message from there."))}
       </form>
     </div>
   </div>

@@ -1,0 +1,14 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "FUNCTIONS_WORKER_RUNTIME": "node",
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+    "MAIL_FROM": "hello@bpitconsulting.be",
+    "MAIL_TO": "hello@bpitconsulting.be",
+    "ALLOWED_ORIGINS": "https://www.bpitconsulting.be,https://bpitconsulting.be,http://localhost:8000",
+    "GRAPH_TENANT_ID": "",
+    "GRAPH_CLIENT_ID": "",
+    "GRAPH_CLIENT_SECRET": "",
+    "DRY_RUN": "1"
+  }
+}

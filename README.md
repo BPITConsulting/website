@@ -15,13 +15,14 @@ The BP IT Consulting website: a fast, static, bilingual (NL/EN) site hosted on G
 ```
 assets/css/tokens.css   design tokens (colours, spacing, radius, type, motion)
 assets/css/site.css     components & layout, using tokens only
-assets/js/site.js       theme toggle, mobile menu, scroll reveal, mailto forms
+assets/js/site.js       theme toggle, mobile menu, scroll reveal, forms
 assets/img              original logo (light + dark-mode variant), photos, client logos
 assets/fonts
 tools/build.py          ALL page content (Dutch + English) and templates
 tools/icons.py          inline SVG icons
 tools/page_*.py         monitoring and blog pages
 tools/blog_posts.json   blog posts migrated from the old site
+azure/                  contact form backend (Azure Function, see azure/README.md)
 index.html, odoo/, …    generated Dutch pages
 en/…                    generated English pages
 ```
@@ -62,18 +63,18 @@ To change the brand colour, edit the `--color-accent*` tokens in `assets/css/tok
 
 ### Custom domain (www.bpitconsulting.be)
 
-When you are ready to switch over from the current Odoo site:
-
-1. Add a file named `CNAME` at the repository root containing `www.bpitconsulting.be`.
-2. At your DNS provider:
-   - `www`: a `CNAME` record pointing to `<owner>.github.io`
-   - apex `bpitconsulting.be`: `A` records to `185.199.108.153`, `185.199.109.153`,
-     `185.199.110.153`, `185.199.111.153` (GitHub's Pages addresses)
-3. In **Settings → Pages**, enter the custom domain and tick **Enforce HTTPS**.
+1. At the DNS provider (GoDaddy):
+   - `www`: a `CNAME` record pointing to `bpitconsulting.github.io`
+   - apex `bpitconsulting.be`: only the 4 `A` records `185.199.108.153`, `185.199.109.153`,
+     `185.199.110.153`, `185.199.111.153` (no GoDaddy forwarding)
+   - leave the Microsoft 365 records (MX, autodiscover, SPF/DMARC TXT) alone
+2. In **Settings → Pages → Custom domain**, enter `www.bpitconsulting.be` and tick **Enforce HTTPS**
+   once the certificate is issued. With deployment through GitHub Actions no `CNAME` file is needed.
 
 ## Forms
 
-GitHub Pages has no server, so the contact and 3D-print forms open the visitor's e-mail
-app with a pre-filled message to `hello@bpitconsulting.be`. To receive submissions
-directly instead, create a form endpoint (e.g. Formspree) and add
-`data-endpoint="https://…"` to the `<form>` elements in `tools/build.py`.
+The contact and 3D-print forms post to an Azure Function that mails the submission from
+the shared mailbox `hello@bpitconsulting.be` through Microsoft Graph (see
+[`azure/README.md`](azure/README.md)). The endpoint is set in `CONTACT_ENDPOINT` in
+`tools/build.py`. While it is empty, or when sending fails, the forms open the visitor's
+e-mail app with a pre-filled message instead.

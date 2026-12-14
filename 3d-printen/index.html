@@ -18,10 +18,10 @@
 <link rel="icon" href="../assets/img/favicon.png?v=6faf3733d2" type="image/png">
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png?v=efde02ba84">
 <link rel="preload" href="../assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/tokens.css?v=ed8697c50d">
-<link rel="stylesheet" href="../assets/css/site.css?v=e9ed3eaaf1">
+<link rel="stylesheet" href="../assets/css/tokens.css?v=b96d9814a2">
+<link rel="stylesheet" href="../assets/css/site.css?v=c7d1bfb2a1">
 <script>try{var m=localStorage.getItem("bpit-theme");if(m)document.documentElement.dataset.theme=m}catch(_){}</script>
-<script src="../assets/js/site.js?v=c85934db81" defer></script>
+<script src="../assets/js/site.js?v=fe37813b8d" defer></script>
 
 </head>
 <body>
@@ -99,6 +99,7 @@
     </div>
     <div class="card form-card">
       <form class="form" data-mailto="hello@bpitconsulting.be" data-subject-prefix="3D-printaanvraag: " data-subject-field="subject" data-footer="(Vergeet niet uw STL- of 3MF-bestand als bijlage toe te voegen.)">
+        <input type="hidden" name="form" value="print"><input type="hidden" name="lang" value="nl"><div class="hp" aria-hidden="true"><label for="print-website2">Laat dit veld leeg</label><input id="print-website2" name="website2" tabindex="-1" autocomplete="off"></div>
         <fieldset class="field">
           <legend>Ik bestel als</legend>
           <div class="segmented">
@@ -121,8 +122,9 @@
         </div>
         <div class="field"><label for="p-subject">Onderwerp <span class="req">*</span></label><input class="input" id="p-subject" name="subject" required placeholder="bv. vervangonderdeel voor fietsdrager"></div>
         <div class="field"><label for="p-notes">Toelichting</label><textarea class="input" id="p-notes" name="notes" placeholder="Aantal stuks, afmetingen, deadline…"></textarea></div>
+        
         <div class="cluster"><button class="btn btn--primary" type="submit">Aanvraag verzenden <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button></div>
-        <p class="form-status" role="status">Uw e-mailprogramma is geopend. Vergeet uw bestand niet toe te voegen.</p>
+        <p class="form-error" role="alert" hidden></p><p class="form-status" role="status" data-sent="Bedankt, uw bericht is verstuurd. U krijgt zo snel mogelijk een antwoord." data-mailto-text="Uw e-mailprogramma is geopend. Vergeet uw bestand niet toe te voegen.">Uw e-mailprogramma is geopend. Vergeet uw bestand niet toe te voegen.</p>
       </form>
     </div>
   </div>
