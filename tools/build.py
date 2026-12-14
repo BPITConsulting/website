@@ -11,6 +11,7 @@ from __future__ import annotations
 import datetime as _dt
 import html
 import json
+import os
 import pathlib
 import sys
 
@@ -20,6 +21,7 @@ from icons import LOGO_MARK, icon  # noqa: E402
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE_URL = "https://www.bpitconsulting.be"
 YEAR = _dt.date.today().year
+BASE_PATH = "/" + os.environ.get("BASE_PATH", "").strip("/") + "/" if os.environ.get("BASE_PATH", "").strip("/") else "/"
 
 COMPANY = {
     "name": "BP IT Consulting",
@@ -900,8 +902,9 @@ def page_contact(c: Ctx) -> str:
 
 
 def page_404(c: Ctx) -> str:
-    # Served from any depth by GitHub Pages, so use absolute asset paths.
-    c.prefix = "/"
+    # Served from any depth by GitHub Pages, so use absolute paths from the site root.
+    # BASE_PATH is "/website/" on github.io and "/" on a custom domain (set by CI).
+    c.prefix = BASE_PATH
     body = f"""
 <section class="page-header" style="padding-block: var(--space-section)">
   <div class="container">
@@ -909,8 +912,8 @@ def page_404(c: Ctx) -> str:
     <h1>{t("Deze pagina bestaat niet (meer)", "This page doesn't exist (anymore)")}</h1>
     <p class="lead">{t("Misschien is ze verhuisd bij de vernieuwing van onze website.", "It may have moved when we redesigned our website.")}</p>
     <div class="cluster">
-      <a class="btn btn--primary" href="/">{t("Naar de startpagina", "Go to the homepage")}</a>
-      <a class="btn btn--secondary" href="/en/">English</a>
+      <a class="btn btn--primary" href="{BASE_PATH}">{t("Naar de startpagina", "Go to the homepage")}</a>
+      <a class="btn btn--secondary" href="{BASE_PATH}en/">English</a>
     </div>
   </div>
 </section>"""
