@@ -28,6 +28,8 @@ BASE_PATH = "/" + os.environ.get("BASE_PATH", "").strip("/") + "/" if os.environ
 COMPANY = {
     "name": "BP IT Consulting",
     "email": "hello@bpitconsulting.be",
+    "phone": "+32 491 62 12 66",
+    "phone_raw": "+32491621266",
     "street": "Menenstraat 413",
     "postal": "8560",
     "city": "Wevelgem",
@@ -232,6 +234,7 @@ def json_ld(c: Ctx) -> str:
         "url": SITE_URL + "/",
         "logo": f"{SITE_URL}/assets/img/logo-original.jpg",
         "email": COMPANY["email"],
+        "telephone": COMPANY["phone_raw"],
         "vatID": COMPANY["vat_raw"],
         "address": {
             "@type": "PostalAddress",
@@ -904,6 +907,7 @@ def page_contact(c: Ctx) -> str:
     <div class="stack" style="--stack-gap: var(--spacing-8)">
       <ul class="contact-list">
         <li><span class="app-icon">{icon('mail')}</span><span><small>E-mail</small><a href="mailto:{COMPANY['email']}">{COMPANY['email']}</a></span></li>
+        <li><span class="app-icon">{icon('phone')}</span><span><small>{t("Telefoon", "Phone")}</small><a href="tel:{COMPANY['phone_raw']}">{COMPANY['phone']}</a></span></li>
         <li><span class="app-icon">{icon('map-pin')}</span><span><small>{t("Adres", "Address")}</small><a href="{COMPANY['maps']}" target="_blank" rel="noopener">{COMPANY['street']}, {COMPANY['postal']} {COMPANY['city']}</a></span></li>
         <li><span class="app-icon">{icon('building')}</span><span><small>{t("BTW-nummer", "VAT number")}</small><span class="value">{COMPANY['vat']}</span></span></li>
       </ul>
