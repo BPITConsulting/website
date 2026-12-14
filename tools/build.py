@@ -986,6 +986,8 @@ OLD_URLS = {
     "home": ("home", ""),
     "portfolio": ("odoo", ""),
     "about-us": ("about", ""),
+    "aboutus": ("about", ""),
+    "contactus-thank-you": ("contact", ""),
     "cv": ("about", ""),
     "contactus": ("contact", ""),
     "appointment": ("contact", ""),
