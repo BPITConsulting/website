@@ -89,13 +89,13 @@ def page_monitoring(c: b.Ctx) -> str:
     )
 
     experience = [
-        ("ACV", t("Sinds 2019", "Since 2019"),
+        (t("Keuringsorganisatie voertuigen", "Vehicle inspection organisation"), t("Sinds 2019", "Since 2019"),
          t("Beheer en uitbreiding van de SCOM-omgeving, maatwerk management packs, SquaredUp-dashboards voor meerdere IT-teams, migratie van SCOM 2019 naar 2022 en integratie met TOPdesk.",
            "Managing and expanding the SCOM environment, custom management packs, SquaredUp dashboards for several IT teams, migration from SCOM 2019 to 2022 and integration with TOPdesk.")),
-        ("Ahold Delhaize", t("Sinds 2021", "Since 2021"),
+        (t("Internationale retailgroep", "International retail group"), t("Sinds 2021", "Since 2021"),
          t("Opvolging en optimalisatie van de SCOM-omgeving, betere alerting, SquaredUp-dashboards per doelgroep en voorbereiding van de migratie naar SCOM 2022.",
            "Follow-up and optimisation of the SCOM environment, better alerting, SquaredUp dashboards per audience and preparing the migration to SCOM 2022.")),
-        ("EuroShop", t("Sinds 2024", "Since 2024"),
+        (t("Retailketen", "Retail chain"), t("Sinds 2024", "Since 2024"),
          t("Opzet van een SCOM-omgeving om kritieke onderdelen te monitoren en te visualiseren, naast SCCM en een interne PKI.",
            "Setting up a SCOM environment to monitor and visualise critical components, alongside SCCM and an internal PKI.")),
         ("RealDolmen", "2010 – 2019",
