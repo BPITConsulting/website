@@ -450,6 +450,7 @@ input[type="file"].input::file-selector-button { margin-right: var(--spacing-3);
 /* Honeypot: invisible to people, bots fill it in */
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .form--sent > :not(.form-status) { display: none !important; }
+.btn-meta { font-weight: 400; opacity: .8; }
 .btn[aria-busy="true"] { opacity: .7; pointer-events: none; }
 
 .contact-list { list-style: none; padding: 0; display: grid; border-top: var(--border-width) solid var(--color-border); }

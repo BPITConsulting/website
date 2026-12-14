@@ -898,7 +898,10 @@ def page_about(c: Ctx) -> str:
     <aside class="profile">
       <figure class="portrait"><img src="{c.asset('img/bert.webp')}" alt="{t('Portret van Bert Pinoy', 'Portrait of Bert Pinoy')}" width="200" height="200"></figure>
       <div><h2 style="font-size: var(--font-size-xl)">Bert Pinoy</h2><p class="text-secondary">{t("Zaakvoerder en consultant", "Managing director and consultant")}</p></div>
-      <div><a class="btn btn--secondary btn--sm" href="{COMPANY['linkedin']}" target="_blank" rel="noopener me">{icon('linkedin')} {t("Bekijk mijn LinkedIn-profiel", "View my LinkedIn profile")}</a></div>
+      <div class="cluster" style="--cluster-gap: var(--spacing-2)">
+        <a class="btn btn--primary btn--sm" href="{c.asset('docs/cv-bert-pinoy.pdf')}" download="CV Bert Pinoy.pdf" type="application/pdf">{icon('download')} {t("Download mijn cv", "Download my CV")} <span class="btn-meta">PDF{t(", Engelstalig", "")}</span></a>
+        <a class="btn btn--secondary btn--sm" href="{COMPANY['linkedin']}" target="_blank" rel="noopener me">{icon('linkedin')} {t("Bekijk mijn LinkedIn-profiel", "View my LinkedIn profile")}</a>
+      </div>
       <dl class="facts">{facts_html}</dl>
       <img class="partner-badge" src="{c.asset('img/odoo-learning-partner.svg')}" alt="Odoo Learning Partner" width="176" height="88">
     </aside>
