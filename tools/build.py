@@ -329,6 +329,7 @@ CLIENTS = [
     ("foxcon", "Foxcon", "https://foxcon.be"),
     ("olyra", "OLYRA", "https://olyra-marbella.com"),
     ("elastische-voegwerken", t("Elastische Voegwerken", "Elastische Voegwerken"), "https://elastischevoegwerkendl.be"),
+    ("vlijmscherp", "Vlijmscherp", "https://www.vlijmscherp.site"),
 ]
 
 
@@ -542,6 +543,7 @@ def page_odoo(c: Ctx) -> str:
         ("The Flock Cycling", "https://theflockcycling.be", ["Website", "eCommerce"]),
         ("Tritimegear", "https://tritimegear.be", ["Website"]),
         ("IV Crafted", "https://ivcrafted.be", ["Website", t("Facturatie", "Invoicing")]),
+        ("Vlijmscherp", "https://www.vlijmscherp.site", ["Website"]),
     ]
     case_rows = "".join(
         f'<div class="row"><h3><a href="{url}" target="_blank" rel="noopener">{name}</a></h3>'

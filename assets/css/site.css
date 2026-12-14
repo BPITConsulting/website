@@ -333,18 +333,19 @@ p { text-wrap: pretty; }
 .step p { color: var(--color-text-secondary); }
 
 /* ---- Client logos ------------------------------------------------------ */
-.logos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); gap: var(--spacing-3); }
+.logos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-3); }
+@media (min-width: 48rem) { .logos { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .logo-tile {
   --tile-pad: var(--spacing-2);
-  display: grid; place-items: center; aspect-ratio: 3 / 2;
-  padding: var(--spacing-5);
+  display: grid; place-items: center; aspect-ratio: 5 / 2;
+  padding: var(--spacing-4) var(--spacing-6);
   background: #FFFFFF; /* brand logos are designed for white: fixed by design */
   border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-container);
   transition: transform var(--duration-fast) var(--ease-standard), box-shadow var(--duration-fast) var(--ease-standard);
 }
 .logo-tile:hover { transform: translateY(calc(-1 * var(--spacing-1))); box-shadow: var(--shadow-med); }
-.logo-tile img { max-height: 3.5rem; width: auto; object-fit: contain; }
+.logo-tile img { max-height: 3.5rem; max-width: 100%; width: auto; object-fit: contain; }
 
 /* ---- Callout / CTA band ----------------------------------------------- */
 .callout {
