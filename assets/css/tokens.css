@@ -1,0 +1,161 @@
+/* ==========================================================================
+   BP IT Consulting: design tokens
+   Modelled on the Astryx design system conventions (Meta, open source):
+   - semantic tokens, never raw values in component CSS
+   - every color is a light-dark() pair, so color modes "just work"
+   - 4px spacing grid in rem, concentric radii, short ease-out motion
+   Theme: brand accent = BP orange (#F4783A), tuned for WCAG AA.
+   ========================================================================== */
+
+@font-face {
+  font-family: "Figtree";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 900;
+  src: url("../fonts/figtree-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Figtree";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 900;
+  src: url("../fonts/figtree-latin-ext-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  color-scheme: light dark;
+
+  /* ---- Color: accent (brand) ---------------------------------------- */
+  --color-brand: #F4783A;                                   /* logo orange, decorative only */
+  --color-accent: light-dark(#C2501A, #F4783A);
+  --color-accent-muted: light-dark(#FCE3D5, #F4783A2E);
+  --color-on-accent: light-dark(#FFFFFF, #111111);
+  --color-text-accent: light-dark(#B84A14, #F68B55);
+
+  /* ---- Color: surfaces (body → surface → card → popover) ------------ */
+  --color-background-body: light-dark(#F6F5F3, #141518);
+  --color-background-surface: light-dark(#FFFFFF, #1C1E22);
+  --color-background-card: light-dark(#FFFFFF, #202327);
+  --color-background-popover: light-dark(#FFFFFF, #26292E);
+  --color-background-muted: light-dark(#EFEDEA, #17191C);
+  --color-background-inverted: light-dark(#16181B, #F6F5F3);
+  --color-text-inverted: light-dark(#F6F5F3, #16181B);
+
+  /* ---- Color: overlays (alpha, never opaque fills) ------------------- */
+  --color-overlay: light-dark(#00000080, #000000CC);
+  --color-overlay-hover: light-dark(#0000000A, #FFFFFF0D);
+  --color-overlay-pressed: light-dark(#00000014, #FFFFFF1A);
+  --color-neutral: light-dark(#0000000D, #FFFFFF14);
+
+  /* ---- Color: text & icons (tinted neutrals, no pure #000/#fff) ------ */
+  --color-text-primary: light-dark(#16181B, #F2F2F0);
+  --color-text-secondary: light-dark(#5C5F66, #A3A7AE);
+  --color-text-disabled: light-dark(#919191, #5A5E66);
+  --color-icon-primary: light-dark(#16181B, #F2F2F0);
+  --color-icon-secondary: light-dark(#6A6D73, #A3A7AE);
+
+  /* ---- Color: borders ------------------------------------------------ */
+  --color-border: light-dark(#00000014, #FFFFFF1A);
+  --color-border-emphasized: light-dark(#D4D2CE, #3A3D43);
+  --color-border-control: light-dark(#848484, #777777);
+
+  /* ---- Color: status ------------------------------------------------- */
+  --color-success: light-dark(#198100, #64AF4C);
+  --color-success-muted: light-dark(#DDF1D6, #64AF4C2E);
+  --color-info: light-dark(#0074E2, #6D9CFE);
+  --color-info-muted: light-dark(#DCEBFC, #6D9CFE2E);
+  --color-error: light-dark(#C9303A, #FF705D);
+  --color-shadow: light-dark(#0000001A, #0000004D);
+
+  /* ---- Spacing: 4px grid, expressed in rem --------------------------- */
+  --spacing-0: 0rem;
+  --spacing-0-5: 0.125rem;
+  --spacing-1: 0.25rem;
+  --spacing-1-5: 0.375rem;
+  --spacing-2: 0.5rem;
+  --spacing-3: 0.75rem;
+  --spacing-4: 1rem;
+  --spacing-5: 1.25rem;
+  --spacing-6: 1.5rem;
+  --spacing-8: 2rem;
+  --spacing-10: 2.5rem;
+  --spacing-12: 3rem;
+  --spacing-16: 4rem;
+  --spacing-20: 5rem;
+  --spacing-24: 6rem;
+
+  /* Section rhythm: gaps grow with grouping level */
+  --space-section: clamp(var(--spacing-16), 9vw, var(--spacing-24));
+  --space-gutter: clamp(var(--spacing-4), 4vw, var(--spacing-8));
+
+  /* ---- Size ------------------------------------------------------------ */
+  --size-element-sm: 2rem;      /* 32px */
+  --size-element-md: 2.5rem;    /* 40px */
+  --size-element-lg: 3rem;      /* 48px, comfortable touch target */
+  --size-page: 72rem;
+  --size-measure: 68ch;
+  --border-width: 1px;
+
+  /* ---- Radius (one multiplier; children are concentric) -------------- */
+  --radius-multiplier: 1;
+  --radius-none: 0px;
+  --radius-inner: calc(8px * var(--radius-multiplier));
+  --radius-element: calc(12px * var(--radius-multiplier));
+  --radius-container: calc(20px * var(--radius-multiplier));
+  --radius-page: calc(32px * var(--radius-multiplier));
+  --radius-full: 9999px;
+
+  /* ---- Elevation ----------------------------------------------------- */
+  --shadow-low: 0 1px 2px var(--color-shadow);
+  --shadow-med: 0 2px 4px var(--color-shadow), 0 8px 24px -8px var(--color-shadow);
+  --shadow-high: 0 4px 8px var(--color-shadow), 0 24px 48px -12px var(--color-shadow);
+  --z-sticky: 100;
+  --z-overlay: 200;
+  --z-toast: 300;
+
+  /* ---- Typography: editorial scale, base 16, ratio 1.25 -------------- */
+  --font-family-body: "Figtree", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-family-heading: var(--font-family-body);
+  --font-family-code: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font-size-sm: 0.8125rem;   /* 13 */
+  --font-size-base: 1rem;      /* 16 */
+  --font-size-lg: 1.25rem;     /* 20 */
+  --font-size-xl: 1.5625rem;   /* 25 */
+  --font-size-2xl: 1.9375rem;  /* 31 */
+  --font-size-3xl: 2.4375rem;  /* 39 */
+  --font-size-display: clamp(2.4375rem, 5.2vw + 0.5rem, 3.8125rem); /* 39 → 61 */
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --line-height-body: 1.5;
+  --line-height-heading: 1.25;
+  --line-height-display: 1.1;
+
+  /* ---- Motion -------------------------------------------------------- */
+  --duration-fast: 175ms;
+  --duration-medium: 410ms;
+  --duration-exit: 175ms;
+  --ease-standard: cubic-bezier(0.24, 1, 0.4, 1);
+  --ease-exit: cubic-bezier(0.3, 0, 0.6, 0.6);
+
+  /* ---- Focus --------------------------------------------------------- */
+  --focus-outline-width: 2px;
+  --focus-outline-style: solid;
+  --focus-outline-color: var(--color-accent);
+  --focus-outline-offset: 3px;
+}
+
+/* Explicit color mode chosen with the theme toggle */
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"]  { color-scheme: dark; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0s;
+    --duration-medium: 0s;
+    --duration-exit: 0s;
+  }
+}

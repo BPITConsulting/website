@@ -1,0 +1,955 @@
+#!/usr/bin/env python3
+"""Static site generator for bpitconsulting.be (Python standard library only).
+
+Usage:  python3 tools/build.py
+Writes plain HTML pages into the repository root (Dutch) and /en (English),
+ready to be served as-is by GitHub Pages. All copy lives in this file: every
+string is written once per language with t("Nederlands", "English").
+"""
+from __future__ import annotations
+
+import datetime as _dt
+import html
+import json
+import pathlib
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+from icons import LOGO_MARK, icon  # noqa: E402
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+SITE_URL = "https://www.bpitconsulting.be"
+YEAR = _dt.date.today().year
+
+COMPANY = {
+    "name": "BP IT Consulting",
+    "email": "hello@bpitconsulting.be",
+    "street": "Menenstraat 413",
+    "postal": "8560",
+    "city": "Wevelgem",
+    "country": "BE",
+    "vat": "BE0731.635.861",
+    "vat_raw": "BE0731635861",
+    "maps": "https://www.openstreetmap.org/search?query=Menenstraat%20413%2C%208560%20Wevelgem",
+}
+
+# page key → (Dutch path, English path). Paths are directories (clean URLs).
+PAGES = {
+    "home": ("", "en/"),
+    "odoo": ("odoo/", "en/odoo/"),
+    "print": ("3d-printen/", "en/3d-printing/"),
+    "faq": ("faq/", "en/faq/"),
+    "about": ("over-ons/", "en/about/"),
+    "contact": ("contact/", "en/contact/"),
+}
+
+LANG = "nl"
+
+
+def t(nl: str, en: str) -> str:
+    return nl if LANG == "nl" else en
+
+
+def e(s: str) -> str:
+    return html.escape(s, quote=True)
+
+
+class Ctx:
+    """Per-page rendering context: knows how to build relative URLs."""
+
+    def __init__(self, key: str, lang: str):
+        self.key, self.lang = key, lang
+        self.path = PAGES[key][0 if lang == "nl" else 1] if key in PAGES else ("" if lang == "nl" else "en/")
+        self.depth = self.path.count("/")
+        self.prefix = "../" * self.depth
+
+    def asset(self, p: str) -> str:
+        return f"{self.prefix}assets/{p}"
+
+    def url(self, key: str, lang: str | None = None, anchor: str = "") -> str:
+        lang = lang or self.lang
+        target = PAGES[key][0 if lang == "nl" else 1]
+        href = f"{self.prefix}{target}" or "./"
+        return href + (f"#{anchor}" if anchor else "")
+
+    def abs_url(self, key: str, lang: str) -> str:
+        return f"{SITE_URL}/{PAGES[key][0 if lang == 'nl' else 1]}"
+
+
+# ---------------------------------------------------------------------------
+# Shared building blocks
+# ---------------------------------------------------------------------------
+
+def nav_items(c: Ctx) -> list[tuple[str, str]]:
+    return [
+        ("odoo", "Odoo"),
+        ("print", t("3D-printen", "3D printing")),
+        ("faq", "FAQ"),
+        ("about", t("Over ons", "About")),
+        ("contact", "Contact"),
+    ]
+
+
+def header(c: Ctx) -> str:
+    links = "".join(
+        f'<a class="nav-link" href="{c.url(k)}"{" aria-current=\"page\"" if k == c.key else ""}>{e(label)}</a>'
+        for k, label in nav_items(c)
+    )
+    other = "en" if c.lang == "nl" else "nl"
+    switch_key = c.key if c.key in PAGES else "home"
+    return f"""
+<a class="skip-link" href="#main">{t("Ga naar de inhoud", "Skip to content")}</a>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="{c.url('home')}" aria-label="BP IT Consulting, {t('naar de startpagina', 'home')}">
+      {LOGO_MARK}<span>BP IT Consulting<small>{t("Odoo-partner", "Odoo partner")}</small></span>
+    </a>
+    <nav class="nav" id="site-nav" aria-label="{t('Hoofdmenu', 'Main menu')}">
+      {links}
+      <a class="btn btn--primary nav-cta" href="{c.url('contact')}">{t("Plan een kennismaking", "Book an intro call")}</a>
+    </nav>
+    <div class="header-actions">
+      <a class="lang-switch" href="{c.url(switch_key, other)}" hreflang="{other}" lang="{other}"
+         aria-label="{t('Read this page in English', 'Lees deze pagina in het Nederlands')}">{other.upper()}</a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false"
+        data-label-dark="{t('Donkere modus inschakelen', 'Switch to dark mode')}"
+        data-label-light="{t('Lichte modus inschakelen', 'Switch to light mode')}"
+        aria-label="{t('Kleurmodus wisselen', 'Toggle color mode')}">
+        <span class="theme-icon-dark">{icon('moon')}</span><span class="theme-icon-light">{icon('sun')}</span>
+      </button>
+      <button class="icon-btn menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-nav"
+        aria-label="{t('Menu', 'Menu')}">{icon('menu')}</button>
+      <a class="btn btn--primary btn--sm header-cta" href="{c.url('contact')}">{t("Plan een kennismaking", "Book an intro call")}</a>
+    </div>
+  </div>
+</header>"""
+
+
+def footer(c: Ctx) -> str:
+    return f"""
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="{c.url('home')}">{LOGO_MARK}<span>BP IT Consulting<small>{t("Odoo-partner", "Odoo partner")}</small></span></a>
+        <p>{t("Consultancy met toegevoegde waarde voor uw business, zodat u zich kan focussen op wat echt belangrijk is.",
+              "Consultancy that adds real value to your business, so you can focus on what really matters.")}</p>
+      </div>
+      <div>
+        <h2>{t("Diensten", "Services")}</h2>
+        <ul>
+          <li><a href="{c.url('odoo')}">{t("Odoo-implementatie", "Odoo implementation")}</a></li>
+          <li><a href="{c.url('odoo', anchor='hosting')}">{t("Hosting & licenties", "Hosting & licences")}</a></li>
+          <li><a href="{c.url('faq', anchor='support')}">{t("Support & SLA", "Support & SLA")}</a></li>
+          <li><a href="{c.url('print')}">{t("3D-printen", "3D printing")}</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>{t("Bedrijf", "Company")}</h2>
+        <ul>
+          <li><a href="{c.url('about')}">{t("Over ons", "About")}</a></li>
+          <li><a href="{c.url('odoo', anchor='cases')}">{t("Klanten", "Clients")}</a></li>
+          <li><a href="{c.url('faq')}">FAQ</a></li>
+          <li><a href="{c.url('contact')}">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="mailto:{COMPANY['email']}">{COMPANY['email']}</a></li>
+          <li><a href="{COMPANY['maps']}" rel="noopener" target="_blank">{COMPANY['street']}<br>{COMPANY['postal']} {COMPANY['city']}</a></li>
+          <li><span class="text-secondary">{t("BTW", "VAT")} {COMPANY['vat']}</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© {YEAR} BP IT Consulting</span>
+      <span>{t("Deze website gebruikt geen cookies en geen trackers.", "This website uses no cookies and no trackers.")}</span>
+    </div>
+  </div>
+</footer>"""
+
+
+def cta_band(c: Ctx) -> str:
+    return f"""
+<section class="section" aria-labelledby="cta-title">
+  <div class="container">
+    <div class="cta-band" data-reveal>
+      <h2 id="cta-title">{t("Klaar om uw processen te vereenvoudigen?", "Ready to simplify your processes?")}</h2>
+      <p>{t("Vertel ons waar het vandaag knelt. We bekijken samen waar de grootste winst zit, vrijblijvend.",
+            "Tell us where things get stuck today. Together we find where the biggest gain is, with no obligation.")}</p>
+      <div class="cluster">
+        <a class="btn btn--primary" href="{c.url('contact')}">{t("Plan een kennismaking", "Book an intro call")} {icon('arrow-right', 'arrow')}</a>
+        <a class="btn btn--secondary" href="mailto:{COMPANY['email']}">{icon('mail')} {COMPANY['email']}</a>
+      </div>
+    </div>
+  </div>
+</section>"""
+
+
+def page_header(c: Ctx, eyebrow: str, title: str, lead: str) -> str:
+    return f"""
+<section class="page-header">
+  <div class="container">
+    <span class="eyebrow">{eyebrow}</span>
+    <h1>{title}</h1>
+    <p class="lead">{lead}</p>
+  </div>
+</section>"""
+
+
+def json_ld(c: Ctx) -> str:
+    data = {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "name": COMPANY["name"],
+        "url": SITE_URL + "/",
+        "logo": f"{SITE_URL}/assets/img/logo-original.jpg",
+        "email": COMPANY["email"],
+        "vatID": COMPANY["vat_raw"],
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": COMPANY["street"],
+            "postalCode": COMPANY["postal"],
+            "addressLocality": COMPANY["city"],
+            "addressCountry": COMPANY["country"],
+        },
+        "areaServed": "BE",
+        "founder": {"@type": "Person", "name": "Bert Pinoy"},
+        "knowsAbout": ["Odoo", "ERP", "Peppol e-invoicing", "IT infrastructure", "3D printing"],
+    }
+    return f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>'
+
+
+def layout(c: Ctx, title: str, description: str, body: str) -> str:
+    full_title = title if c.key == "home" else f"{title} · BP IT Consulting"
+    alternates = ""
+    canonical = ""
+    if c.key in PAGES:
+        canonical = f'<link rel="canonical" href="{c.abs_url(c.key, c.lang)}">'
+        alternates = (
+            f'<link rel="alternate" hreflang="nl-BE" href="{c.abs_url(c.key, "nl")}">'
+            f'<link rel="alternate" hreflang="en" href="{c.abs_url(c.key, "en")}">'
+            f'<link rel="alternate" hreflang="x-default" href="{c.abs_url(c.key, "nl")}">'
+        )
+    return f"""<!DOCTYPE html>
+<html lang="{'nl-BE' if c.lang == 'nl' else 'en'}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(full_title)}</title>
+<meta name="description" content="{e(description)}">
+<meta name="theme-color" content="#F6F5F3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141518" media="(prefers-color-scheme: dark)">
+{canonical}{alternates}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BP IT Consulting">
+<meta property="og:title" content="{e(full_title)}">
+<meta property="og:description" content="{e(description)}">
+<meta property="og:image" content="{SITE_URL}/assets/img/logo-original.jpg">
+<meta property="og:locale" content="{'nl_BE' if c.lang == 'nl' else 'en_US'}">
+<link rel="icon" href="{c.asset('img/favicon.svg')}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{c.asset('img/apple-touch-icon.png')}">
+<link rel="preload" href="{c.asset('fonts/figtree-latin-wght-normal.woff2')}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{c.asset('css/tokens.css')}">
+<link rel="stylesheet" href="{c.asset('css/site.css')}">
+<script>try{{var m=localStorage.getItem("bpit-theme");if(m)document.documentElement.dataset.theme=m}}catch(_){{}}</script>
+<script src="{c.asset('js/site.js')}" defer></script>
+{json_ld(c) if c.key == 'home' else ''}
+</head>
+<body>
+{header(c)}
+<main id="main">
+{body}
+</main>
+{footer(c)}
+</body>
+</html>
+"""
+
+
+# ---------------------------------------------------------------------------
+# Content
+# ---------------------------------------------------------------------------
+
+def odoo_apps() -> list[tuple[str, str, str]]:
+    return [
+        ("trending-up", t("Verkoop", "Sales"), t("Offertes en orders", "Quotes and orders")),
+        ("contact", "CRM", t("Leads en opvolging", "Leads and follow-up")),
+        ("calculator", t("Boekhouding", "Accounting"), t("Inclusief Belgische fiscaliteit", "Including Belgian tax rules")),
+        ("receipt", t("(E-)facturatie", "(E-)invoicing"), t("Peppol ingebouwd", "Peppol built in")),
+        ("warehouse", t("Voorraad", "Inventory"), t("Stock en logistiek", "Stock and logistics")),
+        ("store", t("Kassa", "Point of Sale"), t("Winkel en horeca", "Retail and hospitality")),
+        ("bag", "Webshop", t("Online verkopen", "Sell online")),
+        ("globe", "Website", t("Uw site in Odoo", "Your site in Odoo")),
+        ("pen", "Blog", t("Content en nieuws", "Content and news")),
+        ("kanban", t("Project", "Project"), t("Taken en planning", "Tasks and planning")),
+        ("clock", t("Urenstaten", "Timesheets"), t("Uren registreren", "Track time")),
+        ("refresh", t("Abonnementen", "Subscriptions"), t("Terugkerende omzet", "Recurring revenue")),
+        ("headset", "Helpdesk", t("Tickets met SLA", "Tickets with SLAs")),
+        ("calendar", t("Afspraken", "Appointments"), t("Online boeken", "Online booking")),
+        ("ticket", t("Evenementen", "Events"), t("Inschrijvingen en tickets", "Registrations and tickets")),
+        ("wrench", t("Onderhoud", "Maintenance"), t("Toestellen en interventies", "Equipment and work orders")),
+        ("key", t("Verhuur", "Rental"), t("Reservaties en retour", "Bookings and returns")),
+        ("share", t("Sociale media", "Social marketing"), t("Posts plannen", "Schedule posts")),
+    ]
+
+
+CLIENTS = [
+    ("the-flock-cycling", "The Flock Cycling", "https://theflockcycling.be"),
+    ("heyhector", "HeyHector", "https://heyhector.be"),
+    ("iv-crafted", "IV Crafted", "https://ivcrafted.be"),
+    ("tritimegear", "Tritimegear", "https://tritimegear.be"),
+    ("foxcon", "Foxcon", "https://foxcon.be"),
+    ("olyra", "OLYRA", "https://olyra-marbella.com"),
+    ("elastische-voegwerken", t("Elastische Voegwerken", "Elastische Voegwerken"), "https://elastischevoegwerkendl.be"),
+]
+
+
+def clients_grid(c: Ctx) -> str:
+    tiles = "".join(
+        f'<a class="logo-tile" href="{url}" target="_blank" rel="noopener" data-reveal style="--reveal-delay:{i * 50}ms">'
+        f'<img src="{c.asset(f"img/clients/{slug}.webp")}" alt="{e(name)}" loading="lazy"></a>'
+        for i, (slug, name, url) in enumerate(CLIENTS)
+    )
+    return f'<div class="logos">{tiles}</div>'
+
+
+def why_cards() -> str:
+    items = [
+        ("workflow", t("Eenvoud in processen", "Simpler processes"),
+         t("Minder manueel werk, meer overzicht. We stroomlijnen en automatiseren zodat alles sneller en foutloos verloopt.",
+           "Less manual work, more overview. We streamline and automate so everything runs faster and without errors.")),
+        ("target", t("Afgestemd op uw realiteit", "Fitted to your reality"),
+         t("Geen overbodige functies, enkel wat u nodig heeft. Ingericht zoals uw bedrijf werkt: eenvoudig, schaalbaar en gebruiksvriendelijk.",
+           "No unnecessary features, only what you need. Set up the way your company works: simple, scalable and easy to use.")),
+        ("users", t("Eén partner, volledige ondersteuning", "One partner, full support"),
+         t("Van advies tot implementatie en support: één aanspreekpunt dat meedenkt, uitvoert en blijft ondersteunen.",
+           "From advice to implementation and support: one contact who thinks along, delivers and keeps supporting you.")),
+    ]
+    return "".join(
+        f'<article class="card" data-reveal style="--reveal-delay:{i * 80}ms"><span class="icon-tile">{icon(ic)}</span>'
+        f'<h3>{title}</h3><p>{text}</p></article>'
+        for i, (ic, title, text) in enumerate(items)
+    )
+
+
+def approach_steps() -> str:
+    steps = [
+        (t("Analyse", "Analysis"), t("We brengen uw processen in kaart en bepalen samen waar de grootste winst zit.",
+                                      "We map your processes and decide together where the biggest gain is.")),
+        (t("Inrichting", "Set-up"), t("Odoo wordt geconfigureerd volgens uw werkwijze, getest in een sandbox met uw eigen data.",
+                                       "Odoo is configured around the way you work and tested in a sandbox with your own data.")),
+        ("Go-live", t("Gefaseerde overstap, data-migratie en opleiding van uw team. Zonder kinderziektes.",
+                      "A phased switch-over, data migration and training for your team. No teething problems.")),
+        (t("Optimalisatie & support", "Optimise & support"), t("Na de start blijven we bijsturen, met heldere SLA-afspraken via Odoo Helpdesk.",
+                                                              "After launch we keep improving, with clear SLA agreements through Odoo Helpdesk.")),
+    ]
+    return "".join(
+        f'<div class="step" data-reveal style="--reveal-delay:{i * 80}ms"><h3>{title}</h3><p>{text}</p></div>'
+        for i, (title, text) in enumerate(steps)
+    )
+
+
+def page_home(c: Ctx) -> str:
+    apps = "".join(
+        f'<div class="app"><span class="app-icon">{icon(ic)}</span><span><b>{name}</b><small>{desc}</small></span></div>'
+        for ic, name, desc in odoo_apps()
+    )
+    services = [
+        ("layers", t("Odoo-implementatie", "Odoo implementation"),
+         t("Eén geïntegreerd platform voor verkoop, boekhouding, voorraad, projecten en meer, op maat ingericht.",
+           "One integrated platform for sales, accounting, inventory, projects and more, set up to fit."),
+         c.url("odoo")),
+        ("life-buoy", t("Support & SLA", "Support & SLA"),
+         t("Supportabonnementen met duidelijke reactie- en oplostijden, opgevolgd in Odoo Helpdesk.",
+           "Support subscriptions with clear response and resolution times, tracked in Odoo Helpdesk."),
+         c.url("faq", anchor="support")),
+        ("printer", t("3D-printen", "3D printing"),
+         t("Upload uw STL- of 3MF-bestand en ontvang binnen 24 uur een offerte, verzending inbegrepen.",
+           "Upload your STL or 3MF file and get a quote within 24 hours, shipping included."),
+         c.url("print")),
+    ]
+    service_cards = "".join(
+        f'<a class="card card--link" href="{href}" data-reveal style="--reveal-delay:{i * 80}ms"><span class="icon-tile">{icon(ic)}</span>'
+        f'<h3>{title}</h3><p>{text}</p><span class="more">{t("Meer info", "Learn more")} {icon("arrow-right")}</span></a>'
+        for i, (ic, title, text, href) in enumerate(services)
+    )
+    body = f"""
+<section class="hero">
+  <div class="container split">
+    <div class="hero-copy">
+      <span class="eyebrow">{t("Odoo-partner in Wevelgem", "Odoo partner in Wevelgem, Belgium")}</span>
+      <h1 class="display">{t("Vereenvoudig uw processen. <em>Focus op wat echt telt.</em>",
+                            "Simplify your processes. <em>Focus on what matters.</em>")}</h1>
+      <p class="lead">{t("BP IT Consulting implementeert Odoo op maat van uw bedrijf: van analyse tot go-live en support, met één vast aanspreekpunt dat ook de IT-infrastructuur eronder begrijpt.",
+                         "BP IT Consulting implements Odoo around the way your business works: from analysis to go-live and support, with one dedicated contact who also understands the IT infrastructure underneath.")}</p>
+      <div class="cluster">
+        <a class="btn btn--primary" href="{c.url('contact')}">{t("Plan een kennismaking", "Book an intro call")} {icon('arrow-right', 'arrow')}</a>
+        <a class="btn btn--secondary" href="{c.url('odoo')}">{t("Ontdek onze Odoo-aanpak", "Explore our Odoo approach")}</a>
+      </div>
+      <div class="hero-meta">
+        <span>{icon('check-circle')} {t("Officiële Odoo learning partner", "Official Odoo learning partner")}</span>
+        <span>{icon('check-circle')} {t("15 jaar IT-ervaring", "15 years in IT")}</span>
+        <span>{icon('check-circle')} {t("Peppol e-facturatie inbegrepen", "Peppol e-invoicing included")}</span>
+      </div>
+    </div>
+    <div class="board" aria-hidden="true">
+      <div class="board-inner">
+        <div class="board-head"><strong>{t("Uw Odoo-omgeving", "Your Odoo workspace")}</strong><span class="tag">{t("Op maat", "Tailored")}</span></div>
+        <div class="board-rows">
+          <div class="board-row"><span class="app-icon">{icon('contact')}</span><span><b>{t("Verkoop & CRM", "Sales & CRM")}</b><small>{t("Van lead tot factuur", "From lead to invoice")}</small></span><span class="status status--live">Live</span></div>
+          <div class="board-row"><span class="app-icon">{icon('receipt')}</span><span><b>{t("Boekhouding & Peppol", "Accounting & Peppol")}</b><small>{t("E-facturen automatisch", "E-invoices on autopilot")}</small></span><span class="status status--live">Live</span></div>
+          <div class="board-row"><span class="app-icon">{icon('warehouse')}</span><span><b>{t("Voorraad", "Inventory")}</b><small>{t("Realtime stock", "Real-time stock")}</small></span><span class="status status--live">Live</span></div>
+          <div class="board-row"><span class="app-icon">{icon('headset')}</span><span><b>Helpdesk</b><small>{t("SLA-opvolging", "SLA tracking")}</small></span><span class="status status--progress">{t("Bezig", "In progress")}</span></div>
+        </div>
+        <div class="board-stats">
+          <div class="stat"><b>1</b><span>{t("aanspreekpunt", "point of contact")}</span></div>
+          <div class="stat"><b>0</b><span>{t("overbodige modules", "unnecessary modules")}</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--muted" aria-labelledby="why-title">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">{t("Waarom BP IT Consulting", "Why BP IT Consulting")}</span>
+      <h2 id="why-title">{t("Technologie die voor u werkt, niet omgekeerd", "Technology that works for you, not the other way round")}</h2>
+    </div>
+    <div class="grid">{why_cards()}</div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="services-title">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">{t("Diensten", "Services")}</span>
+      <h2 id="services-title">{t("Wat we voor u doen", "What we do for you")}</h2>
+      <p class="lead">{t("Van strategie tot server en dashboard: één partner voor uw volledige digitale werking.",
+                         "From strategy to server and dashboard: one partner for your entire digital operation.")}</p>
+    </div>
+    <div class="grid">{service_cards}</div>
+  </div>
+</section>
+
+<section class="section section--muted" aria-labelledby="approach-title">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">{t("Aanpak", "Approach")}</span>
+      <h2 id="approach-title">{t("Van eerste gesprek tot vlotte werking", "From first conversation to smooth operation")}</h2>
+    </div>
+    <div class="steps">{approach_steps()}</div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="apps-title">
+  <div class="container split">
+    <div class="section-head">
+      <span class="eyebrow">Odoo</span>
+      <h2 id="apps-title">{t("Alles in één platform, enkel wat u nodig heeft", "Everything in one platform, only what you need")}</h2>
+      <p class="lead">{t("Een selectie van de Odoo-apps die we dagelijks implementeren. We activeren alleen wat uw bedrijf vooruit helpt.",
+                         "A selection of the Odoo apps we implement every day. We only switch on what moves your business forward.")}</p>
+      <div><a class="btn btn--secondary" href="{c.url('odoo')}">{t("Meer over Odoo", "More about Odoo")} {icon('arrow-right', 'arrow')}</a></div>
+    </div>
+    <div class="apps">{apps}</div>
+  </div>
+</section>
+
+<section class="section section--muted" aria-labelledby="clients-title">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">{t("Klanten", "Clients")}</span>
+      <h2 id="clients-title">{t("Zij gingen u reeds voor", "They went before you")}</h2>
+    </div>
+    {clients_grid(c)}
+  </div>
+</section>
+{cta_band(c)}"""
+    return layout(c, t("BP IT Consulting · Odoo-partner in Wevelgem", "BP IT Consulting · Odoo partner in Belgium"),
+                  t("Odoo-implementatie op maat voor kmo's: analyse, inrichting, Peppol e-facturatie, migratie en support, met één vast aanspreekpunt. BP IT Consulting, Wevelgem.",
+                    "Tailored Odoo implementation for SMEs: analysis, set-up, Peppol e-invoicing, migration and support, with one dedicated contact. BP IT Consulting, Belgium."),
+                  body)
+
+
+def page_odoo(c: Ctx) -> str:
+    why = [
+        ("target", t("Afgestemd op uw werking", "Fitted to how you work"),
+         t("We vertrekken vanuit uw dagelijkse realiteit, niet vanuit de software. Zo past Odoo zich aan uw bedrijf aan, en niet omgekeerd.",
+           "We start from your day-to-day reality, not from the software. Odoo adapts to your business, not the other way round.")),
+        ("zap", t("Minder risico, sneller resultaat", "Less risk, faster results"),
+         t("Als officiële Odoo-partner hebben we korte lijnen met Odoo zelf. Problemen worden sneller opgelost en nieuwe functies vlot ingezet.",
+           "As an official Odoo partner we have direct lines to Odoo itself. Issues get solved faster and new features land smoothly.")),
+        ("users", t("Eén aanspreekpunt", "One point of contact"),
+         t("Advies, implementatie en support bij dezelfde persoon, die ook de infrastructuur eronder kent.",
+           "Advice, implementation and support from the same person, who also knows the infrastructure underneath.")),
+    ]
+    why_html = "".join(
+        f'<article class="card" data-reveal style="--reveal-delay:{i * 80}ms"><span class="icon-tile">{icon(ic)}</span><h3>{a}</h3><p>{b}</p></article>'
+        for i, (ic, a, b) in enumerate(why)
+    )
+    hosting = [
+        ("Odoo Online", "SaaS", t("Volledig beheerd door Odoo. Snel van start, updates automatisch. Ideaal voor standaardprocessen.",
+                                  "Fully managed by Odoo. Quick to start, automatic updates. Ideal for standard processes.")),
+        ("Odoo.sh", "PaaS", t("Beheerde hosting met ruimte voor eigen modules en ontwikkelomgevingen.",
+                              "Managed hosting with room for custom modules and staging environments.")),
+        ("On-premise", t("Eigen server", "Your own server"), t("In uw eigen omgeving of private cloud, wanneer volledige controle nodig is.",
+                                                              "In your own environment or private cloud, when you need full control.")),
+    ]
+    hosting_rows = "".join(
+        f'<div class="row"><h3>{a}</h3><p>{c_}</p><span class="tag">{b}</span></div>' for a, b, c_ in hosting
+    )
+    licences = [
+        ("One App Free", t("1 app, onbeperkt aantal gebruikers. Gratis.", "1 app, unlimited users. Free."), t("Gratis", "Free")),
+        ("Standard", t("Alle apps tegen een vaste prijs per gebruiker.", "All apps for a fixed price per user."), t("Per gebruiker", "Per user")),
+        ("Custom", t("Alle apps, plus Odoo.sh, maatwerk en de externe API.", "All apps, plus Odoo.sh, custom code and the external API."), t("Per gebruiker", "Per user")),
+    ]
+    licence_rows = "".join(
+        f'<div class="row"><h3>{a}</h3><p>{b}</p><span class="tag">{c_}</span></div>' for a, b, c_ in licences
+    )
+    cases = [
+        ("The Flock Cycling", "https://theflockcycling.be", ["Website", "eCommerce"]),
+        ("Tritimegear", "https://tritimegear.be", ["Website"]),
+        ("IV Crafted", "https://ivcrafted.be", ["Website", t("Facturatie", "Invoicing")]),
+    ]
+    case_rows = "".join(
+        f'<div class="row"><h3><a href="{url}" target="_blank" rel="noopener">{name}</a></h3>'
+        f'<div class="cluster" style="--cluster-gap: var(--spacing-2)">{"".join(f"<span class=tag>{x}</span>" for x in tags)}</div>'
+        f'<span class="status status--live">Live</span></div>'
+        for name, url, tags in cases
+    )
+    migr = [t("Exact", "Exact"), "Sage", "SAP Business One", t("Excel en losse tools", "Spreadsheets and loose tools")]
+    body = f"""
+{page_header(c, t("Odoo-implementatie", "Odoo implementation"),
+             t("Odoo, afgestemd op hoe uw bedrijf écht werkt", "Odoo, fitted to how your business really works"),
+             t("Eén geïntegreerd platform in plaats van losse software die niet met elkaar praat. Wij zorgen voor een implementatie zonder kinderziektes.",
+               "One integrated platform instead of separate tools that don't talk to each other. We make sure the implementation runs without teething problems."))}
+
+<section class="section section--muted" aria-labelledby="partner-title">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">{t("Waarom een Odoo-partner", "Why an Odoo partner")}</span>
+      <h2 id="partner-title">{t("Waarom samenwerken met een Odoo-partner?", "Why work with an Odoo partner?")}</h2>
+    </div>
+    <div class="grid">{why_html}</div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="method-title">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">{t("Methode", "Method")}</span>
+      <h2 id="method-title">{t("Pragmatisch, in kleine stappen, met snel resultaat", "Pragmatic, step by step, with quick results")}</h2>
+      <p class="lead">{t("We werken volgens de Odoo Implementation Methodology, met een klein team en korte feedbacklussen.",
+                         "We follow the Odoo Implementation Methodology, with a small team and short feedback loops.")}</p>
+    </div>
+    <div class="steps">{approach_steps()}</div>
+  </div>
+</section>
+
+<section class="section section--muted" aria-labelledby="peppol-title">
+  <div class="container stack" style="--stack-gap: var(--spacing-12)">
+    <div class="callout" data-reveal>
+      <span class="icon-tile">{icon('receipt')}</span>
+      <div>
+        <h2 id="peppol-title" style="font-size: var(--font-size-lg)">{t("Klaar voor verplichte e-facturatie via Peppol", "Ready for mandatory Peppol e-invoicing")}</h2>
+        <p>{t("Sinds 1 januari 2026 is B2B e-facturatie via Peppol verplicht in België. Odoo heeft een gratis ingebouwd Peppol-toegangspunt, en wij zetten het mee op met uw boekhouding.",
+              "Since 1 January 2026, B2B e-invoicing via Peppol is mandatory in Belgium. Odoo has a free built-in Peppol access point, and we set it up together with your accounting.")}</p>
+      </div>
+      <a class="btn btn--secondary" href="{c.url('faq', anchor='peppol')}">{t("Meer info", "Learn more")}</a>
+    </div>
+
+    <div class="split split--even">
+      <div class="stack">
+        <h2 id="hosting">{t("Hosting naar keuze", "Hosting of your choice")}</h2>
+        <p class="text-secondary">{t("We adviseren het model dat past bij uw processen, budget en nood aan maatwerk.",
+                                      "We advise the model that fits your processes, budget and need for customisation.")}</p>
+        <div class="rows">{hosting_rows}</div>
+      </div>
+      <div class="stack">
+        <h2 id="licences">{t("Licenties", "Licences")}</h2>
+        <p class="text-secondary">{t("Odoo-licenties worden rechtstreeks bij Odoo afgerekend. De implementatie is maatwerk: vraag gerust een prijs op.",
+                                      "Odoo licences are billed directly by Odoo. Implementation is tailored: just ask for a quote.")}</p>
+        <div class="rows">{licence_rows}</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="migration-title">
+  <div class="container split split--center">
+    <div class="stack">
+      <span class="eyebrow">{t("Migratie", "Migration")}</span>
+      <h2 id="migration-title">{t("Overstappen zonder dataverlies", "Switch over without losing data")}</h2>
+      <p class="text-secondary">{t("Via dataprofilering en opschoning, mapping, pilots in een sandbox en een gefaseerde migratie met validatie brengen we uw gegevens veilig over.",
+                                    "Through data profiling and cleaning, mapping, sandbox pilots and a phased migration with validation, we move your data over safely.")}</p>
+    </div>
+    <ul class="checklist card">{"".join(f"<li>{icon('check-circle')}<span>{t('Van', 'From')} <b>{m}</b></span></li>" for m in migr)}</ul>
+  </div>
+</section>
+
+<section class="section section--muted" aria-labelledby="cases">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">{t("Realisaties", "Work")}</span>
+      <h2 id="cases">{t("Recente projecten", "Recent projects")}</h2>
+    </div>
+    <div class="rows">{case_rows}</div>
+    <div style="margin-top: var(--spacing-10)">{clients_grid(c)}</div>
+  </div>
+</section>
+{cta_band(c)}"""
+    return layout(c, t("Odoo-implementatie", "Odoo implementation"),
+                  t("Waarom samenwerken met een Odoo-partner: implementatie op maat, Peppol e-facturatie, hosting, licenties en migratie vanuit Exact, Sage of SAP.",
+                    "Why work with an Odoo partner: tailored implementation, Peppol e-invoicing, hosting, licences and migration from Exact, Sage or SAP."),
+                  body)
+
+
+def page_print(c: Ctx) -> str:
+    colors = [
+        ("Black", "#1A1A1A"), ("Jade White", "#F2F2EE"), ("Orange", "#FF6A13"), ("Red", "#C12E1F"),
+        ("Blue", "#0A2989"), ("Bambu Green", "#00AE42"), ("Yellow", "#F4D41E"), ("Bright Green", "#BECF00"),
+    ]
+    swatches = "".join(f'<li><i style="--swatch:{hx}"></i>PLA Basic {n}</li>' for n, hx in colors)
+    options = "".join(f'<option>PLA Basic {n}</option>' for n, _ in colors)
+    steps = [
+        (t("Upload uw model", "Upload your model"), t("Stuur ons uw STL- of 3MF-bestand met de gewenste kleur.", "Send us your STL or 3MF file with the colour you want.")),
+        (t("Offerte binnen 24 uur", "Quote within 24 hours"), t("U ontvangt een duidelijke prijs, verzending inbegrepen.", "You get a clear price, shipping included.")),
+        (t("Wij printen", "We print"), t("Op een Bambu Lab A1 in PLA, in één kleur, met een strakke afwerking.", "On a Bambu Lab A1 in PLA, single colour, with a clean finish.")),
+        (t("Levering", "Delivery"), t("We verzenden naar het adres van uw keuze.", "We ship to any address you choose.")),
+    ]
+    steps_html = "".join(f'<div class="step" data-reveal style="--reveal-delay:{i * 80}ms"><h3>{a}</h3><p>{b}</p></div>' for i, (a, b) in enumerate(steps))
+    pros = [
+        t("Eenvoudig te printen met nauwkeurig resultaat", "Easy to print with accurate results"),
+        t("Weinig kromtrekken (warping)", "Very little warping"),
+        t("Grondstof is composteerbaar (industrieel)", "Raw material is compostable (industrially)"),
+        t("Geen schadelijke dampen", "No harmful fumes"),
+        t("Betaalbaar, met een mooie afwerking", "Affordable, with a nice finish"),
+    ]
+    cons = [
+        t("Minder geschikt bij hoge temperaturen", "Less suited to high temperatures"),
+        t("Minder geschikt voor zware mechanische belasting", "Less suited to heavy mechanical loads"),
+    ]
+    prefix = t("3D-printaanvraag: ", "3D print request: ")
+    footer_note = t("(Vergeet niet uw STL- of 3MF-bestand als bijlage toe te voegen.)", "(Remember to attach your STL or 3MF file.)")
+    body = f"""
+{page_header(c, t("3D-printen", "3D printing"),
+             t("Uw ontwerp, geprint en tot bij u geleverd", "Your design, printed and delivered to your door"),
+             t("Upload een STL- of 3MF-bestand en ontvang binnen 24 uur een offerte. Verzending is altijd inbegrepen.",
+               "Upload an STL or 3MF file and get a quote within 24 hours. Shipping is always included."))}
+
+<section class="section section--muted" aria-labelledby="how-title">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">{t("Zo werkt het", "How it works")}</span><h2 id="how-title">{t("In vier stappen van bestand tot object", "From file to object in four steps")}</h2></div>
+    <div class="steps">{steps_html}</div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="material-title">
+  <div class="container split">
+    <div class="stack">
+      <span class="eyebrow">{t("Materiaal", "Material")}</span>
+      <h2 id="material-title">PLA</h2>
+      <p class="text-secondary">{t("PLA (polymelkzuur) wordt gemaakt uit plantaardige grondstoffen zoals maïszetmeel. Het is het meest gebruikte filament voor 3D-printen, en dat heeft goede redenen.",
+                                    "PLA (polylactic acid) is made from plant-based raw materials such as corn starch. It is the most widely used 3D-printing filament, for good reasons.")}</p>
+      <h3 style="margin-top: var(--spacing-4)">{t("Beschikbare kleuren", "Available colours")}</h3>
+      <ul class="swatches">{swatches}</ul>
+    </div>
+    <div class="grid" style="--min-child: 15rem">
+      <div class="card"><h3>{t("Voordelen", "Strengths")}</h3><ul class="checklist">{"".join(f"<li>{icon('check-circle')}<span>{x}</span></li>" for x in pros)}</ul></div>
+      <div class="card"><h3>{t("Beperkingen", "Limitations")}</h3><ul class="checklist checklist--muted">{"".join(f"<li>{icon('x-circle')}<span>{x}</span></li>" for x in cons)}</ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--muted" aria-labelledby="request-title" id="aanvraag">
+  <div class="container split">
+    <div class="stack">
+      <span class="eyebrow">{t("Aanvraag", "Request")}</span>
+      <h2 id="request-title">{t("Vraag uw offerte aan", "Request your quote")}</h2>
+      <p class="text-secondary">{t("Vul het formulier in. Bij verzenden opent uw e-mailprogramma met een ingevuld bericht: voeg daar uw STL- of 3MF-bestand als bijlage toe.",
+                                    "Fill in the form. When you send it, your e-mail app opens with a pre-filled message: attach your STL or 3MF file there.")}</p>
+      <ul class="checklist">
+        <li>{icon('clock')}<span>{t("Offerte binnen 24 uur", "Quote within 24 hours")}</span></li>
+        <li>{icon('truck')}<span>{t("Verzending inbegrepen", "Shipping included")}</span></li>
+        <li>{icon('upload')}<span>{t("STL of 3MF", "STL or 3MF")}</span></li>
+      </ul>
+    </div>
+    <div class="card form-card">
+      <form class="form" data-mailto="{COMPANY['email']}" data-subject-prefix="{e(prefix)}" data-subject-field="subject" data-footer="{e(footer_note)}">
+        <fieldset class="field">
+          <legend>{t("Ik bestel als", "I'm ordering as")}</legend>
+          <div class="segmented">
+            <label><input type="radio" name="customer" value="{t('Particulier', 'Private')}" checked>{t("Particulier", "Private")}</label>
+            <label><input type="radio" name="customer" value="{t('Bedrijf', 'Business')}">{t("Bedrijf", "Business")}</label>
+          </div>
+        </fieldset>
+        <div class="form-row">
+          <div class="field"><label for="p-name">{t("Naam", "Name")} <span class="req">*</span></label><input class="input" id="p-name" name="name" autocomplete="name" required></div>
+          <div class="field"><label for="p-vat">{t("BTW-nummer", "VAT number")}</label><input class="input" id="p-vat" name="vat" placeholder="BE0123.456.789"></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label for="p-email">E-mail <span class="req">*</span></label><input class="input" id="p-email" name="email" type="email" autocomplete="email" required></div>
+          <div class="field"><label for="p-phone">{t("Telefoon", "Phone")}</label><input class="input" id="p-phone" name="phone" type="tel" autocomplete="tel"></div>
+        </div>
+        <div class="field"><label for="p-address">{t("Leveradres", "Delivery address")} <span class="req">*</span></label><input class="input" id="p-address" name="address" autocomplete="street-address" required></div>
+        <div class="form-row">
+          <div class="field"><label for="p-filament">Filament</label><select class="input" id="p-filament" name="filament"><option>PLA</option></select></div>
+          <div class="field"><label for="p-color">{t("Kleur", "Colour")}</label><select class="input" id="p-color" name="color">{options}</select></div>
+        </div>
+        <div class="field"><label for="p-subject">{t("Onderwerp", "Subject")} <span class="req">*</span></label><input class="input" id="p-subject" name="subject" required placeholder="{t('bv. vervangonderdeel voor fietsdrager', 'e.g. replacement part for a bike rack')}"></div>
+        <div class="field"><label for="p-notes">{t("Toelichting", "Notes")}</label><textarea class="input" id="p-notes" name="notes" placeholder="{t('Aantal stuks, afmetingen, deadline…', 'Quantity, dimensions, deadline…')}"></textarea></div>
+        <div class="cluster"><button class="btn btn--primary" type="submit">{t("Aanvraag verzenden", "Send request")} {icon('arrow-right', 'arrow')}</button></div>
+        <p class="form-status" role="status">{t("Uw e-mailprogramma is geopend. Vergeet uw bestand niet toe te voegen.", "Your e-mail app has opened. Don't forget to attach your file.")}</p>
+      </form>
+    </div>
+  </div>
+</section>
+{cta_band(c)}"""
+    return layout(c, t("3D-printen op aanvraag", "3D printing on demand"),
+                  t("Upload uw STL- of 3MF-bestand en ontvang binnen 24 uur een offerte. Geprint in PLA op een Bambu Lab A1, verzending inbegrepen.",
+                    "Upload your STL or 3MF file and get a quote within 24 hours. Printed in PLA on a Bambu Lab A1, shipping included."),
+                  body)
+
+
+def page_faq(c: Ctx) -> str:
+    groups = [
+        ("odoo", t("Odoo & licenties", "Odoo & licences"), [
+            ("offer", t("Wat houdt jullie Odoo-aanbod in?", "What does your Odoo offering include?"),
+             t("<p>Een analyse van uw processen, een Odoo-oplossing zonder onnodige complexiteit en één aanspreekpunt van analyse tot go-live en verdere optimalisatie.</p>",
+               "<p>An analysis of your processes, an Odoo solution without unnecessary complexity, and one point of contact from analysis through go-live and further optimisation.</p>")),
+            ("apps", t("Welke Odoo-apps implementeren jullie?", "Which Odoo apps do you implement?"),
+             t("<p>De volledige suite: verkoop en CRM, boekhouding, voorraad, project en urenstaten, helpdesk, kassa, website en webshop, en meer. We activeren alleen wat u echt nodig heeft.</p>",
+               "<p>The full suite: sales and CRM, accounting, inventory, projects and timesheets, helpdesk, point of sale, website and eCommerce, and more. We only activate what you actually need.</p>")),
+            ("licence", t("Hoe werken de Odoo-licenties?", "How does Odoo licensing work?"),
+             t("<ul><li><b>One App Free</b>: één app, onbeperkt aantal gebruikers, gratis.</li><li><b>Standard</b>: alle apps tegen een vaste prijs per gebruiker.</li><li><b>Custom</b>: alle apps, plus Odoo.sh, maatwerk en de externe API. Hosting op Odoo.sh wordt apart aangerekend.</li></ul><p>De implementatie is maatwerk. Neem contact op voor een actuele prijs.</p>",
+               "<ul><li><b>One App Free</b>: one app, unlimited users, free.</li><li><b>Standard</b>: all apps for a fixed price per user.</li><li><b>Custom</b>: all apps, plus Odoo.sh, custom code and the external API. Odoo.sh hosting is billed separately.</li></ul><p>Implementation is tailored. Get in touch for a current price.</p>")),
+            ("peppol", t("Is Odoo klaar voor de Belgische e-facturatieplicht (Peppol)?", "Is Odoo ready for Belgian mandatory e-invoicing (Peppol)?"),
+             t("<p>Ja. Sinds 1 januari 2026 is B2B e-facturatie via Peppol verplicht in België. Odoo bevat een gratis ingebouwd Peppol-toegangspunt, en wij zetten dat mee op bij de inrichting van uw boekhouding.</p>",
+               "<p>Yes. Since 1 January 2026, B2B e-invoicing via Peppol is mandatory in Belgium. Odoo includes a free built-in Peppol access point, and we set it up as part of configuring your accounting.</p>")),
+        ]),
+        ("hosting", t("Hosting & data", "Hosting & data"), [
+            ("where", t("Waar draait Odoo?", "Where does Odoo run?"),
+             t("<ul><li><b>Odoo Online</b> (SaaS): volledig beheerd door Odoo.</li><li><b>Odoo.sh</b> (PaaS): beheerde hosting met eigen modules.</li><li><b>On-premise</b>: in uw eigen omgeving of cloud.</li></ul>",
+               "<ul><li><b>Odoo Online</b> (SaaS): fully managed by Odoo.</li><li><b>Odoo.sh</b> (PaaS): managed hosting with custom modules.</li><li><b>On-premise</b>: in your own environment or cloud.</li></ul>")),
+            ("gdpr", t("Hoe zit het met GDPR?", "What about GDPR?"),
+             t("<p>We volgen de GDPR-best practices. U blijft eigenaar van uw data en kan ze altijd exporteren. We helpen met dataminimalisatie, een verwerkersovereenkomst en hosting binnen de EU.</p>",
+               "<p>We follow GDPR best practice. You remain the owner of your data and can always export it. We help with data minimisation, a data processing agreement and hosting inside the EU.</p>")),
+            ("api", t("Kan Odoo koppelen met andere software?", "Can Odoo connect to other software?"),
+             t("<p>Ja: betaalproviders, webshops, logistiek en BI-tools. De externe API is inbegrepen in het Custom-plan.</p>",
+               "<p>Yes: payment providers, webshops, logistics and BI tools. The external API is included in the Custom plan.</p>")),
+        ]),
+        ("project", t("Implementatie & migratie", "Implementation & migration"), [
+            ("method", t("Hoe verloopt een implementatie?", "How does an implementation work?"),
+             t("<p>We volgen de Odoo Implementation Methodology: pragmatisch, met snel resultaat en een klein team. Analyse, inrichting in een sandbox, gefaseerde go-live en opvolging.</p>",
+               "<p>We follow the Odoo Implementation Methodology: pragmatic, with quick results and a small team. Analysis, set-up in a sandbox, a phased go-live and follow-up.</p>")),
+            ("migrate", t("Kunnen jullie migreren vanuit Exact, Sage of SAP?", "Can you migrate from Exact, Sage or SAP?"),
+             t("<p>Ja, ook vanuit SAP Business One. Dat gebeurt via dataprofilering en opschoning, mapping, pilots in een sandbox, een gefaseerde migratie en validatie.</p>",
+               "<p>Yes, including SAP Business One. We use data profiling and cleaning, mapping, sandbox pilots, a phased migration and validation.</p>")),
+        ]),
+        ("support", t("Support", "Support"), [
+            ("sla", t("Hoe werkt support na de go-live?", "How does support work after go-live?"),
+             t("<p>Met een supportabonnement met SLA-afspraken: duidelijke reactie- en oplostijden, opgevolgd in Odoo Helpdesk met dashboards en waarschuwingen.</p>",
+               "<p>Through a support subscription with SLA agreements: clear response and resolution times, tracked in Odoo Helpdesk with dashboards and alerts.</p>")),
+        ]),
+        ("print", t("3D-printen", "3D printing"), [
+            ("files", t("Welke bestanden kan ik aanleveren?", "Which files can I send?"),
+             t("<p>STL- of 3MF-bestanden. U ontvangt binnen 24 uur een offerte, verzending inbegrepen.</p>",
+               "<p>STL or 3MF files. You'll get a quote within 24 hours, shipping included.</p>")),
+            ("material", t("In welk materiaal printen jullie?", "Which material do you print in?"),
+             t("<p>In PLA, één kleur per model, op een Bambu Lab A1. PLA is minder geschikt voor hoge temperaturen of zware mechanische belasting.</p>",
+               "<p>In PLA, one colour per model, on a Bambu Lab A1. PLA is less suited to high temperatures or heavy mechanical loads.</p>")),
+        ]),
+    ]
+    out = []
+    for gid, gtitle, items in groups:
+        det = "".join(
+            f'<details id="{qid}"><summary>{q}<span class="chev">{icon("chevron-down")}</span></summary><div class="answer">{a}</div></details>'
+            for qid, q, a in items
+        )
+        out.append(f'<div class="faq-group" id="{gid}"><h2>{gtitle}</h2><div class="faq">{det}</div></div>')
+    body = f"""
+{page_header(c, "FAQ", t("Veelgestelde vragen", "Frequently asked questions"),
+             t("Staat uw vraag er niet tussen? Stuur ons gerust een bericht.", "Can't find your question? Just send us a message."))}
+<section class="section" style="padding-top: 0">
+  <div class="container split">
+    <div class="stack">
+      <p class="text-secondary">{t("Onderwerpen", "Topics")}</p>
+      <ul class="checklist checklist--muted">{"".join(f'<li>{icon("arrow-right")}<a href="#{gid}">{gt}</a></li>' for gid, gt, _ in groups)}</ul>
+    </div>
+    <div>{"".join(out)}</div>
+  </div>
+</section>
+<script>if(location.hash){{var d=document.querySelector(location.hash);if(d&&d.tagName==="DETAILS")d.open=true}}</script>
+{cta_band(c)}"""
+    return layout(c, t("Veelgestelde vragen", "FAQ"),
+                  t("Antwoorden over Odoo-licenties, hosting, GDPR, Peppol e-facturatie, migratie, support en 3D-printen.",
+                    "Answers about Odoo licences, hosting, GDPR, Peppol e-invoicing, migration, support and 3D printing."),
+                  body)
+
+
+def page_about(c: Ctx) -> str:
+    facts = [
+        (t("Rol", "Role"), t("Zaakvoerder & consultant", "Managing director & consultant")),
+        (t("Ervaring", "Experience"), t("15 jaar in het Microsoft-ecosysteem", "15 years in the Microsoft ecosystem")),
+        (t("Specialisatie", "Specialism"), t("Odoo, infrastructuur, processen", "Odoo, infrastructure, processes")),
+        (t("Regio", "Region"), t("Wevelgem · heel België", "Wevelgem · all of Belgium")),
+        (t("Talen", "Languages"), t("Nederlands, Engels", "Dutch, English")),
+    ]
+    facts_html = "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in facts)
+    focus = [
+        (t("Odoo zonder kinderziektes", "Odoo without teething problems"),
+         t("Omdat ik ook de infrastructuur eronder begrijp, draait uw implementatie stabiel vanaf dag één.",
+           "Because I also understand the infrastructure underneath, your implementation runs reliably from day one.")),
+        (t("Eén aanspreekpunt", "One point of contact"),
+         t("Van strategie tot server- en dashboardinrichting: u heeft één persoon die alles overziet.",
+           "From strategy to server and dashboard set-up: you have one person who oversees it all.")),
+        (t("Technologie die voor u werkt", "Technology that works for you"),
+         t("Geen software om de software, maar oplossingen die uw team echt tijd besparen.",
+           "No software for its own sake, but solutions that genuinely save your team time.")),
+    ]
+    focus_html = "".join(f'<div class="row"><h3>{a}</h3><p>{b}</p><span></span></div>' for a, b in focus)
+    body = f"""
+{page_header(c, t("Over ons", "About"),
+             t("IT-professional met oog voor uw business", "An IT professional with an eye for your business"),
+             t("BP IT Consulting slaat de brug tussen complexe infrastructuur en gebruiksvriendelijke bedrijfsprocessen.",
+               "BP IT Consulting bridges the gap between complex infrastructure and user-friendly business processes."))}
+<section class="section" style="padding-top: 0">
+  <div class="container split">
+    <aside class="profile">
+      <figure class="portrait"><img src="{c.asset('img/bert.webp')}" alt="{t('Portret van Bert Pinoy', 'Portrait of Bert Pinoy')}" width="200" height="200"></figure>
+      <div><h2 style="font-size: var(--font-size-xl)">Bert Pinoy</h2><p class="text-secondary">{t("Zaakvoerder en consultant", "Managing director and consultant")}</p></div>
+      <dl class="facts">{facts_html}</dl>
+      <img class="partner-badge" src="{c.asset('img/odoo-learning-partner.svg')}" alt="Odoo Learning Partner" width="176" height="88">
+    </aside>
+    <div class="stack" style="--stack-gap: var(--spacing-12)">
+      <div class="prose">
+        <p class="lead">{t("Veel bedrijven worstelen met versnipperde IT: trage processen en software die niet met elkaar praat.",
+                           "Many companies struggle with fragmented IT: slow processes and software that doesn't talk to each other.")}</p>
+        <p>{t("Met 15 jaar ervaring in het Microsoft-ecosysteem en als gespecialiseerde Odoo-partner help ik kmo's om die versnippering weg te werken. Ik combineer kennis van infrastructuur met inzicht in hoe uw bedrijf dagelijks draait.",
+              "With 15 years of experience in the Microsoft ecosystem and as a specialised Odoo partner, I help SMEs eliminate that fragmentation. I combine infrastructure know-how with insight into how your business runs day to day.")}</p>
+        <p>{t("Het resultaat: één geïntegreerd platform dat met uw bedrijf meegroeit, en een partner die blijft meedenken.",
+              "The result: one integrated platform that grows with your business, and a partner who keeps thinking along.")}</p>
+      </div>
+      <div class="stack">
+        <h2>{t("Waar ik het verschil maak", "Where I make the difference")}</h2>
+        <div class="rows">{focus_html}</div>
+      </div>
+      <div class="callout callout--accent">
+        <span class="icon-tile">{icon('target')}</span>
+        <p>{t("Benieuwd waar de grootste winst zit in uw bedrijf? Laten we samen kijken.",
+                                                        "Curious where the biggest gain is in your business? Let's take a look together.")}</p>
+        <a class="btn btn--primary" href="{c.url('contact')}">{t("Neem contact op", "Get in touch")}</a>
+      </div>
+    </div>
+  </div>
+</section>"""
+    return layout(c, t("Over ons", "About"),
+                  t("Bert Pinoy, zaakvoerder van BP IT Consulting: 15 jaar IT-ervaring en gespecialiseerde Odoo-partner in Wevelgem.",
+                    "Bert Pinoy, managing director of BP IT Consulting: 15 years in IT and a specialised Odoo partner in Belgium."),
+                  body)
+
+
+def page_contact(c: Ctx) -> str:
+    prefix = t("Contact via website: ", "Website enquiry: ")
+    body = f"""
+{page_header(c, "Contact", t("Laten we kennismaken", "Let's get acquainted"),
+             t("Bedankt voor uw interesse. Vul het formulier in en we nemen zo snel mogelijk contact met u op.",
+               "Thanks for your interest. Fill in the form and we'll get back to you as soon as possible."))}
+<section class="section" style="padding-top: 0">
+  <div class="container split">
+    <div class="stack" style="--stack-gap: var(--spacing-8)">
+      <ul class="contact-list">
+        <li><span class="app-icon">{icon('mail')}</span><span><small>E-mail</small><a href="mailto:{COMPANY['email']}">{COMPANY['email']}</a></span></li>
+        <li><span class="app-icon">{icon('map-pin')}</span><span><small>{t("Adres", "Address")}</small><a href="{COMPANY['maps']}" target="_blank" rel="noopener">{COMPANY['street']}, {COMPANY['postal']} {COMPANY['city']}</a></span></li>
+        <li><span class="app-icon">{icon('building')}</span><span><small>{t("BTW-nummer", "VAT number")}</small><span class="value">{COMPANY['vat']}</span></span></li>
+      </ul>
+      <div class="stack">
+        <h2 style="font-size: var(--font-size-lg)">{t("Wat u kan verwachten", "What to expect")}</h2>
+        <ul class="checklist">
+          <li>{icon('check-circle')}<span>{t("Een persoonlijk antwoord, geen standaardmail", "A personal reply, not a canned e-mail")}</span></li>
+          <li>{icon('check-circle')}<span>{t("Een vrijblijvend kennismakingsgesprek", "A no-obligation introductory conversation")}</span></li>
+          <li>{icon('check-circle')}<span>{t("Concreet advies over waar de grootste winst zit", "Concrete advice on where the biggest gain is")}</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="card form-card">
+      <form class="form" data-mailto="{COMPANY['email']}" data-subject-prefix="{e(prefix)}" data-subject-field="subject">
+        <div class="form-row">
+          <div class="field"><label for="c-name">{t("Naam", "Name")} <span class="req">*</span></label><input class="input" id="c-name" name="name" autocomplete="name" required></div>
+          <div class="field"><label for="c-company">{t("Bedrijf", "Company")}</label><input class="input" id="c-company" name="company" autocomplete="organization"></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label for="c-email">E-mail <span class="req">*</span></label><input class="input" id="c-email" name="email" type="email" autocomplete="email" required></div>
+          <div class="field"><label for="c-phone">{t("Telefoonnummer", "Phone number")}</label><input class="input" id="c-phone" name="phone" type="tel" autocomplete="tel"></div>
+        </div>
+        <div class="field"><label for="c-subject">{t("Onderwerp", "Subject")} <span class="req">*</span></label><input class="input" id="c-subject" name="subject" required></div>
+        <div class="field"><label for="c-question">{t("Uw vraag", "Your question")} <span class="req">*</span></label><textarea class="input" id="c-question" name="question" required></textarea></div>
+        <div class="cluster"><button class="btn btn--primary" type="submit">{t("Verzenden", "Send")} {icon('arrow-right', 'arrow')}</button></div>
+        <p class="form-note">{t("Bij verzenden opent uw e-mailprogramma met een ingevuld bericht.", "Sending opens your e-mail app with a pre-filled message.")}</p>
+        <p class="form-status" role="status">{t("Uw e-mailprogramma is geopend. Verstuur het bericht daar.", "Your e-mail app has opened. Send the message from there.")}</p>
+      </form>
+    </div>
+  </div>
+</section>"""
+    return layout(c, "Contact",
+                  t("Neem contact op met BP IT Consulting, Menenstraat 413, 8560 Wevelgem. hello@bpitconsulting.be",
+                    "Contact BP IT Consulting, Menenstraat 413, 8560 Wevelgem, Belgium. hello@bpitconsulting.be"),
+                  body)
+
+
+def page_404(c: Ctx) -> str:
+    # Served from any depth by GitHub Pages, so use absolute asset paths.
+    c.prefix = "/"
+    body = f"""
+<section class="page-header" style="padding-block: var(--space-section)">
+  <div class="container">
+    <span class="eyebrow">404</span>
+    <h1>{t("Deze pagina bestaat niet (meer)", "This page doesn't exist (anymore)")}</h1>
+    <p class="lead">{t("Misschien is ze verhuisd bij de vernieuwing van onze website.", "It may have moved when we redesigned our website.")}</p>
+    <div class="cluster">
+      <a class="btn btn--primary" href="/">{t("Naar de startpagina", "Go to the homepage")}</a>
+      <a class="btn btn--secondary" href="/en/">English</a>
+    </div>
+  </div>
+</section>"""
+    return layout(c, t("Pagina niet gevonden", "Page not found"), t("Pagina niet gevonden", "Page not found"), body)
+
+
+RENDERERS = {
+    "home": page_home,
+    "odoo": page_odoo,
+    "print": page_print,
+    "faq": page_faq,
+    "about": page_about,
+    "contact": page_contact,
+}
+
+
+def write(rel: str, content: str) -> None:
+    out = ROOT / rel
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(content, encoding="utf-8")
+    print(f"  wrote {rel}")
+
+
+def main() -> None:
+    global LANG
+    urls = []
+    for lang in ("nl", "en"):
+        LANG = lang
+        for key, render in RENDERERS.items():
+            c = Ctx(key, lang)
+            write(f"{c.path}index.html", render(c))
+            urls.append(c.abs_url(key, lang))
+    LANG = "nl"
+    write("404.html", page_404(Ctx("404", "nl")))
+
+    sitemap = "".join(f"<url><loc>{u}</loc></url>" for u in urls)
+    write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sitemap}</urlset>\n')
+    write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,68 @@
+# bpitconsulting.be
+
+The BP IT Consulting website: a fast, static, bilingual (NL/EN) site hosted on GitHub Pages.
+
+- **No framework, no runtime dependencies.** Plain HTML, CSS and a small JS file.
+- **No cookies, no trackers, no third-party requests.** The Figtree font is self-hosted.
+- **Light and dark mode**, following the visitor's system setting, with a toggle.
+- **Design system:** modelled on the principles of [Astryx](https://astryx.atmeta.com/docs/principles):
+  semantic tokens instead of raw values, `light-dark()` colour pairs, a 4px spacing grid,
+  concentric radii, short ease-out motion that respects reduced-motion, WCAG AA contrast,
+  dense data as rows with dividers (cards only for discrete items).
+
+## Structure
+
+```
+assets/css/tokens.css   design tokens (colours, spacing, radius, type, motion)
+assets/css/site.css     components & layout, using tokens only
+assets/js/site.js       theme toggle, mobile menu, scroll reveal, mailto forms
+assets/img, assets/fonts
+tools/build.py          ALL page content (Dutch + English) and templates
+tools/icons.py          inline SVG icons and the logo mark
+index.html, odoo/, …    generated Dutch pages
+en/…                    generated English pages
+```
+
+## Editing content
+
+All copy lives in `tools/build.py`, written once per language as `t("Nederlands", "English")`.
+After editing, regenerate the pages:
+
+```bash
+python3 tools/build.py
+```
+
+Preview locally:
+
+```bash
+python3 -m http.server 8000
+```
+
+Then open http://localhost:8000.
+
+To change the brand colour, edit the `--color-accent*` tokens in `assets/css/tokens.css`.
+
+## Hosting on GitHub Pages
+
+1. Merge this branch into `main`.
+2. In the repository: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+3. Every push to `main` runs `.github/workflows/pages.yml`, which rebuilds and deploys the site.
+   It is first available at `https://<owner>.github.io/<repo>/`.
+
+### Custom domain (www.bpitconsulting.be)
+
+When you are ready to switch over from the current Odoo site:
+
+1. Add a file named `CNAME` at the repository root containing `www.bpitconsulting.be`.
+2. At your DNS provider:
+   - `www`: a `CNAME` record pointing to `<owner>.github.io`
+   - apex `bpitconsulting.be`: `A` records to `185.199.108.153`, `185.199.109.153`,
+     `185.199.110.153`, `185.199.111.153` (GitHub's Pages addresses)
+3. In **Settings → Pages**, enter the custom domain and tick **Enforce HTTPS**.
+
+## Forms
+
+GitHub Pages has no server, so the contact and 3D-print forms open the visitor's e-mail
+app with a pre-filled message to `hello@bpitconsulting.be`. To receive submissions
+directly instead, create a form endpoint (e.g. Formspree) and add
+`data-endpoint="https://…"` to the `<form>` elements in `tools/build.py`.
