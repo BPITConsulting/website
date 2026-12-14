@@ -40,15 +40,16 @@ for i in 1 2 3 4 5; do
   echo "Retrying in 30 s…"; sleep 30
 done
 rm -rf "$TMP" "$TMP.zip"
+APPID="$(az ad sp show --id "$PRINCIPAL" --query appId -o tsv)"
 
 cat <<MSG
 
 Done.
   Endpoint:            $ENDPOINT
-  Managed identity id: $PRINCIPAL
+  Managed identity:    object id $PRINCIPAL, app id $APPID
 
-Next: allow the function to send from $MAIL (once), in Cloud Shell PowerShell (type pwsh):
-  ./setup-mail.ps1 -PrincipalId $PRINCIPAL -Mailbox $MAIL
+Next: allow the function to send from $MAIL (once), in a new Cloud Shell PowerShell session (type pwsh):
+  ./setup-mail.ps1 -PrincipalId $PRINCIPAL -AppId $APPID -Mailbox $MAIL
 
 Then test it:
   ./test-endpoint.sh $ENDPOINT

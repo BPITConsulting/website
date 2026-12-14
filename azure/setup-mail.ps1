@@ -3,24 +3,29 @@
   Exchange Online RBAC for Applications. No Entra ID API permission is needed:
   do NOT grant Mail.Send in Entra ID, that would allow every mailbox.
 
-  Run in Azure Cloud Shell (PowerShell) as an Exchange administrator:
-    ./setup-mail.ps1 -PrincipalId <principalId from deploy.sh> -Mailbox hello@bpitconsulting.be
+  Run in a NEW Azure Cloud Shell PowerShell session as an Exchange administrator
+  (the Az module and the Exchange module clash when both are loaded in one session):
+    ./setup-mail.ps1 -PrincipalId <principalId> -AppId <appId> -Mailbox hello@bpitconsulting.be
+  deploy.sh prints both ids. The app id also comes from Bash:
+    az ad sp show --id <principalId> --query appId -o tsv
+  If the module error persists: pwsh -NoProfile, then add -Device to sign in with a code.
   Add -CreateSharedMailbox to create the shared mailbox if it does not exist yet.
   Running it again is safe.
 #>
 param(
   [Parameter(Mandatory)] [string] $PrincipalId,
+  [Parameter(Mandatory)] [string] $AppId,
   [string] $Mailbox = 'hello@bpitconsulting.be',
   [string] $DisplayName = 'func-bpitconsulting-contact',
-  [switch] $CreateSharedMailbox
+  [switch] $CreateSharedMailbox,
+  [switch] $Device
 )
 $ErrorActionPreference = 'Stop'
 
-$appId = (Get-AzADServicePrincipal -ObjectId $PrincipalId).AppId
-if (-not $appId) { throw "No service principal found with object id $PrincipalId" }
+$appId = $AppId
 Write-Host "Managed identity: app id $appId, object id $PrincipalId"
 
-Connect-ExchangeOnline -ShowBanner:$false
+if ($Device) { Connect-ExchangeOnline -Device -ShowBanner:$false } else { Connect-ExchangeOnline -ShowBanner:$false }
 
 $mbx = Get-EXOMailbox -Identity $Mailbox -ErrorAction SilentlyContinue
 if (-not $mbx) {

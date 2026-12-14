@@ -56,10 +56,13 @@ the Azure CLI, Node.js and the Exchange Online module.
    `func-bpitconsulting-contact`, must be globally unique), `MAIL=…`. At the end it
    prints the endpoint and the managed identity id.
 
-2. **Mail permission** (PowerShell: type `pwsh`), as an Exchange administrator:
+2. **Mail permission** (a new PowerShell session: type `pwsh`), as an Exchange administrator:
    ```powershell
-   ./setup-mail.ps1 -PrincipalId <id from step 1> -Mailbox hello@bpitconsulting.be
+   ./setup-mail.ps1 -PrincipalId <object id> -AppId <app id> -Mailbox hello@bpitconsulting.be
    ```
+   Don't use Az cmdlets in the same session: the Az and Exchange modules load clashing
+   versions of `Microsoft.OData.Core`. If that error still appears, start `pwsh -NoProfile`
+   and add `-Device`.
    Add `-CreateSharedMailbox` if hello@ does not exist yet (a shared mailbox needs no
    licence). The check at the end must show `InScope: True`. It can take a few minutes
    (up to an hour) before sending works.
