@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: "7 0 1 1 *"  # rebuild on 1 January so the footer shows the new year
 
 permissions:
   contents: read
@@ -31,6 +33,8 @@ jobs:
         env:
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
         run: python3 tools/build.py
+      - name: Check internal links
+        run: python3 tools/check_links.py
       - name: Collect public files
         run: |
           rsync -a --exclude '.git' --exclude '.github' --exclude 'tools' --exclude 'azure' --exclude '_site' \

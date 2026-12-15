@@ -12,8 +12,8 @@ def page_privacy(c: b.Ctx) -> str:
     t, C = b.t, b.COMPANY
     summary = [
         t("Geen cookies, geen trackers, geen advertenties of statistiekdiensten.", "No cookies, no trackers, no advertising or analytics services."),
-        t("Wat u in een formulier invult, gebruiken we alleen om u te antwoorden en uw aanvraag op te volgen.", "What you fill in on a form is used only to reply to you and follow up your request."),
-        t("We verkopen of delen uw gegevens niet voor marketing.", "We do not sell or share your data for marketing."),
+        t("Wat u in een formulier invult, gebruik ik alleen om u te antwoorden en uw aanvraag op te volgen.", "What you fill in on a form is used only to reply to you and follow up your request."),
+        t("Ik verkoop of deel uw gegevens niet voor marketing.", "I do not sell or share your data for marketing."),
         t("U kan uw gegevens altijd inkijken, laten verbeteren of laten wissen.", "You can always see, correct or delete your data."),
     ]
     summary_html = "".join(f"<li>{icon('check-circle')}<span>{x}</span></li>" for x in summary)
@@ -24,42 +24,42 @@ def page_privacy(c: b.Ctx) -> str:
 
 <h2 id="bezoek">Als u de website bezoekt</h2>
 <ul>
-  <li><strong>Geen cookies of trackers.</strong> We gebruiken geen analytics, geen advertentienetwerken en geen sociale-mediaknoppen die u volgen. Lettertypes en scripts komen van onze eigen website, niet van externe diensten.</li>
-  <li><strong>Voorkeur voor licht of donker.</strong> Kiest u een kleurmodus, dan onthoudt uw browser die keuze lokaal (localStorage). Die keuze wordt niet naar ons verstuurd.</li>
+  <li><strong>Geen cookies of trackers.</strong> Ik gebruik geen analytics, geen advertentienetwerken en geen sociale-mediaknoppen die u volgen. Lettertypes en scripts komen van de website zelf, niet van externe diensten.</li>
+  <li><strong>Voorkeur voor licht of donker.</strong> Kiest u een kleurmodus, dan onthoudt uw browser die keuze lokaal (localStorage). Die keuze wordt niet naar mij verstuurd.</li>
   <li><strong>Hosting.</strong> De website staat op GitHub Pages (GitHub, Inc., Verenigde Staten). GitHub registreert het IP-adres van bezoekers voor de beveiliging van de dienst. Zie de <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">privacyverklaring van GitHub</a>.</li>
 </ul>
 
 <h2 id="formulieren">Als u een formulier invult</h2>
-<p>Via het <a href="{c.url('contact')}">contactformulier</a> en het <a href="{c.url('print')}">formulier voor 3D-printen</a> ontvangen we wat u invult: naam, e-mailadres, en naar keuze bedrijf, telefoonnummer, uw vraag, en bij 3D-printen ook leveradres, btw-nummer, materiaal en kleur, en de bestanden die u toevoegt. Daarnaast sturen we mee vanaf welke pagina en in welke taal u het formulier verstuurde.</p>
+<p>Via het <a href="{c.url('contact')}">contactformulier</a> en het <a href="{c.url('print')}">formulier voor 3D-printen</a> ontvang ik wat u invult: naam, e-mailadres, en naar keuze bedrijf, telefoonnummer, uw vraag, en bij 3D-printen ook leveradres, btw-nummer, materiaal en kleur, en de bestanden die u toevoegt. Daarnaast wordt meegestuurd vanaf welke pagina en in welke taal u het formulier verstuurde.</p>
 <ul>
   <li><strong>Waarvoor:</strong> om uw vraag te beantwoorden, een offerte te maken en uw opdracht uit te voeren.</li>
-  <li><strong>Rechtsgrond:</strong> stappen op uw verzoek voor een overeenkomst, of de overeenkomst zelf (art. 6.1.b AVG); voor algemene vragen ons gerechtvaardigd belang om te antwoorden (art. 6.1.f AVG).</li>
-  <li><strong>Hoe:</strong> uw bericht gaat via een Azure Function (Microsoft Azure, datacenter in West-Europa) als e-mail naar onze mailbox in Microsoft 365. De function bewaart de inhoud van uw bericht niet; ze houdt enkel technische logs bij zonder de inhoud van uw bericht, 30 dagen lang. Om misbruik te beperken onthoudt ze uw IP-adres hoogstens 10 minuten in het werkgeheugen.</li>
-  <li><strong>Hoe lang:</strong> zolang nodig om uw vraag of opdracht af te handelen. Leidt uw vraag niet tot een opdracht, dan wissen we uw bericht uiterlijk 2 jaar na ons laatste contact. Voor klanten bewaren we offertes en facturen zolang de wettelijke boekhoudkundige bewaartermijnen dat vereisen.</li>
-  <li><strong>Geen bevestigingsmail.</strong> Het formulier stuurt zelf geen mail naar het adres dat u invult; wij antwoorden persoonlijk.</li>
+  <li><strong>Rechtsgrond:</strong> stappen op uw verzoek voor een overeenkomst, of de overeenkomst zelf (art. 6.1.b AVG); voor algemene vragen mijn gerechtvaardigd belang om te antwoorden (art. 6.1.f AVG).</li>
+  <li><strong>Hoe:</strong> uw bericht gaat via een Azure Function (Microsoft Azure, datacenter in West-Europa) als e-mail naar mijn mailbox in Microsoft 365. De function bewaart de inhoud van uw bericht niet; ze houdt enkel technische logs bij zonder de inhoud van uw bericht, 30 dagen lang. Om misbruik te beperken onthoudt ze uw IP-adres hoogstens 10 minuten in het werkgeheugen.</li>
+  <li><strong>Hoe lang:</strong> zolang nodig om uw vraag of opdracht af te handelen. Leidt uw vraag niet tot een opdracht, dan wis ik uw bericht uiterlijk 2 jaar na ons laatste contact. Voor klanten bewaar ik offertes en facturen zolang de wettelijke boekhoudkundige bewaartermijnen dat vereisen.</li>
+  <li><strong>Geen bevestigingsmail.</strong> Het formulier stuurt zelf geen mail naar het adres dat u invult; ik antwoord persoonlijk.</li>
 </ul>
-<p>Mailt of belt u ons rechtstreeks, dan gaan we op dezelfde manier met uw gegevens om.</p>
+<p>Mailt of belt u me rechtstreeks, dan ga ik op dezelfde manier met uw gegevens om.</p>
 
-<h2 id="derden">Met wie we gegevens delen</h2>
+<h2 id="derden">Met wie ik gegevens deel</h2>
 <ul>
-  <li><strong>Microsoft</strong> (Microsoft 365 en Azure) en <strong>GitHub</strong> verwerken gegevens in onze opdracht, als verwerker.</li>
-  <li>Voor een 3D-printopdracht geven we uw naam en leveradres door aan de vervoerder die het pakket levert.</li>
-  <li>Verder geven we uw gegevens niet door, tenzij de wet dat verplicht.</li>
+  <li><strong>Microsoft</strong> (Microsoft 365 en Azure) en <strong>GitHub</strong> verwerken gegevens in mijn opdracht, als verwerker.</li>
+  <li>Voor een 3D-printopdracht geef ik uw naam en leveradres door aan de vervoerder die het pakket levert.</li>
+  <li>Verder geef ik uw gegevens niet door, tenzij de wet dat verplicht.</li>
 </ul>
 <p>GitHub en Microsoft zijn Amerikaanse bedrijven. Waar gegevens buiten de Europese Unie verwerkt worden, gebeurt dat op basis van het EU-VS Data Privacy Framework of de standaardcontractbepalingen van de Europese Commissie.</p>
 
 <h2 id="links">Links naar andere websites</h2>
-<p>De website linkt naar onder meer LinkedIn, GitHub, OpenStreetMap en, voor een proeflicentie van het VMware-management pack, een formulier van Microsoft Forms. Klikt u door, dan geldt het privacybeleid van die diensten. Het VMware-management pack zelf stuurt geen gegevens naar ons of naar het internet.</p>
+<p>De website linkt naar onder meer LinkedIn, GitHub, OpenStreetMap en, voor een proeflicentie van het VMware-management pack, een formulier van Microsoft Forms. Klikt u door, dan geldt het privacybeleid van die diensten. Het VMware-management pack zelf stuurt geen gegevens naar mij of naar het internet.</p>
 
 <h2 id="rechten">Uw rechten</h2>
-<p>U kan ons altijd vragen om uw gegevens in te kijken, te verbeteren, te wissen of over te dragen, of om de verwerking te beperken. U kan ook bezwaar maken tegen een verwerking op basis van gerechtvaardigd belang. Mail daarvoor naar <a href="mailto:{C['email']}">{C['email']}</a>; we antwoorden binnen een maand.</p>
+<p>U kan me altijd vragen om uw gegevens in te kijken, te verbeteren, te wissen of over te dragen, of om de verwerking te beperken. U kan ook bezwaar maken tegen een verwerking op basis van gerechtvaardigd belang. Mail daarvoor naar <a href="mailto:{C['email']}">{C['email']}</a>; ik antwoord binnen een maand.</p>
 <p>Bent u niet tevreden, dan kan u klacht indienen bij de <a href="https://www.gegevensbeschermingsautoriteit.be" target="_blank" rel="noopener">Gegevensbeschermingsautoriteit</a>, Drukpersstraat 35, 1000 Brussel.</p>
 
 <h2 id="beveiliging">Beveiliging</h2>
-<p>De website werkt alleen via een versleutelde verbinding (HTTPS). Het formulier aanvaardt alleen berichten vanaf deze website en kan alleen mailen vanuit onze eigen mailbox. We nemen geen geautomatiseerde beslissingen over u en maken geen profielen.</p>
+<p>De website werkt alleen via een versleutelde verbinding (HTTPS). Het formulier aanvaardt alleen berichten vanaf deze website en kan alleen mailen vanuit mijn eigen mailbox. Ik neem geen geautomatiseerde beslissingen over u en maken geen profielen.</p>
 
 <h2 id="wijzigingen">Wijzigingen</h2>
-<p>Verandert er iets aan hoe we met gegevens omgaan, dan passen we deze verklaring aan. Laatst bijgewerkt op {UPDATED[0]}.</p>
+<p>Verandert er iets aan hoe ik met gegevens omga, dan pas ik deze verklaring aan. Laatst bijgewerkt op {UPDATED[0]}.</p>
 """
 
     en = f"""
@@ -68,42 +68,42 @@ def page_privacy(c: b.Ctx) -> str:
 
 <h2 id="visit">When you visit the website</h2>
 <ul>
-  <li><strong>No cookies or trackers.</strong> We use no analytics, no advertising networks and no social media buttons that follow you. Fonts and scripts come from our own website, not from external services.</li>
-  <li><strong>Light or dark preference.</strong> If you choose a colour mode, your browser remembers it locally (localStorage). That choice is not sent to us.</li>
+  <li><strong>No cookies or trackers.</strong> I use no analytics, no advertising networks and no social media buttons that follow you. Fonts and scripts come from the website itself, not from external services.</li>
+  <li><strong>Light or dark preference.</strong> If you choose a colour mode, your browser remembers it locally (localStorage). That choice is not sent to me.</li>
   <li><strong>Hosting.</strong> The website runs on GitHub Pages (GitHub, Inc., United States). GitHub logs visitors' IP addresses to keep the service secure. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub's privacy statement</a>.</li>
 </ul>
 
 <h2 id="forms">When you fill in a form</h2>
-<p>Through the <a href="{c.url('contact')}">contact form</a> and the <a href="{c.url('print')}">3D printing form</a> we receive what you fill in: name, e-mail address and, if you choose, company, phone number, your question and, for 3D printing, delivery address, VAT number, material and colour, and the files you attach. We also receive the page and language the form was sent from.</p>
+<p>Through the <a href="{c.url('contact')}">contact form</a> and the <a href="{c.url('print')}">3D printing form</a> I receive what you fill in: name, e-mail address and, if you choose, company, phone number, your question and, for 3D printing, delivery address, VAT number, material and colour, and the files you attach. I also receive the page and language the form was sent from.</p>
 <ul>
   <li><strong>Purpose:</strong> answering your question, preparing a quote and carrying out your assignment.</li>
-  <li><strong>Legal basis:</strong> steps at your request before a contract, or the contract itself (Art. 6(1)(b) GDPR); for general questions our legitimate interest in replying (Art. 6(1)(f) GDPR).</li>
-  <li><strong>How:</strong> your message goes through an Azure Function (Microsoft Azure, West Europe data centre) as an e-mail to our Microsoft 365 mailbox. The function does not store the content of your message; it keeps technical logs, without that content, for 30 days. To limit abuse it keeps your IP address in memory for at most 10 minutes.</li>
-  <li><strong>How long:</strong> as long as needed to handle your question or assignment. If your question does not lead to an assignment, we delete your message at the latest 2 years after our last contact. For clients we keep quotes and invoices as long as the legal accounting retention periods require.</li>
-  <li><strong>No confirmation e-mail.</strong> The form itself sends no e-mail to the address you enter; we reply personally.</li>
+  <li><strong>Legal basis:</strong> steps at your request before a contract, or the contract itself (Art. 6(1)(b) GDPR); for general questions my legitimate interest in replying (Art. 6(1)(f) GDPR).</li>
+  <li><strong>How:</strong> your message goes through an Azure Function (Microsoft Azure, West Europe data centre) as an e-mail to my Microsoft 365 mailbox. The function does not store the content of your message; it keeps technical logs, without that content, for 30 days. To limit abuse it keeps your IP address in memory for at most 10 minutes.</li>
+  <li><strong>How long:</strong> as long as needed to handle your question or assignment. If your question does not lead to an assignment, I delete your message at the latest 2 years after our last contact. For clients I keep quotes and invoices as long as the legal accounting retention periods require.</li>
+  <li><strong>No confirmation e-mail.</strong> The form itself sends no e-mail to the address you enter; I reply personally.</li>
 </ul>
-<p>If you e-mail or call us directly, we handle your data the same way.</p>
+<p>If you e-mail or call me directly, I handle your data the same way.</p>
 
-<h2 id="third-parties">Who we share data with</h2>
+<h2 id="third-parties">Who I share data with</h2>
 <ul>
-  <li><strong>Microsoft</strong> (Microsoft 365 and Azure) and <strong>GitHub</strong> process data on our behalf, as processors.</li>
-  <li>For a 3D printing order we pass your name and delivery address to the carrier delivering the parcel.</li>
-  <li>We share your data with no one else, unless the law requires it.</li>
+  <li><strong>Microsoft</strong> (Microsoft 365 and Azure) and <strong>GitHub</strong> process data on my behalf, as processors.</li>
+  <li>For a 3D printing order I pass your name and delivery address to the carrier delivering the parcel.</li>
+  <li>I share your data with no one else, unless the law requires it.</li>
 </ul>
 <p>GitHub and Microsoft are US companies. Where data is processed outside the European Union, this is based on the EU-US Data Privacy Framework or the European Commission's standard contractual clauses.</p>
 
 <h2 id="links">Links to other websites</h2>
-<p>The website links to LinkedIn, GitHub, OpenStreetMap and, for a VMware management pack trial licence, a Microsoft Forms form, among others. If you follow those links, their privacy policies apply. The VMware management pack itself sends no data to us or to the internet.</p>
+<p>The website links to LinkedIn, GitHub, OpenStreetMap and, for a VMware management pack trial licence, a Microsoft Forms form, among others. If you follow those links, their privacy policies apply. The VMware management pack itself sends no data to me or to the internet.</p>
 
 <h2 id="rights">Your rights</h2>
-<p>You can always ask us to see, correct, delete or transfer your data, or to restrict its processing. You can also object to processing based on legitimate interest. E-mail <a href="mailto:{C['email']}">{C['email']}</a>; we reply within one month.</p>
+<p>You can always ask me to see, correct, delete or transfer your data, or to restrict its processing. You can also object to processing based on legitimate interest. E-mail <a href="mailto:{C['email']}">{C['email']}</a>; I reply within one month.</p>
 <p>If you are not satisfied, you can lodge a complaint with the Belgian <a href="https://www.dataprotectionauthority.be" target="_blank" rel="noopener">Data Protection Authority</a>, Rue de la Presse 35, 1000 Brussels.</p>
 
 <h2 id="security">Security</h2>
-<p>The website only works over an encrypted connection (HTTPS). The form only accepts messages from this website and can only send from our own mailbox. We make no automated decisions about you and create no profiles.</p>
+<p>The website only works over an encrypted connection (HTTPS). The form only accepts messages from this website and can only send from my own mailbox. I make no automated decisions about you and create no profiles.</p>
 
 <h2 id="changes">Changes</h2>
-<p>If anything changes in how we handle data, we update this statement. Last updated on {UPDATED[1]}.</p>
+<p>If anything changes in how I handle data, I update this statement. Last updated on {UPDATED[1]}.</p>
 """
 
     body = f"""

@@ -99,7 +99,7 @@ def page_sccm(c: b.Ctx) -> str:
       <p class="lead">{t("Al meer dan 15 jaar richt ik Microsoft Configuration Manager (SCCM) in: Windows uitrollen, updates en software verdelen, en rapporteren, van enkele tientallen tot duizenden toestellen. Vandaag ook met Intune, vanuit de cloud.",
                          "For more than 15 years I have been setting up Microsoft Configuration Manager (SCCM): deploying Windows, distributing updates and software, and reporting, from a few dozen to thousands of devices. Today with Intune too, from the cloud.")}</p>
       <div class="cluster">
-        <a class="btn btn--primary" href="{c.url('contact')}">{t("Plan een kennismaking", "Book an introduction")} {icon('arrow-right', 'arrow')}</a>
+        <a class="btn btn--primary" href="{c.url('contact')}">{t("Neem contact op", "Get in touch")} {icon('arrow-right', 'arrow')}</a>
         <a class="btn btn--secondary" href="#diensten">{t("Bekijk de diensten", "See the services")}</a>
       </div>
     </div>

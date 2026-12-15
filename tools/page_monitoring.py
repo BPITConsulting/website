@@ -220,7 +220,7 @@ def page_monitoring(c: b.Ctx) -> str:
   <div class="container stack" style="--stack-gap: var(--spacing-12)">
     <div class="split">
       <div class="stack">
-        <span class="eyebrow">{t("Eigen product", "Our product")}</span>
+        <span class="eyebrow">{t("Eigen product", "In-house product")}</span>
         <h2 id="vmware">BP IT VMware vSphere Management Pack</h2>
         <p class="lead">{t("Breng uw volledige VMware vSphere-omgeving in System Center Operations Manager: inventaris, gezondheid, vCenter-alarmen en prestatiedata, vanaf één Windows-server, zonder agents op de ESXi-hosts of in de VM's.",
                            "Bring your entire VMware vSphere environment into System Center Operations Manager: inventory, health, vCenter alarms and performance data, from one Windows server, with no agents on the ESXi hosts or in the VMs.")}</p>

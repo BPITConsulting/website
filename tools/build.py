@@ -114,7 +114,7 @@ def nav_items(c: Ctx) -> list[tuple[str, str]]:
         ("print", t("3D-printen", "3D printing")),
         ("blog", "Blog"),
         ("faq", "FAQ"),
-        ("about", t("Over ons", "About")),
+        ("about", t("Over mij", "About")),
         ("contact", "Contact"),
     ]
 
@@ -144,7 +144,7 @@ def header(c: Ctx) -> str:
     </a>
     <nav class="nav" id="site-nav" aria-label="{t('Hoofdmenu', 'Main menu')}">
       {links}
-      <a class="btn btn--primary nav-cta" href="{c.url('contact')}">{t("Plan een kennismaking", "Book an intro call")}</a>
+      <a class="btn btn--primary nav-cta" href="{c.url('contact')}">{t("Neem contact op", "Get in touch")}</a>
     </nav>
     <div class="header-actions">
       <a class="lang-switch" href="{c.url(switch_key, other)}" hreflang="{other}" lang="{other}"
@@ -157,7 +157,7 @@ def header(c: Ctx) -> str:
       </button>
       <button class="icon-btn menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-nav"
         aria-label="{t('Menu', 'Menu')}">{icon('menu')}</button>
-      <a class="btn btn--primary btn--sm header-cta" href="{c.url('contact')}">{t("Plan een kennismaking", "Book an intro call")}</a>
+      <a class="btn btn--primary btn--sm header-cta" href="{c.url('contact')}">{t("Neem contact op", "Get in touch")}</a>
     </div>
   </div>
 </header>"""
@@ -188,8 +188,8 @@ def footer(c: Ctx) -> str:
       <div>
         <h2>{t("Bedrijf", "Company")}</h2>
         <ul>
-          <li><a href="{c.url('about')}">{t("Over ons", "About")}</a></li>
-          <li><a href="{c.url('odoo', anchor='cases')}">{t("Klanten", "Clients")}</a></li>
+          <li><a href="{c.url('about')}">{t("Over mij", "About")}</a></li>
+          <li><a href="{c.url('home', anchor='clients')}">{t("Klanten", "Clients")}</a></li>
           <li><a href="{c.url('blog')}">Blog</a></li>
           <li><a href="{c.url('faq')}">FAQ</a></li>
           <li><a href="{c.url('contact')}">Contact</a></li>
@@ -218,11 +218,11 @@ def cta_band(c: Ctx) -> str:
 <section class="section" aria-labelledby="cta-title">
   <div class="container">
     <div class="cta-band" data-reveal>
-      <h2 id="cta-title">{t("Klaar om uw processen te vereenvoudigen?", "Ready to simplify your processes?")}</h2>
-      <p>{t("Vertel ons waar het vandaag knelt. We bekijken samen waar de grootste winst zit, vrijblijvend.",
-            "Tell us where things get stuck today. Together we find where the biggest gain is, with no obligation.")}</p>
+      <h2 id="cta-title">{t("Een project of een vraag?", "A project or a question?")}</h2>
+      <p>{t("Vertel me waar het vandaag knelt, in uw bedrijf of in uw IT-omgeving. Ik bekijk graag vrijblijvend waar de grootste winst zit.",
+            "Tell me where things get stuck today, in your business or in your IT environment. I'm happy to look at where the biggest gain is, with no obligation.")}</p>
       <div class="cluster">
-        <a class="btn btn--primary" href="{c.url('contact')}">{t("Plan een kennismaking", "Book an intro call")} {icon('arrow-right', 'arrow')}</a>
+        <a class="btn btn--primary" href="{c.url('contact')}">{t("Neem contact op", "Get in touch")} {icon('arrow-right', 'arrow')}</a>
         <a class="btn btn--secondary" href="mailto:{COMPANY['email']}">{icon('mail')} {COMPANY['email']}</a>
       </div>
     </div>
@@ -435,15 +435,15 @@ def clients_grid(c: Ctx) -> str:
 
 def why_cards() -> str:
     items = [
-        ("workflow", t("Eenvoud in processen", "Simpler processes"),
-         t("Minder manueel werk, meer overzicht. We stroomlijnen en automatiseren zodat alles sneller en foutloos verloopt.",
-           "Less manual work, more overview. We streamline and automate so everything runs faster and without errors.")),
-        ("target", t("Afgestemd op uw realiteit", "Fitted to your reality"),
-         t("Geen overbodige functies, enkel wat u nodig heeft. Ingericht zoals uw bedrijf werkt: eenvoudig, schaalbaar en gebruiksvriendelijk.",
-           "No unnecessary features, only what you need. Set up the way your company works: simple, scalable and easy to use.")),
-        ("users", t("Eén partner, volledige ondersteuning", "One partner, full support"),
-         t("Van advies tot implementatie en support: één aanspreekpunt dat meedenkt, uitvoert en blijft ondersteunen.",
-           "From advice to implementation and support: one contact who thinks along, delivers and keeps supporting you.")),
+        ("users", t("Eén aanspreekpunt", "One point of contact"),
+         t("U spreekt altijd met mij: van het eerste gesprek tot de support achteraf. Geen accountmanager, geen doorschuiven.",
+           "You always deal with me: from the first conversation to support afterwards. No account manager, no passing the buck.")),
+        ("layers", t("Software én infrastructuur", "Software and infrastructure"),
+         t("Ik ken zowel de bedrijfssoftware als de servers, netwerken en monitoring eronder. Problemen los ik op waar ze ontstaan.",
+           "I know both the business software and the servers, networks and monitoring underneath. I fix problems where they start.")),
+        ("target", t("Duidelijke afspraken", "Clear agreements"),
+         t("Vaste prijzen waar het kan, zoals de SCOM health check. Werk in regie alleen na een heldere inschatting vooraf.",
+           "Fixed prices where possible, like the SCOM health check. Time-and-materials work only after a clear estimate up front.")),
     ]
     return "".join(
         f'<article class="card" data-reveal style="--reveal-delay:{i * 80}ms"><span class="icon-tile">{icon(ic)}</span>'
@@ -454,14 +454,14 @@ def why_cards() -> str:
 
 def approach_steps() -> str:
     steps = [
-        (t("Analyse", "Analysis"), t("We brengen uw processen in kaart en bepalen samen waar de grootste winst zit.",
-                                      "We map your processes and decide together where the biggest gain is.")),
+        (t("Analyse", "Analysis"), t("Ik breng uw processen in kaart en samen bepalen we waar de grootste winst zit.",
+                                      "I map your processes and together we decide where the biggest gain is.")),
         (t("Inrichting", "Set-up"), t("Odoo wordt geconfigureerd volgens uw werkwijze, getest in een sandbox met uw eigen data.",
                                        "Odoo is configured around the way you work and tested in a sandbox with your own data.")),
         ("Go-live", t("Gefaseerde overstap, data-migratie en opleiding van uw team. Zonder kinderziektes.",
                       "A phased switch-over, data migration and training for your team. No teething problems.")),
-        (t("Optimalisatie & support", "Optimise & support"), t("Na de start blijven we bijsturen, met heldere SLA-afspraken via Odoo Helpdesk.",
-                                                              "After launch we keep improving, with clear SLA agreements through Odoo Helpdesk.")),
+        (t("Optimalisatie & support", "Optimise & support"), t("Na de start blijf ik bijsturen, met heldere SLA-afspraken via Odoo Helpdesk.",
+                                                              "After launch I keep improving, with clear SLA agreements through Odoo Helpdesk.")),
     ]
     return "".join(
         f'<div class="step" data-reveal style="--reveal-delay:{i * 80}ms"><h3>{title}</h3><p>{text}</p></div>'
@@ -470,79 +470,104 @@ def approach_steps() -> str:
 
 
 def page_home(c: Ctx) -> str:
-    apps = "".join(
-        f'<div class="app"><span class="app-icon">{icon(ic)}</span><span><b>{name}</b><small>{desc}</small></span></div>'
-        for ic, name, desc in odoo_apps()
-    )
-    services = [
-        ("layers", t("Odoo-implementatie", "Odoo implementation"),
-         t("Eén geïntegreerd platform voor verkoop, boekhouding, voorraad, projecten en meer, op maat ingericht.",
-           "One integrated platform for sales, accounting, inventory, projects and more, set up to fit."),
-         c.url("odoo")),
-        ("server", t("Monitoring met SCOM", "Monitoring with SCOM"),
-         t("SCOM-implementatie en -optimalisatie, maatwerk management packs, SquaredUp-dashboards en ons eigen VMware-management pack.",
-           "SCOM implementation and optimisation, custom management packs, SquaredUp dashboards and our own VMware management pack."),
-         c.url("monitoring")),
-        ("monitor", t("Endpointbeheer", "Endpoint management"),
-         t("Windows, updates en software uitrollen naar al uw toestellen met Configuration Manager (SCCM) en Intune.",
-           "Deploying Windows, updates and software to all your devices with Configuration Manager (SCCM) and Intune."),
-         c.url("sccm")),
-        ("box", t("VMware-management pack", "VMware management pack"),
-         t("Ons eigen management pack brengt VMware vSphere in SCOM: gezondheid, vCenter-alarmen en prestatiedata, zonder agents op ESXi.",
-           "Our own management pack brings VMware vSphere into SCOM: health, vCenter alarms and performance data, with no agents on ESXi."),
-         c.url("monitoring", anchor="vmware")),
-        ("life-buoy", t("Support & SLA", "Support & SLA"),
-         t("Supportabonnementen met duidelijke reactie- en oplostijden, opgevolgd in Odoo Helpdesk.",
-           "Support subscriptions with clear response and resolution times, tracked in Odoo Helpdesk."),
-         c.url("faq", anchor="support")),
-        ("printer", t("3D-printen", "3D printing"),
-         t("Upload uw STL- of 3MF-bestand en ontvang binnen 24 uur een offerte, verzending inbegrepen.",
-           "Upload your STL or 3MF file and get a quote within 24 hours, shipping included."),
-         c.url("print")),
+    def track(ic, label, title, lead, items, extra, buttons, foot=""):
+        lis = "".join(f"<li>{icon('check-circle')}<span>{x}</span></li>" for x in items)
+        return (f'<article class="card track" data-reveal><div class="track-head"><span class="icon-tile">{icon(ic)}</span>'
+                f'<div><p class="track-for">{label}</p><h3>{title}</h3></div></div><p>{lead}</p>'
+                f'<ul class="checklist">{lis}</ul>{extra}<div class="track-foot">{buttons}'
+                f'{f"<span class=supporting>{foot}</span>" if foot else ""}</div></article>')
+
+    odoo_track = track(
+        "layers", t("Voor kmo's", "For SMEs"), t("Odoo-implementatie", "Odoo implementation"),
+        t("Eén platform voor verkoop, boekhouding, voorraad en projecten, ingericht zoals uw bedrijf werkt.",
+          "One platform for sales, accounting, inventory and projects, set up the way your business works."),
+        [t("Analyse en inrichting op maat", "Tailored analysis and set-up"),
+         t("Peppol e-facturatie, verplicht sinds 2026", "Peppol e-invoicing, mandatory since 2026"),
+         t("Migratie vanuit Exact, Sage of SAP", "Migration from Exact, Sage or SAP"),
+         t("Opleiding en support met duidelijke SLA", "Training and support with a clear SLA")],
+        "",
+        f'<a class="btn btn--primary btn--sm" href="{c.url("odoo")}">{t("Odoo voor uw bedrijf", "Odoo for your business")} {icon("arrow-right", "arrow")}</a>',
+        t("Officiële Odoo learning partner", "Official Odoo learning partner"))
+    sc_track = track(
+        "server", t("Voor IT-teams", "For IT teams"), t("System Center-expertise", "System Center expertise"),
+        t("Meer dan 15 jaar ervaring met SCOM en SCCM, bij retailers, overheid en andere organisaties. Volledig op afstand.",
+          "More than 15 years of experience with SCOM and SCCM, at retailers, government and other organisations. Fully remote."),
+        [t("SCOM-implementatie en migratie naar 2022 en 2025", "SCOM implementation and migration to 2022 and 2025"),
+         t("Maatwerk management packs en SquaredUp-dashboards", "Custom management packs and SquaredUp dashboards"),
+         t("Endpointbeheer met SCCM en Intune", "Endpoint management with SCCM and Intune"),
+         t("Eigen VMware vSphere-management pack voor SCOM", "In-house VMware vSphere management pack for SCOM")],
+        f'<p class="track-price">{t("SCOM health check", "SCOM health check")} <b>{page_monitoring.eur(1950)}</b> {t("vaste prijs, excl. btw", "fixed price, excl. VAT")}</p>',
+        f'<a class="btn btn--primary btn--sm" href="{c.url("monitoring")}">{t("Monitoring met SCOM", "Monitoring with SCOM")} {icon("arrow-right", "arrow")}</a>'
+        f'<a class="btn btn--secondary btn--sm" href="{c.url("sccm")}">SCCM &amp; Intune</a>')
+
+    others = [
+        ("life-buoy", "Support & SLA", t("Supportabonnementen met vaste reactietijden.", "Support subscriptions with fixed response times."), c.url("faq", anchor="support")),
+        ("printer", t("3D-printen", "3D printing"), t("Upload uw STL- of 3MF-bestand, offerte binnen 24 uur.", "Upload your STL or 3MF file, quote within 24 hours."), c.url("print")),
     ]
-    service_cards = "".join(
-        f'<a class="card card--link" href="{href}" data-reveal style="--reveal-delay:{i * 80}ms"><span class="icon-tile">{icon(ic)}</span>'
-        f'<h3>{title}</h3><p>{text}</p><span class="more">{t("Meer info", "Learn more")} {icon("arrow-right")}</span></a>'
-        for i, (ic, title, text, href) in enumerate(services)
-    )
+    others_html = "".join(
+        f'<a class="card card--link other" href="{h}" data-reveal><span class="icon-tile">{icon(i)}</span><span><b>{a}</b><small>{d}</small></span>{icon("arrow-right")}</a>'
+        for i, a, d, h in others)
+
+    sc_exp = [
+        (t("Retailketen", "Retail chain"), t("SCCM, SCOM en PKI", "SCCM, SCOM and PKI"), t("Sinds 2024", "Since 2024")),
+        (t("Internationale retailgroep", "International retail group"), t("SCOM en SquaredUp", "SCOM and SquaredUp"), t("Sinds 2021", "Since 2021")),
+        (t("Diverse klanten", "Various clients"), t("Migraties naar SCOM 2022 en 2025", "Migrations to SCOM 2022 and 2025"), t("Sinds 2019", "Since 2019")),
+        ("RealDolmen", t("SCCM- en SCOM-implementaties", "SCCM and SCOM implementations"), "2010 – 2019"),
+    ]
+    exp_rows = "".join(f'<div class="row"><h4>{a}</h4><p>{d}</p><span class="tag">{w}</span></div>' for a, d, w in sc_exp)
+
+    boards = f"""
+    <div class="boards" aria-hidden="true">
+      <div class="board"><div class="board-inner">
+        <div class="board-head"><strong>{t("Odoo-omgeving", "Odoo workspace")}</strong><span class="tag">{t("Kmo", "SME")}</span></div>
+        <div class="board-rows">
+          <div class="board-row"><span class="app-icon">{icon('contact')}</span><span><b>{t("Verkoop &amp; CRM", "Sales &amp; CRM")}</b><small>{t("Van lead tot factuur", "From lead to invoice")}</small></span><span class="status status--live">Live</span></div>
+          <div class="board-row"><span class="app-icon">{icon('receipt')}</span><span><b>{t("Boekhouding &amp; Peppol", "Accounting &amp; Peppol")}</b><small>{t("E-facturen automatisch", "E-invoices on autopilot")}</small></span><span class="status status--live">Live</span></div>
+        </div>
+      </div></div>
+      <div class="board board--offset"><div class="board-inner">
+        <div class="board-head"><strong>{t("SCOM-monitoring", "SCOM monitoring")}</strong><span class="tag">{t("IT-team", "IT team")}</span></div>
+        <div class="board-rows">
+          <div class="board-row"><span class="app-icon">{icon('server')}</span><span><b>{t("Windows-servers", "Windows servers")}</b><small>412 agents</small></span><span class="status status--live">{t("Gezond", "Healthy")}</span></div>
+          <div class="board-row"><span class="app-icon">{icon('cloud')}</span><span><b>VMware vSphere</b><small>3 vCenters</small></span><span class="status status--progress">{t("1 waarschuwing", "1 warning")}</span></div>
+        </div>
+      </div></div>
+    </div>"""
+
     body = f"""
 <section class="hero">
   <div class="container split">
     <div class="hero-copy">
-      <span class="eyebrow">{t("Odoo-partner in Wevelgem", "Odoo partner in Wevelgem, Belgium")}</span>
-      <h1 class="display">{t("Vereenvoudig uw processen. <em>Focus op wat echt telt.</em>",
-                            "Simplify your processes. <em>Focus on what matters.</em>")}</h1>
-      <p class="lead">{t("BP IT Consulting implementeert Odoo op maat van uw bedrijf: van analyse tot go-live en support, met één vast aanspreekpunt dat ook de IT-infrastructuur eronder begrijpt.",
-                         "BP IT Consulting implements Odoo around the way your business works: from analysis to go-live and support, with one dedicated contact who also understands the IT infrastructure underneath.")}</p>
+      <span class="eyebrow">{t("IT-consultant in Wevelgem", "IT consultant in Wevelgem, Belgium")}</span>
+      <h1 class="display">{t("Software en systemen <em>die gewoon werken.</em>", "Software and systems <em>that simply work.</em>")}</h1>
+      <p class="lead">{t("Ik ben Bert Pinoy. Ik help kmo's vooruit met Odoo, en IT-teams met System Center: monitoring met SCOM en endpointbeheer met SCCM en Intune.",
+                         "I'm Bert Pinoy. I help SMEs move forward with Odoo, and IT teams with System Center: monitoring with SCOM and endpoint management with SCCM and Intune.")}</p>
       <div class="cluster">
-        <a class="btn btn--primary" href="{c.url('contact')}">{t("Plan een kennismaking", "Book an intro call")} {icon('arrow-right', 'arrow')}</a>
-        <a class="btn btn--secondary" href="{c.url('odoo')}">{t("Ontdek onze Odoo-aanpak", "Explore our Odoo approach")}</a>
+        <a class="btn btn--primary" href="#services">{t("Bekijk wat ik doe", "See what I do")} {icon('arrow-right', 'arrow')}</a>
+        <a class="btn btn--secondary" href="{c.url('contact')}">{t("Neem contact op", "Get in touch")}</a>
       </div>
       <div class="hero-meta">
         <span>{icon('check-circle')} {t("Officiële Odoo learning partner", "Official Odoo learning partner")}</span>
-        <span>{icon('check-circle')} {t("15 jaar IT-ervaring", "15 years in IT")}</span>
-        <span>{icon('check-circle')} {t("Peppol e-facturatie inbegrepen", "Peppol e-invoicing included")}</span>
+        <span>{icon('check-circle')} {t("15+ jaar System Center", "15+ years of System Center")}</span>
+        <span>{icon('check-circle')} {t("Op afstand of ter plaatse", "Remote or on site")}</span>
       </div>
     </div>
-    <div class="board" aria-hidden="true">
-      <div class="board-inner">
-        <div class="board-head"><strong>{t("Uw Odoo-omgeving", "Your Odoo workspace")}</strong><span class="tag">{t("Op maat", "Tailored")}</span></div>
-        <div class="board-rows">
-          <div class="board-row"><span class="app-icon">{icon('contact')}</span><span><b>{t("Verkoop & CRM", "Sales & CRM")}</b><small>{t("Van lead tot factuur", "From lead to invoice")}</small></span><span class="status status--live">Live</span></div>
-          <div class="board-row"><span class="app-icon">{icon('receipt')}</span><span><b>{t("Boekhouding & Peppol", "Accounting & Peppol")}</b><small>{t("E-facturen automatisch", "E-invoices on autopilot")}</small></span><span class="status status--live">Live</span></div>
-          <div class="board-row"><span class="app-icon">{icon('warehouse')}</span><span><b>{t("Voorraad", "Inventory")}</b><small>{t("Realtime stock", "Real-time stock")}</small></span><span class="status status--live">Live</span></div>
-          <div class="board-row"><span class="app-icon">{icon('headset')}</span><span><b>Helpdesk</b><small>{t("SLA-opvolging", "SLA tracking")}</small></span><span class="status status--progress">{t("Bezig", "In progress")}</span></div>
-        </div>
-        <div class="board-stats">
-          <div class="stat"><b>1</b><span>{t("aanspreekpunt", "point of contact")}</span></div>
-          <div class="stat"><b>0</b><span>{t("overbodige modules", "unnecessary modules")}</span></div>
-        </div>
-      </div>
-    </div>
+    {boards}
   </div>
 </section>
 
-<section class="section section--muted" aria-labelledby="why-title">
+<section class="section section--muted" id="services" aria-labelledby="services-title">
+  <div class="container stack" style="--stack-gap: var(--spacing-6)">
+    <div class="section-head">
+      <span class="eyebrow">{t("Diensten", "Services")}</span>
+      <h2 id="services-title">{t("Twee specialisaties, één aanspreekpunt", "Two specialisms, one point of contact")}</h2>
+    </div>
+    <div class="tracks">{odoo_track}{sc_track}</div>
+    <div class="others">{others_html}</div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="why-title">
   <div class="container">
     <div class="section-head">
       <span class="eyebrow">{t("Waarom BP IT Consulting", "Why BP IT Consulting")}</span>
@@ -552,50 +577,23 @@ def page_home(c: Ctx) -> str:
   </div>
 </section>
 
-<section class="section" aria-labelledby="services-title">
-  <div class="container">
-    <div class="section-head">
-      <span class="eyebrow">{t("Diensten", "Services")}</span>
-      <h2 id="services-title">{t("Wat we voor u doen", "What we do for you")}</h2>
-      <p class="lead">{t("Van strategie tot server en dashboard: één partner voor uw volledige digitale werking.",
-                         "From strategy to server and dashboard: one partner for your entire digital operation.")}</p>
-    </div>
-    <div class="grid">{service_cards}</div>
-  </div>
-</section>
-
-<section class="section section--muted" aria-labelledby="approach-title">
-  <div class="container">
-    <div class="section-head">
-      <span class="eyebrow">{t("Aanpak", "Approach")}</span>
-      <h2 id="approach-title">{t("Van eerste gesprek tot vlotte werking", "From first conversation to smooth operation")}</h2>
-    </div>
-    <div class="steps">{approach_steps()}</div>
-  </div>
-</section>
-
-<section class="section" aria-labelledby="apps-title">
-  <div class="container split">
-    <div class="section-head">
-      <span class="eyebrow">Odoo</span>
-      <h2 id="apps-title">{t("Alles in één platform, enkel wat u nodig heeft", "Everything in one platform, only what you need")}</h2>
-      <p class="lead">{t("Een selectie van de Odoo-apps die we dagelijks implementeren. We activeren alleen wat uw bedrijf vooruit helpt.",
-                         "A selection of the Odoo apps we implement every day. We only switch on what moves your business forward.")}</p>
-      <div><a class="btn btn--secondary" href="{c.url('odoo')}">{t("Meer over Odoo", "More about Odoo")} {icon('arrow-right', 'arrow')}</a></div>
-    </div>
-    <div class="apps">{apps}</div>
-  </div>
-</section>
-
-<section class="section section--muted" aria-labelledby="clients-title">
-  <div class="container">
+<section class="section section--muted" id="clients" aria-labelledby="clients-title">
+  <div class="container stack" style="--stack-gap: var(--spacing-12)">
     <div class="section-head">
       <span class="eyebrow">{t("Klanten", "Clients")}</span>
       <h2 id="clients-title">{t("Zij gingen u reeds voor", "They went before you")}</h2>
     </div>
-    {clients_grid(c)}
+    <div class="stack" style="--stack-gap: var(--spacing-5)">
+      <h3>{t("Odoo-klanten", "Odoo clients")}</h3>
+      {clients_grid(c)}
+    </div>
+    <div class="stack" style="--stack-gap: var(--spacing-5)">
+      <h3>{t("System Center-opdrachten", "System Center assignments")}</h3>
+      <div class="rows rows--compact">{exp_rows}</div>
+    </div>
   </div>
 </section>
+{page_blog.latest_block(c, tuple(page_blog.CATEGORIES))}
 {cta_band(c)}"""
     return layout(c, t("BP IT Consulting · Odoo-partner en IT-consultant in Wevelgem", "BP IT Consulting · Odoo partner and IT consultant, Belgium"),
                   t("Odoo-partner en IT-consultant in Wevelgem: Odoo-implementatie met Peppol e-facturatie, monitoring met SCOM en endpointbeheer met SCCM en Intune.",
@@ -606,11 +604,11 @@ def page_home(c: Ctx) -> str:
 def page_odoo(c: Ctx) -> str:
     why = [
         ("target", t("Afgestemd op uw werking", "Fitted to how you work"),
-         t("We vertrekken vanuit uw dagelijkse realiteit, niet vanuit de software. Zo past Odoo zich aan uw bedrijf aan, en niet omgekeerd.",
-           "We start from your day-to-day reality, not from the software. Odoo adapts to your business, not the other way round.")),
+         t("Ik vertrek vanuit uw dagelijkse realiteit, niet vanuit de software. Zo past Odoo zich aan uw bedrijf aan, en niet omgekeerd.",
+           "I start from your day-to-day reality, not from the software. Odoo adapts to your business, not the other way round.")),
         ("zap", t("Minder risico, sneller resultaat", "Less risk, faster results"),
-         t("Als officiële Odoo-partner hebben we korte lijnen met Odoo zelf. Problemen worden sneller opgelost en nieuwe functies vlot ingezet.",
-           "As an official Odoo partner we have direct lines to Odoo itself. Issues get solved faster and new features land smoothly.")),
+         t("Als officiële Odoo-partner heb ik korte lijnen met Odoo zelf. Problemen worden sneller opgelost en nieuwe functies vlot ingezet.",
+           "As an official Odoo partner I have direct lines to Odoo itself. Issues get solved faster and new features land smoothly.")),
         ("users", t("Eén aanspreekpunt", "One point of contact"),
          t("Advies, implementatie en support bij dezelfde persoon, die ook de infrastructuur eronder kent.",
            "Advice, implementation and support from the same person, who also knows the infrastructure underneath.")),
@@ -650,12 +648,16 @@ def page_odoo(c: Ctx) -> str:
         f'<span class="status status--live">Live</span></div>'
         for name, url, tags in cases
     )
+    apps = "".join(
+        f'<div class="app"><span class="app-icon">{icon(ic)}</span><span><b>{name}</b><small>{desc}</small></span></div>'
+        for ic, name, desc in odoo_apps()
+    )
     migr = [t("Exact", "Exact"), "Sage", "SAP Business One", t("Excel en losse tools", "Spreadsheets and loose tools")]
     body = f"""
 {page_header(c, t("Odoo-implementatie", "Odoo implementation"),
              t("Odoo, afgestemd op hoe uw bedrijf écht werkt", "Odoo, fitted to how your business really works"),
-             t("Eén geïntegreerd platform in plaats van losse software die niet met elkaar praat. Wij zorgen voor een implementatie zonder kinderziektes.",
-               "One integrated platform instead of separate tools that don't talk to each other. We make sure the implementation runs without teething problems."))}
+             t("Eén geïntegreerd platform in plaats van losse software die niet met elkaar praat. Ik zorg voor een implementatie zonder kinderziektes.",
+               "One integrated platform instead of separate tools that don't talk to each other. I make sure the implementation runs without teething problems."))}
 
 <section class="section section--muted" aria-labelledby="partner-title">
   <div class="container">
@@ -672,21 +674,33 @@ def page_odoo(c: Ctx) -> str:
     <div class="section-head">
       <span class="eyebrow">{t("Methode", "Method")}</span>
       <h2 id="method-title">{t("Pragmatisch, in kleine stappen, met snel resultaat", "Pragmatic, step by step, with quick results")}</h2>
-      <p class="lead">{t("We werken volgens de Odoo Implementation Methodology, met een klein team en korte feedbacklussen.",
-                         "We follow the Odoo Implementation Methodology, with a small team and short feedback loops.")}</p>
+      <p class="lead">{t("Ik werk volgens de Odoo Implementation Methodology, met korte lijnen en snelle feedback.",
+                         "I follow the Odoo Implementation Methodology, with short lines and quick feedback.")}</p>
     </div>
     <div class="steps">{approach_steps()}</div>
   </div>
 </section>
 
-<section class="section section--muted" aria-labelledby="peppol-title">
+<section class="section section--muted" aria-labelledby="apps-title">
+  <div class="container split">
+    <div class="section-head">
+      <span class="eyebrow">{t("Apps", "Apps")}</span>
+      <h2 id="apps-title">{t("Alles in één platform, enkel wat u nodig heeft", "Everything in one platform, only what you need")}</h2>
+      <p class="lead">{t("Een selectie van de Odoo-apps die ik dagelijks implementeer. Ik activeer alleen wat uw bedrijf vooruit helpt.",
+                         "A selection of the Odoo apps I implement every day. I only switch on what moves your business forward.")}</p>
+    </div>
+    <div class="apps">{apps}</div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="peppol-title">
   <div class="container stack" style="--stack-gap: var(--spacing-12)">
     <div class="callout" data-reveal>
       <span class="icon-tile">{icon('receipt')}</span>
       <div>
         <h2 id="peppol-title" style="font-size: var(--font-size-lg)">{t("Klaar voor verplichte e-facturatie via Peppol", "Ready for mandatory Peppol e-invoicing")}</h2>
-        <p>{t("Sinds 1 januari 2026 is B2B e-facturatie via Peppol verplicht in België. Odoo heeft een gratis ingebouwd Peppol-toegangspunt, en wij zetten het mee op met uw boekhouding.",
-              "Since 1 January 2026, B2B e-invoicing via Peppol is mandatory in Belgium. Odoo has a free built-in Peppol access point, and we set it up together with your accounting.")}</p>
+        <p>{t("Sinds 1 januari 2026 is B2B e-facturatie via Peppol verplicht in België. Odoo heeft een gratis ingebouwd Peppol-toegangspunt, en ik zet het mee op met uw boekhouding.",
+              "Since 1 January 2026, B2B e-invoicing via Peppol is mandatory in Belgium. Odoo has a free built-in Peppol access point, and I set it up together with your accounting.")}</p>
       </div>
       <a class="btn btn--secondary" href="{c.url('faq', anchor='peppol')}">{t("Meer info", "Learn more")}</a>
     </div>
@@ -694,8 +708,8 @@ def page_odoo(c: Ctx) -> str:
     <div class="split split--even">
       <div class="stack">
         <h2 id="hosting">{t("Hosting naar keuze", "Hosting of your choice")}</h2>
-        <p class="text-secondary">{t("We adviseren het model dat past bij uw processen, budget en nood aan maatwerk.",
-                                      "We advise the model that fits your processes, budget and need for customisation.")}</p>
+        <p class="text-secondary">{t("Ik adviseer het model dat past bij uw processen, budget en nood aan maatwerk.",
+                                      "I advise the model that fits your processes, budget and need for customisation.")}</p>
         <div class="rows">{hosting_rows}</div>
       </div>
       <div class="stack">
@@ -708,19 +722,19 @@ def page_odoo(c: Ctx) -> str:
   </div>
 </section>
 
-<section class="section" aria-labelledby="migration-title">
+<section class="section section--muted" aria-labelledby="migration-title">
   <div class="container split split--center">
     <div class="stack">
       <span class="eyebrow">{t("Migratie", "Migration")}</span>
       <h2 id="migration-title">{t("Overstappen zonder dataverlies", "Switch over without losing data")}</h2>
-      <p class="text-secondary">{t("Via dataprofilering en opschoning, mapping, pilots in een sandbox en een gefaseerde migratie met validatie brengen we uw gegevens veilig over.",
-                                    "Through data profiling and cleaning, mapping, sandbox pilots and a phased migration with validation, we move your data over safely.")}</p>
+      <p class="text-secondary">{t("Via dataprofilering en opschoning, mapping, pilots in een sandbox en een gefaseerde migratie met validatie breng ik uw gegevens veilig over.",
+                                    "Through data profiling and cleaning, mapping, sandbox pilots and a phased migration with validation, I move your data over safely.")}</p>
     </div>
     <ul class="checklist card">{"".join(f"<li>{icon('check-circle')}<span>{t('Van', 'From')} <b>{m}</b></span></li>" for m in migr)}</ul>
   </div>
 </section>
 
-<section class="section section--muted" aria-labelledby="cases">
+<section class="section" aria-labelledby="cases">
   <div class="container">
     <div class="section-head">
       <span class="eyebrow">{t("Realisaties", "Work")}</span>
@@ -751,9 +765,9 @@ def form_extra(c: "Ctx", kind: str) -> tuple[str, str]:
 
 def form_messages(c: "Ctx", mailto_note: str, mailto_status: str) -> str:
     sent = t("Bedankt, uw bericht is verstuurd. U krijgt zo snel mogelijk een antwoord.",
-             "Thank you, your message has been sent. We'll get back to you as soon as possible.")
-    note = (t("Uw bericht gaat rechtstreeks naar ons, uw e-mailadres gebruiken we enkel om te antwoorden.",
-              "Your message comes straight to us; we only use your e-mail address to reply.") if CONTACT_ENDPOINT else mailto_note)
+             "Thank you, your message has been sent. I'll get back to you as soon as possible.")
+    note = (t("Uw bericht komt rechtstreeks bij mij toe, uw e-mailadres gebruik ik enkel om te antwoorden.",
+              "Your message comes straight to me; I only use your e-mail address to reply.") if CONTACT_ENDPOINT else mailto_note)
     if note:
         note += f' <a href="{c.url("privacy")}">{t("Privacyverklaring", "Privacy statement")}</a>'
 
@@ -770,10 +784,10 @@ def page_print(c: Ctx) -> str:
     swatches = "".join(f'<li><i style="--swatch:{hx}"></i>PLA Basic {n}</li>' for n, hx in colors)
     options = "".join(f'<option>PLA Basic {n}</option>' for n, _ in colors)
     steps = [
-        (t("Upload uw model", "Upload your model"), t("Stuur ons uw STL- of 3MF-bestand met de gewenste kleur.", "Send us your STL or 3MF file with the colour you want.")),
+        (t("Upload uw model", "Upload your model"), t("Stuur me uw STL- of 3MF-bestand met de gewenste kleur.", "Send me your STL or 3MF file with the colour you want.")),
         (t("Offerte binnen 24 uur", "Quote within 24 hours"), t("U ontvangt een duidelijke prijs, verzending inbegrepen.", "You get a clear price, shipping included.")),
-        (t("Wij printen", "We print"), t("Op een Bambu Lab A1 in PLA, in één kleur, met een strakke afwerking.", "On a Bambu Lab A1 in PLA, single colour, with a clean finish.")),
-        (t("Levering", "Delivery"), t("We verzenden naar het adres van uw keuze.", "We ship to any address you choose.")),
+        (t("Printen", "Printing"), t("Op een Bambu Lab A1 in PLA, in één kleur, met een strakke afwerking.", "On a Bambu Lab A1 in PLA, single colour, with a clean finish.")),
+        (t("Levering", "Delivery"), t("Ik verzend naar het adres van uw keuze.", "I ship to any address you choose.")),
     ]
     steps_html = "".join(f'<div class="step" data-reveal style="--reveal-delay:{i * 80}ms"><h3>{a}</h3><p>{b}</p></div>' for i, (a, b) in enumerate(steps))
     pros = [
@@ -887,33 +901,33 @@ def page_faq(c: Ctx) -> str:
              t("<p>Een analyse van uw processen, een Odoo-oplossing zonder onnodige complexiteit en één aanspreekpunt van analyse tot go-live en verdere optimalisatie.</p>",
                "<p>An analysis of your processes, an Odoo solution without unnecessary complexity, and one point of contact from analysis through go-live and further optimisation.</p>")),
             ("apps", t("Welke Odoo-apps implementeren jullie?", "Which Odoo apps do you implement?"),
-             t("<p>De volledige suite: verkoop en CRM, boekhouding, voorraad, project en urenstaten, helpdesk, kassa, website en webshop, en meer. We activeren alleen wat u echt nodig heeft.</p>",
-               "<p>The full suite: sales and CRM, accounting, inventory, projects and timesheets, helpdesk, point of sale, website and eCommerce, and more. We only activate what you actually need.</p>")),
+             t("<p>De volledige suite: verkoop en CRM, boekhouding, voorraad, project en urenstaten, helpdesk, kassa, website en webshop, en meer. Ik activeer alleen wat u echt nodig heeft.</p>",
+               "<p>The full suite: sales and CRM, accounting, inventory, projects and timesheets, helpdesk, point of sale, website and eCommerce, and more. I only activate what you actually need.</p>")),
             ("licence", t("Hoe werken de Odoo-licenties?", "How does Odoo licensing work?"),
              t("<ul><li><b>One App Free</b>: één app, onbeperkt aantal gebruikers, gratis.</li><li><b>Standard</b>: alle apps tegen een vaste prijs per gebruiker.</li><li><b>Custom</b>: alle apps, plus Odoo.sh, maatwerk en de externe API. Hosting op Odoo.sh wordt apart aangerekend.</li></ul><p>De implementatie is maatwerk. Neem contact op voor een actuele prijs.</p>",
                "<ul><li><b>One App Free</b>: one app, unlimited users, free.</li><li><b>Standard</b>: all apps for a fixed price per user.</li><li><b>Custom</b>: all apps, plus Odoo.sh, custom code and the external API. Odoo.sh hosting is billed separately.</li></ul><p>Implementation is tailored. Get in touch for a current price.</p>")),
             ("peppol", t("Is Odoo klaar voor de Belgische e-facturatieplicht (Peppol)?", "Is Odoo ready for Belgian mandatory e-invoicing (Peppol)?"),
-             t("<p>Ja. Sinds 1 januari 2026 is B2B e-facturatie via Peppol verplicht in België. Odoo bevat een gratis ingebouwd Peppol-toegangspunt, en wij zetten dat mee op bij de inrichting van uw boekhouding.</p>",
-               "<p>Yes. Since 1 January 2026, B2B e-invoicing via Peppol is mandatory in Belgium. Odoo includes a free built-in Peppol access point, and we set it up as part of configuring your accounting.</p>")),
+             t("<p>Ja. Sinds 1 januari 2026 is B2B e-facturatie via Peppol verplicht in België. Odoo bevat een gratis ingebouwd Peppol-toegangspunt, en ik zet dat mee op bij de inrichting van uw boekhouding.</p>",
+               "<p>Yes. Since 1 January 2026, B2B e-invoicing via Peppol is mandatory in Belgium. Odoo includes a free built-in Peppol access point, and I set it up as part of configuring your accounting.</p>")),
         ]),
         ("hosting", t("Hosting & data", "Hosting & data"), [
             ("where", t("Waar draait Odoo?", "Where does Odoo run?"),
              t("<ul><li><b>Odoo Online</b> (SaaS): volledig beheerd door Odoo.</li><li><b>Odoo.sh</b> (PaaS): beheerde hosting met eigen modules.</li><li><b>On-premise</b>: in uw eigen omgeving of cloud.</li></ul>",
                "<ul><li><b>Odoo Online</b> (SaaS): fully managed by Odoo.</li><li><b>Odoo.sh</b> (PaaS): managed hosting with custom modules.</li><li><b>On-premise</b>: in your own environment or cloud.</li></ul>")),
             ("gdpr", t("Hoe zit het met GDPR?", "What about GDPR?"),
-             t("<p>We volgen de GDPR-best practices. U blijft eigenaar van uw data en kan ze altijd exporteren. We helpen met dataminimalisatie, een verwerkersovereenkomst en hosting binnen de EU.</p>",
-               "<p>We follow GDPR best practice. You remain the owner of your data and can always export it. We help with data minimisation, a data processing agreement and hosting inside the EU.</p>")),
+             t("<p>Ik volg de GDPR-best practices. U blijft eigenaar van uw data en kan ze altijd exporteren. Ik help met dataminimalisatie, een verwerkersovereenkomst en hosting binnen de EU.</p>",
+               "<p>I follow GDPR best practice. You remain the owner of your data and can always export it. I help with data minimisation, a data processing agreement and hosting inside the EU.</p>")),
             ("api", t("Kan Odoo koppelen met andere software?", "Can Odoo connect to other software?"),
              t("<p>Ja: betaalproviders, webshops, logistiek en BI-tools. De externe API is inbegrepen in het Custom-plan.</p>",
                "<p>Yes: payment providers, webshops, logistics and BI tools. The external API is included in the Custom plan.</p>")),
         ]),
         ("project", t("Implementatie & migratie", "Implementation & migration"), [
             ("method", t("Hoe verloopt een implementatie?", "How does an implementation work?"),
-             t("<p>We volgen de Odoo Implementation Methodology: pragmatisch, met snel resultaat en een klein team. Analyse, inrichting in een sandbox, gefaseerde go-live en opvolging.</p>",
-               "<p>We follow the Odoo Implementation Methodology: pragmatic, with quick results and a small team. Analysis, set-up in a sandbox, a phased go-live and follow-up.</p>")),
+             t("<p>Ik volg de Odoo Implementation Methodology: pragmatisch, met snel resultaat en korte lijnen. Analyse, inrichting in een sandbox, gefaseerde go-live en opvolging.</p>",
+               "<p>I follow the Odoo Implementation Methodology: pragmatic, with quick results and short lines. Analysis, set-up in a sandbox, a phased go-live and follow-up.</p>")),
             ("migrate", t("Kunnen jullie migreren vanuit Exact, Sage of SAP?", "Can you migrate from Exact, Sage or SAP?"),
              t("<p>Ja, ook vanuit SAP Business One. Dat gebeurt via dataprofilering en opschoning, mapping, pilots in een sandbox, een gefaseerde migratie en validatie.</p>",
-               "<p>Yes, including SAP Business One. We use data profiling and cleaning, mapping, sandbox pilots, a phased migration and validation.</p>")),
+               "<p>Yes, including SAP Business One. I use data profiling and cleaning, mapping, sandbox pilots, a phased migration and validation.</p>")),
         ]),
         ("support", t("Support", "Support"), [
             ("sla", t("Hoe werkt support na de go-live?", "How does support work after go-live?"),
@@ -922,8 +936,8 @@ def page_faq(c: Ctx) -> str:
         ]),
         ("monitoring", "Monitoring", [
             ("scom-versions", t("Met welke SCOM-versies werken jullie?", "Which SCOM versions do you work with?"),
-             t("<p>Met alle recente versies, van SCOM 2012 tot 2025. We migreren ook bestaande omgevingen naar SCOM 2022 of 2025.</p>",
-               "<p>All recent versions, from SCOM 2012 to 2025. We also migrate existing environments to SCOM 2022 or 2025.</p>")),
+             t("<p>Met alle recente versies, van SCOM 2012 tot 2025. Ik migreer ook bestaande omgevingen naar SCOM 2022 of 2025.</p>",
+               "<p>All recent versions, from SCOM 2012 to 2025. I also migrate existing environments to SCOM 2022 or 2025.</p>")),
             ("health-check", t("Wat kost een SCOM health check?", "What does a SCOM health check cost?"),
              t("<p>€ 1.950 excl. btw, vaste prijs, voor één management group met tot 500 agents. Het werk gebeurt volledig op afstand. U krijgt een rapport met bevindingen en prioriteiten, en een online bespreking ervan.</p>"
                "<p>De verbeteringen zelf zijn niet inbegrepen: die voer ik uit in regie, en het tarief geef ik mee wanneer er verbeteringen nodig zijn. Voor grotere omgevingen (meerdere management groups, gateways of meer dan 500 agents) start de prijs bij € 2.950, vast na een kort intakegesprek. Alle details staan op de <a href=\"../monitoring/#health-check\">monitoringpagina</a>.</p>",
@@ -935,11 +949,11 @@ def page_faq(c: Ctx) -> str:
         ]),
         ("sccm", t("Endpointbeheer", "Endpoint management"), [
             ("sccm-intune", t("Configuration Manager (SCCM) of Intune: wat hebben we nodig?", "Configuration Manager (SCCM) or Intune: which do we need?"),
-             t("<p>Dat hangt af van uw omgeving. Configuration Manager is sterk on-premises: uitrol van Windows over het netwerk, servers, en toestellen zonder vaste internetverbinding, zoals kassa's. Intune beheert toestellen vanuit de cloud, ook buiten het bedrijfsnetwerk. Met co-management combineert u beide. In een kort gesprek bekijken we wat bij u past.</p>",
+             t("<p>Dat hangt af van uw omgeving. Configuration Manager is sterk on-premises: uitrol van Windows over het netwerk, servers, en toestellen zonder vaste internetverbinding, zoals kassa's. Intune beheert toestellen vanuit de cloud, ook buiten het bedrijfsnetwerk. Met co-management combineert u beide. In een kort gesprek bekijken we samen wat bij u past.</p>",
                "<p>It depends on your environment. Configuration Manager is strong on-premises: deploying Windows over the network, servers, and devices without a permanent internet connection, such as tills. Intune manages devices from the cloud, also outside the company network. Co-management combines both. A short conversation shows what fits you.</p>")),
             ("windows-11", t("Moeten we nog naar Windows 11?", "Do we still need to move to Windows 11?"),
-             t("<p>Ja: Windows 10 krijgt sinds 14 oktober 2025 geen gratis beveiligingsupdates meer. We brengen in kaart welke toestellen klaar zijn, testen met een pilotgroep en rollen in golven uit.</p>",
-               "<p>Yes: since 14 October 2025, Windows 10 no longer gets free security updates. We map which devices are ready, test with a pilot group and roll out in waves.</p>")),
+             t("<p>Ja: Windows 10 krijgt sinds 14 oktober 2025 geen gratis beveiligingsupdates meer. Ik breng in kaart welke toestellen klaar zijn, test met een pilotgroep en rol in golven uit.</p>",
+               "<p>Yes: since 14 October 2025, Windows 10 no longer gets free security updates. I map which devices are ready, test with a pilot group and roll out in waves.</p>")),
             ("pos", t("Kunnen jullie ook kassasystemen beheren?", "Can you manage point-of-sale systems too?"),
              t("<p>Ja. Kassa's en andere speciale toestellen krijgen hun eigen Windows-installatie en updateflow, met onderhoudsvensters buiten de openingsuren. Meer op de <a href=\"../sccm-intune/\">pagina over endpointbeheer</a>.</p>",
                "<p>Yes. Tills and other special devices get their own Windows build and update flow, with maintenance windows outside opening hours. More on the <a href=\"../sccm-intune/\">endpoint management page</a>.</p>")),
@@ -962,7 +976,7 @@ def page_faq(c: Ctx) -> str:
         out.append(f'<div class="faq-group" id="{gid}"><h2>{gtitle}</h2><div class="faq">{det}</div></div>')
     body = f"""
 {page_header(c, "FAQ", t("Veelgestelde vragen", "Frequently asked questions"),
-             t("Staat uw vraag er niet tussen? Stuur ons gerust een bericht.", "Can't find your question? Just send us a message."))}
+             t("Staat uw vraag er niet tussen? Stuur me gerust een bericht.", "Can't find your question? Just send me a message."))}
 <section class="section" style="padding-top: 0">
   <div class="container split">
     <div class="stack">
@@ -1006,7 +1020,7 @@ def page_about(c: Ctx) -> str:
     ]
     focus_html = "".join(f'<div class="row"><h3>{a}</h3><p>{b}</p><span></span></div>' for a, b in focus)
     body = f"""
-{page_header(c, t("Over ons", "About"),
+{page_header(c, t("Over mij", "About"),
              t("IT-professional met oog voor uw business", "An IT professional with an eye for your business"),
              t("BP IT Consulting slaat de brug tussen complexe infrastructuur en gebruiksvriendelijke bedrijfsprocessen.",
                "BP IT Consulting bridges the gap between complex infrastructure and user-friendly business processes."))}
@@ -1044,7 +1058,7 @@ def page_about(c: Ctx) -> str:
     </div>
   </div>
 </section>"""
-    return layout(c, t("Over ons: Bert Pinoy", "About: Bert Pinoy"),
+    return layout(c, t("Over mij: Bert Pinoy", "About: Bert Pinoy"),
                   t("Bert Pinoy, zaakvoerder van BP IT Consulting: meer dan 15 jaar ervaring met System Center (SCOM, SCCM), Windows Server en Odoo. Gevestigd in Wevelgem.",
                     "Bert Pinoy, managing director of BP IT Consulting: more than 15 years of experience with System Center (SCOM, SCCM), Windows Server and Odoo. Based in Belgium."),
                   body)
@@ -1055,8 +1069,8 @@ def page_contact(c: Ctx) -> str:
     f_attrs, f_hidden = form_extra(c, "contact")
     body = f"""
 {page_header(c, "Contact", t("Laten we kennismaken", "Let's get acquainted"),
-             t("Bedankt voor uw interesse. Vul het formulier in en we nemen zo snel mogelijk contact met u op.",
-               "Thanks for your interest. Fill in the form and we'll get back to you as soon as possible."))}
+             t("Een project, een vraag of een offerte? Vul het formulier in of bel me rechtstreeks. U krijgt zo snel mogelijk een antwoord.",
+               "A project, a question or a quote? Fill in the form or call me directly. You'll get a reply as soon as possible."))}
 <section class="section" style="padding-top: 0">
   <div class="container split">
     <div class="stack" style="--stack-gap: var(--spacing-8)">
@@ -1096,8 +1110,8 @@ def page_contact(c: Ctx) -> str:
   </div>
 </section>"""
     return layout(c, t("Contact en offerte", "Contact and quotes"),
-                  t("Vraag een offerte of stel uw vraag over Odoo, SCOM of SCCM. BP IT Consulting, Menenstraat 413, 8560 Wevelgem. Bel +32 491 62 12 66 of mail ons.",
-                    "Ask for a quote or a question about Odoo, SCOM or SCCM. BP IT Consulting, Menenstraat 413, 8560 Wevelgem, Belgium. Call +32 491 62 12 66 or email us."),
+                  t("Vraag een offerte of stel uw vraag over Odoo, SCOM of SCCM. BP IT Consulting, Menenstraat 413, 8560 Wevelgem. Bel +32 491 62 12 66 of mail me.",
+                    "Ask for a quote or a question about Odoo, SCOM or SCCM. BP IT Consulting, Menenstraat 413, 8560 Wevelgem, Belgium. Call +32 491 62 12 66 or email me."),
                   body)
 
 
@@ -1156,7 +1170,7 @@ def page_404(c: Ctx) -> str:
   <div class="container">
     <span class="eyebrow">404</span>
     <h1>{t("Deze pagina bestaat niet (meer)", "This page doesn't exist (anymore)")}</h1>
-    <p class="lead">{t("Misschien is ze verhuisd bij de vernieuwing van onze website.", "It may have moved when we redesigned our website.")}</p>
+    <p class="lead">{t("Misschien is ze verhuisd bij de vernieuwing van de website.", "It may have moved when the website was redesigned.")}</p>
     <div class="cluster">
       <a class="btn btn--primary" href="{BASE_PATH}">{t("Naar de startpagina", "Go to the homepage")}</a>
       <a class="btn btn--secondary" href="{BASE_PATH}en/">English</a>
