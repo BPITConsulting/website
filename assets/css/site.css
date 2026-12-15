@@ -665,3 +665,8 @@ input[type="file"].input::file-selector-button { margin-right: var(--spacing-3);
 .case-link { margin-top: auto; display: inline-flex; align-items: center; gap: var(--spacing-1); color: var(--color-text-accent); font-weight: var(--font-weight-semibold); text-decoration: none; }
 .case-link svg { inline-size: 1em; block-size: 1em; }
 .case-link:hover { text-decoration: underline; }
+
+/* ---- Homepage: about me ------------------------------------------------ */
+.about-home { display: grid; gap: var(--spacing-8); align-items: center; }
+.about-home-photo { inline-size: 11rem; margin: 0; }
+@media (min-width: 48rem) { .about-home { grid-template-columns: auto 1fr; gap: var(--spacing-12); } .about-home-photo { inline-size: 13rem; } }

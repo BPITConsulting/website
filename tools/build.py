@@ -511,6 +511,36 @@ def approach_steps() -> str:
     )
 
 
+def about_block(c: Ctx) -> str:
+    facts = [
+        t("15+ jaar System Center", "15+ years of System Center"),
+        "MCSE Cloud Platform &amp; Infrastructure",
+        "ITIL v3",
+        t("Officiële Odoo learning partner", "Official Odoo learning partner"),
+        t("Nederlands, Engels, Frans", "Dutch, English, French"),
+    ]
+    tags = "".join(f'<span class="tag">{x}</span>' for x in facts)
+    return f"""
+<section class="section section--muted" id="about" aria-labelledby="about-title">
+  <div class="container about-home" data-reveal>
+    <figure class="portrait about-home-photo"><img src="{c.asset('img/bert.webp')}" alt="{t('Portret van Bert Pinoy', 'Portrait of Bert Pinoy')}" width="200" height="200" loading="lazy"></figure>
+    <div class="stack" style="--stack-gap: var(--spacing-4)">
+      <span class="eyebrow">{t("Over mij", "About me")}</span>
+      <h2 id="about-title">{t("U werkt rechtstreeks met mij", "You work directly with me")}</h2>
+      <p class="lead">{t("Ik ben Bert Pinoy, zaakvoerder en enige consultant van BP IT Consulting in Wevelgem. Bij RealDolmen bouwde ik van 2010 tot 2019 SCCM- en SCOM-omgevingen; sindsdien doe ik dat als zelfstandige, naast Odoo-projecten voor kmo's.",
+                         "I'm Bert Pinoy, managing director and sole consultant of BP IT Consulting in Wevelgem, Belgium. At RealDolmen I built SCCM and SCOM environments from 2010 to 2019; since then I've done so as an independent consultant, alongside Odoo projects for SMEs.")}</p>
+      <p class="text-secondary">{t("Geen accountmanager of doorschuiven: wie het eerste gesprek voert, doet ook het werk en de opvolging.",
+                                  "No account manager, no passing the buck: the person you talk to first is the one who does the work and the follow-up.")}</p>
+      <div class="cluster" style="--cluster-gap: var(--spacing-2)">{tags}</div>
+      <div class="cluster">
+        <a class="btn btn--secondary" href="{c.url('about')}">{t("Meer over mij", "More about me")} {icon('arrow-right', 'arrow')}</a>
+        <a class="btn btn--ghost" href="{COMPANY['linkedin']}" target="_blank" rel="noopener me">{icon('linkedin')} LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</section>"""
+
+
 def page_home(c: Ctx) -> str:
     def track(ic, label, title, lead, items, extra, buttons, foot=""):
         lis = "".join(f"<li>{icon('check-circle')}<span>{x}</span></li>" for x in items)
@@ -638,6 +668,7 @@ def page_home(c: Ctx) -> str:
   </div>
 </section>
 {page_cases.home_block(c)}
+{about_block(c)}
 {page_blog.latest_block(c, tuple(page_blog.CATEGORIES))}
 {page_projects.home_block(c)}
 {cta_band(c)}"""
