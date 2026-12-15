@@ -54,6 +54,14 @@ def page_monitoring(c: b.Ctx) -> str:
         t("Notificaties, Run As-accounts, back-up en updatestatus", "Notifications, Run As accounts, backup and update level"),
     ]
     health = "".join(f"<li>{icon('check-circle')}<span>{x}</span></li>" for x in health_items)
+    get_items = [
+        t("Een rapport met bevindingen, ingedeeld naar ernst, en aanbevelingen in volgorde van prioriteit",
+          "A report with findings by severity and recommendations in order of priority"),
+        t("Een online bespreking van het rapport (ongeveer een uur)", "An online walkthrough of the report (about an hour)"),
+        t("Snelle verbeteringen en structurele werkpunten apart, zodat u weet waar u begint",
+          "Quick wins and structural work listed separately, so you know where to start"),
+    ]
+    health_get = "".join(f"<li>{icon('check-circle')}<span>{x}</span></li>" for x in get_items)
     migration_items = [
         t("Inventaris van management packs, overrides en maatwerk, en opkuis vooraf", "Inventory of management packs, overrides and custom work, and clean-up first"),
         t("Keuze tussen een in-place upgrade en een nieuwe omgeving naast de oude", "Choosing between an in-place upgrade and a new environment side by side"),
@@ -170,22 +178,33 @@ def page_monitoring(c: b.Ctx) -> str:
     <div class="section-head" style="margin-bottom: 0">
       <span class="eyebrow">{t("Aanbod", "Offers")}</span>
       <h2 id="offers-title">{t("Health check of migratie: een duidelijk afgebakende opdracht", "Health check or migration: a clearly scoped assignment")}</h2>
-      <p class="lead">{t("De twee vragen die ik het vaakst krijg. Na een kort intakegesprek krijgt u een voorstel met een vaste prijs.",
-                         "The two questions I get most often. After a short intake call you get a proposal at a fixed price.")}</p>
+      <p class="lead">{t("De twee vragen die ik het vaakst krijg, allebei volledig op afstand. De health check heeft een vaste prijs; voor een migratie krijgt u na een kort intakegesprek een voorstel.",
+                         "The two questions I get most often, both fully remote. The health check has a fixed price; for a migration you get a proposal after a short intake call.")}</p>
     </div>
     <div class="grid" style="--min-child: 22rem">
-      <article class="card" id="health-check" data-reveal>
+      <article class="card offer" id="health-check" data-reveal>
         <span class="icon-tile">{icon('shield')}</span>
         <h3>{t("SCOM health check", "SCOM health check")}</h3>
+        <p class="price-amount"><b>{eur(1950)}</b> <span>{t("vaste prijs, excl. btw", "fixed price, excl. VAT")}</span></p>
+        <div class="cluster" style="--cluster-gap: var(--spacing-2)"><span class="tag">{t("1 management group", "1 management group")}</span><span class="tag">{t("tot 500 agents", "up to 500 agents")}</span><span class="tag">{t("volledig op afstand", "fully remote")}</span></div>
         <p>{t("Een grondige doorlichting van uw bestaande omgeving, met een rapport dat zegt wat goed zit, wat beter kan en waar u eerst aan begint.",
               "A thorough review of your existing environment, with a report that says what is fine, what can be better and where to start.")}</p>
+        <h4>{t("Wat ik nakijk", "What I review")}</h4>
         <ul class="checklist">{health}</ul>
-        <p class="supporting">{t("Resultaat: een rapport met bevindingen en prioriteiten, een bespreking ervan, en op vraag de uitvoering van de verbeteringen.",
-                                  "Result: a report with findings and priorities, a walkthrough, and on request the implementation of the improvements.")}</p>
+        <h4>{t("Wat u krijgt", "What you get")}</h4>
+        <ul class="checklist">{health_get}</ul>
+        <div class="offer-note">
+          <p><strong>{t("Niet inbegrepen: de verbeteringen zelf.", "Not included: the improvements themselves.")}</strong>
+          {t("Die voer ik uit in regie. Zijn er verbeteringen nodig, dan geef ik het tarief mee bij de bespreking van het rapport.",
+             "I carry those out on a time-and-materials basis. If improvements are needed, I'll give you the rate when we go through the report.")}</p>
+          <p>{t("Grotere omgevingen (meerdere management groups, gateways of meer dan 500 agents): vanaf", "Larger environments (several management groups, gateways or more than 500 agents): from")} {eur(2950)}, {t("vaste prijs na een kort intakegesprek.", "fixed price after a short intake call.")}</p>
+        </div>
       </article>
       <article class="card" id="migratie" data-reveal style="--reveal-delay: 80ms">
         <span class="icon-tile">{icon('layers')}</span>
         <h3>{t("Migratie naar SCOM 2022 of 2025", "Migration to SCOM 2022 or 2025")}</h3>
+        <p class="price-amount"><span>{t("Vaste prijs na een kort intakegesprek", "Fixed price after a short intake call")}</span></p>
+        <div class="cluster" style="--cluster-gap: var(--spacing-2)"><span class="tag">{t("volledig op afstand", "fully remote")}</span></div>
         <p>{t("SCOM 2019 krijgt geen nieuwe functies meer. Ik breng uw omgeving naar een nieuwe versie, en ruim meteen op wat niet meer nodig is.",
               "SCOM 2019 no longer gets new features. I move your environment to a newer version, and clean up what is no longer needed along the way.")}</p>
         <ul class="checklist">{migration}</ul>

@@ -452,6 +452,11 @@ input[type="file"].input::file-selector-button { margin-right: var(--spacing-3);
 /* Honeypot: invisible to people, bots fill it in */
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .form--sent > :not(.form-status) { display: none !important; }
+.offer { gap: var(--spacing-3); }
+.offer h4 { margin-top: var(--spacing-3); font-size: var(--font-size-sm); font-weight: var(--font-weight-semibold); color: var(--color-text-primary); }
+.offer .price-amount { margin-top: 0; }
+.offer-note { margin-top: var(--spacing-3); padding: var(--spacing-4); border-radius: var(--radius-element); background: var(--color-background-muted); display: grid; gap: var(--spacing-2); font-size: var(--font-size-sm); color: var(--color-text-secondary); }
+.offer-note strong { color: var(--color-text-primary); }
 .btn-meta { font-weight: 400; opacity: .8; }
 .btn[aria-busy="true"] { opacity: .7; pointer-events: none; }
 
