@@ -52,6 +52,7 @@ PAGES = {
     "faq": ("faq/", "en/faq/"),
     "about": ("over-ons/", "en/about/"),
     "contact": ("contact/", "en/contact/"),
+    "privacy": ("privacy/", "en/privacy/"),
 }
 
 LANG = "nl"
@@ -201,7 +202,7 @@ def footer(c: Ctx) -> str:
     </div>
     <div class="footer-bottom">
       <span>© {YEAR} BP IT Consulting</span>
-      <span>{t("Deze website gebruikt geen cookies en geen trackers.", "This website uses no cookies and no trackers.")}</span>
+      <span>{t("Deze website gebruikt geen cookies en geen trackers.", "This website uses no cookies and no trackers.")} · <a href="{c.url('privacy')}">{t("Privacyverklaring", "Privacy statement")}</a></span>
     </div>
   </div>
 </footer>"""
@@ -673,6 +674,9 @@ def form_messages(c: "Ctx", mailto_note: str, mailto_status: str) -> str:
              "Thank you, your message has been sent. We'll get back to you as soon as possible.")
     note = (t("Uw bericht gaat rechtstreeks naar ons, uw e-mailadres gebruiken we enkel om te antwoorden.",
               "Your message comes straight to us; we only use your e-mail address to reply.") if CONTACT_ENDPOINT else mailto_note)
+    if note:
+        note += f' <a href="{c.url("privacy")}">{t("Privacyverklaring", "Privacy statement")}</a>'
+
     return ((f'<p class="form-note">{note}</p>' if note else "")
             + f'<p class="form-error" role="alert" hidden></p>'
             f'<p class="form-status" role="status" data-sent="{e(sent)}" data-mailto-text="{e(mailto_status)}">{mailto_status}</p>')
@@ -1021,7 +1025,6 @@ OLD_URLS = {
     "helpdesk/klantenservice-1": ("contact", ""),
     "helpdesk/klantenservice-1/knowledgebase": ("faq", ""),
     "3d-printing": ("print", ""),
-    "privacy": ("home", ""),
     "terms": ("home", ""),
     "website/info": ("home", ""),
     "shop": ("home", ""),
@@ -1084,8 +1087,9 @@ def page_404(c: Ctx) -> str:
 import page_blog  # noqa: E402
 import page_monitoring  # noqa: E402
 import page_sccm  # noqa: E402
+import page_privacy  # noqa: E402
 
-page_monitoring.b = page_sccm.b = page_blog.b = sys.modules[__name__]
+page_monitoring.b = page_sccm.b = page_privacy.b = page_blog.b = sys.modules[__name__]
 BLOG_RENDERERS = page_blog.register(PAGES)
 
 RENDERERS = {
@@ -1097,6 +1101,7 @@ RENDERERS = {
     "faq": page_faq,
     "about": page_about,
     "contact": page_contact,
+    "privacy": page_privacy.page_privacy,
     **BLOG_RENDERERS,
 }
 
