@@ -49,6 +49,7 @@ PAGES = {
     "odoo": ("odoo/", "en/odoo/"),
     "monitoring": ("monitoring/", "en/monitoring/"),
     "sccm": ("sccm-intune/", "en/sccm-intune/"),
+    "vmware": ("vmware-scom-management-pack/", "en/vmware-scom-management-pack/"),
     "print": ("3d-printen/", "en/3d-printing/"),
     "faq": ("faq/", "en/faq/"),
     "about": ("over-ons/", "en/about/"),
@@ -179,7 +180,7 @@ def footer(c: Ctx) -> str:
           <li><a href="{c.url('odoo')}">{t("Odoo-implementatie", "Odoo implementation")}</a></li>
           <li><a href="{c.url('monitoring')}">{t("Monitoring met SCOM", "Monitoring with SCOM")}</a></li>
           <li><a href="{c.url('sccm')}">{t("Endpointbeheer (SCCM & Intune)", "Endpoint management (SCCM & Intune)")}</a></li>
-          <li><a href="{c.url('monitoring', anchor='vmware')}">{t("VMware-management pack", "VMware management pack")}</a></li>
+          <li><a href="{c.url('vmware')}">{t("VMware-management pack", "VMware management pack")}</a></li>
           <li><a href="{c.url('odoo', anchor='hosting')}">{t("Hosting & licenties", "Hosting & licences")}</a></li>
           <li><a href="{c.url('faq', anchor='support')}">{t("Support & SLA", "Support & SLA")}</a></li>
           <li><a href="{c.url('print')}">{t("3D-printen", "3D printing")}</a></li>
@@ -495,7 +496,7 @@ def page_home(c: Ctx) -> str:
         [t("SCOM-implementatie en migratie naar 2022 en 2025", "SCOM implementation and migration to 2022 and 2025"),
          t("Maatwerk management packs en SquaredUp-dashboards", "Custom management packs and SquaredUp dashboards"),
          t("Endpointbeheer met SCCM en Intune", "Endpoint management with SCCM and Intune"),
-         t("Eigen VMware vSphere-management pack voor SCOM", "In-house VMware vSphere management pack for SCOM")],
+         f'<a href="{c.url("vmware")}">' + t("Eigen VMware vSphere-management pack voor SCOM", "In-house VMware vSphere management pack for SCOM") + "</a>"],
         f'<p class="track-price">{t("SCOM health check", "SCOM health check")} <b>{page_monitoring.eur(1950)}</b> {t("vaste prijs, excl. btw", "fixed price, excl. VAT")}</p>',
         f'<a class="btn btn--primary btn--sm" href="{c.url("monitoring")}">{t("Monitoring met SCOM", "Monitoring with SCOM")} {icon("arrow-right", "arrow")}</a>'
         f'<a class="btn btn--secondary btn--sm" href="{c.url("sccm")}">SCCM &amp; Intune</a>')
@@ -944,8 +945,8 @@ def page_faq(c: Ctx) -> str:
                "<p>€ 1,950 excl. VAT, fixed price, for one management group with up to 500 agents. The work is done fully remotely. You get a report with findings and priorities, and an online walkthrough of it.</p>"
                "<p>The improvements themselves are not included: I carry those out on a time-and-materials basis, and give you the rate if improvements are needed. For larger environments (several management groups, gateways or more than 500 agents) the price starts at € 2,950, fixed after a short intake call. All details are on the <a href=\"../monitoring/#health-check\">monitoring page</a>.</p>")),
             ("vmware-mp", t("Hoe test ik het VMware-management pack?", "How do I try the VMware management pack?"),
-             t("<p>Download de laatste release op GitHub, importeer de management packs en vraag een gratis proeflicentie van 30 dagen aan. Alle info staat op de <a href=\"../monitoring/#vmware\">monitoringpagina</a>.</p>",
-               "<p>Download the latest release on GitHub, import the management packs and request a free 30-day trial licence. Everything is on the <a href=\"../monitoring/#vmware\">monitoring page</a>.</p>")),
+             t("<p>Download de laatste release op GitHub, importeer de management packs en vraag een gratis proeflicentie van 30 dagen aan. Alle info staat op de <a href=\"../vmware-scom-management-pack/\">pagina van het management pack</a>.</p>",
+               "<p>Download the latest release on GitHub, import the management packs and request a free 30-day trial licence. Everything is on the <a href=\"../vmware-scom-management-pack/\">management pack page</a>.</p>")),
         ]),
         ("sccm", t("Endpointbeheer", "Endpoint management"), [
             ("sccm-intune", t("Configuration Manager (SCCM) of Intune: wat hebben we nodig?", "Configuration Manager (SCCM) or Intune: which do we need?"),
@@ -1193,8 +1194,9 @@ import page_blog  # noqa: E402
 import page_monitoring  # noqa: E402
 import page_sccm  # noqa: E402
 import page_privacy  # noqa: E402
+import page_vmware  # noqa: E402
 
-page_monitoring.b = page_sccm.b = page_privacy.b = page_blog.b = sys.modules[__name__]
+page_monitoring.b = page_sccm.b = page_privacy.b = page_blog.b = page_vmware.b = sys.modules[__name__]
 BLOG_RENDERERS = page_blog.register(PAGES)
 
 RENDERERS = {
@@ -1202,6 +1204,7 @@ RENDERERS = {
     "odoo": page_odoo,
     "monitoring": page_monitoring.page_monitoring,
     "sccm": page_sccm.page_sccm,
+    "vmware": page_vmware.page_vmware,
     "print": page_print,
     "faq": page_faq,
     "about": page_about,

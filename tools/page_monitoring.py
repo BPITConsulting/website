@@ -1,4 +1,4 @@
-"""Monitoring page: System Center / SCOM services and the BP IT VMware vSphere Management Pack."""
+"""Monitoring page: System Center / SCOM services, health check and migration offers."""
 from __future__ import annotations
 
 from icons import icon
@@ -71,48 +71,6 @@ def page_monitoring(c: b.Ctx) -> str:
     ]
     migration = "".join(f"<li>{icon('check-circle')}<span>{x}</span></li>" for x in migration_items)
 
-    features = [
-        (t("Inventaris", "Inventory"),
-         t("vCenter, datacenters, clusters, ESXi-hosts, datastores en virtuele machines, met hun onderlinge relaties, in SCOM-views en diagrammen.",
-           "vCenter, datacenters, clusters, ESXi hosts, datastores and virtual machines, with their relationships, in SCOM views and diagrams.")),
-        (t("Gezondheid", "Health"),
-         t("47 monitors: vCenter-appliance en back-up, vervaldatum van certificaten en licenties, hosthardware, cluster-capaciteit (kan het cluster zijn grootste host verliezen?), datastore-ruimte en -latency, CPU ready, swapping en snapshots.",
-           "47 monitors: vCenter appliance and backup, certificate and licence expiry, host hardware, cluster capacity (can the cluster lose its largest host?), datastore space and latency, CPU ready, swapping and snapshots.")),
-        (t("vCenter-alarmen", "vCenter alarms"),
-         t("Worden SCOM-alerts, en sluiten vanzelf zodra het alarm in vCenter verdwijnt.",
-           "Become SCOM alerts, and close by themselves when the alarm clears in vCenter.")),
-        (t("Prestatiedata", "Performance data"),
-         t("35 tellers om de 5 minuten, voor rapporten en dashboards, bijvoorbeeld in SquaredUp.",
-           "35 counters every 5 minutes, for reports and dashboards, for example in SquaredUp.")),
-        (t("Koppeling met Windows", "Link with Windows"),
-         t("Optioneel: elke VM wordt gekoppeld aan de Windows-computer in SCOM, en een view toont de Windows-VM's zonder SCOM-agent.",
-           "Optional: every VM is linked to its Windows computer in SCOM, and a view shows the Windows VMs without a SCOM agent.")),
-        (t("Licht en alleen-lezen", "Light and read-only"),
-         t("Eén logon en enkele bulkqueries per vCenter om de 5 minuten. Niets geïnstalleerd op ESXi of in de VM's, geen PowerCLI nodig, niets gewijzigd in vCenter.",
-           "One logon and a few bulk queries per vCenter every 5 minutes. Nothing installed on ESXi or in the VMs, no PowerCLI needed, nothing changed in vCenter.")),
-    ]
-    feature_rows = "".join(f'<div class="row"><h3>{a}</h3><p>{d}</p></div>' for a, d in features)
-
-    reqs = [
-        ("vCenter", t("vCenter Server 8.0 Update 1 of later", "vCenter Server 8.0 Update 1 or later")),
-        ("SCOM", "SCOM 2019, 2022 " + t("of", "or") + " 2025"),
-        (t("Watcher node", "Watcher node"), t("Windows Server met SCOM-agent en Windows PowerShell 5.1", "Windows Server with a SCOM agent and Windows PowerShell 5.1")),
-        (t("Netwerk", "Network"), t("HTTPS (TCP 443) van de watcher node naar vCenter", "HTTPS (TCP 443) from the watcher node to vCenter")),
-        (t("Serviceaccount", "Service account"), t("vCenter-account met alleen-lezen rechten", "vCenter account with read-only rights")),
-    ]
-    req_html = "".join(f"<div><dt>{a}</dt><dd>{d}</dd></div>" for a, d in reqs)
-
-    tiers = [("Small", t("tot 8 ESXi-hosts", "up to 8 ESXi hosts"), 1200, 3000),
-             ("Medium", t("tot 32 ESXi-hosts", "up to 32 ESXi hosts"), 2400, 6000),
-             ("Large", t("onbeperkt", "unlimited"), 4800, 12000)]
-    tier_cards = "".join(
-        f'<article class="card price" data-reveal style="--reveal-delay:{i * 80}ms">'
-        f'<span class="tag">{name}</span><p class="supporting">{hosts}</p>'
-        f'<p class="price-amount"><b>{eur(year)}</b> <span>{t("per vCenter per jaar", "per vCenter per year")}</span></p>'
-        f'<p class="supporting">{t("Of eeuwigdurend", "Or perpetual")}: {eur(perp)} {t("eenmalig", "once")}</p></article>'
-        for i, (name, hosts, year, perp) in enumerate(tiers)
-    )
-
     experience = [
         (t("Diverse klanten", "Various clients"), t("Sinds 2019", "Since 2019"),
          t("Migraties van SCOM 2019 naar 2022 en 2025, beheer en uitbreiding van SCOM-omgevingen, maatwerk management packs, SquaredUp-dashboards voor meerdere IT-teams en integratie met TOPdesk.",
@@ -141,8 +99,8 @@ def page_monitoring(c: b.Ctx) -> str:
       <p class="lead">{t("Al meer dan 15 jaar bouw, optimaliseer en migreer ik SCOM-omgevingen, van kmo tot enterprise. Met maatwerk management packs en heldere dashboards wordt monitoring een hulpmiddel in plaats van een stroom ruis.",
                          "For more than 15 years I have been building, optimising and migrating SCOM environments, from SMEs to enterprises. With custom management packs and clear dashboards, monitoring becomes a tool instead of a stream of noise.")}</p>
       <div class="cluster">
-        <a class="btn btn--primary" href="#vmware">{t("Ontdek het VMware-management pack", "Discover the VMware management pack")} {icon('arrow-right', 'arrow')}</a>
-        <a class="btn btn--secondary" href="#health-check">{t("Plan een health check", "Book a health check")}</a>
+        <a class="btn btn--primary" href="#health-check">{t("Plan een health check", "Book a health check")} {icon('arrow-right', 'arrow')}</a>
+        <a class="btn btn--secondary" href="{c.url('vmware')}">{t("VMware-management pack", "VMware management pack")}</a>
       </div>
     </div>
     <div class="board" aria-hidden="true">
@@ -216,87 +174,18 @@ def page_monitoring(c: b.Ctx) -> str:
   </div>
 </section>
 
-<section class="section" aria-labelledby="vmware">
-  <div class="container stack" style="--stack-gap: var(--spacing-12)">
-    <div class="split">
-      <div class="stack">
+<section class="section section--muted" aria-labelledby="vmware">
+  <div class="container">
+    <a class="card card--link vmware-teaser" href="{c.url('vmware')}" data-reveal>
+      <span class="icon-tile">{icon('box')}</span>
+      <span class="stack" style="--stack-gap: var(--spacing-2)">
         <span class="eyebrow">{t("Eigen product", "In-house product")}</span>
         <h2 id="vmware">BP IT VMware vSphere Management Pack</h2>
-        <p class="lead">{t("Breng uw volledige VMware vSphere-omgeving in System Center Operations Manager: inventaris, gezondheid, vCenter-alarmen en prestatiedata, vanaf één Windows-server, zonder agents op de ESXi-hosts of in de VM's.",
-                           "Bring your entire VMware vSphere environment into System Center Operations Manager: inventory, health, vCenter alarms and performance data, from one Windows server, with no agents on the ESXi hosts or in the VMs.")}</p>
-        <div class="cluster"><span class="status status--progress">{t("Testfase", "Test phase")}</span><span class="tag">SCOM 2019 · 2022 · 2025</span><span class="tag">vCenter 8.0 U1+</span></div>
-        <div class="cluster">
-          <a class="btn btn--primary" href="{TRIAL_FORM}" target="_blank" rel="noopener">{t("Vraag een proeflicentie aan", "Request a trial licence")} {icon('arrow-up-right', 'arrow')}</a>
-          <a class="btn btn--secondary" href="{REPO}" target="_blank" rel="noopener">{t("Bekijk op GitHub", "View on GitHub")}</a>
-        </div>
-      </div>
-      <div class="stack">
-        <div class="board-stats" style="grid-template-columns: repeat(2, 1fr)">
-          <div class="stat"><b>47</b><span>{t("monitors", "monitors")}</span></div>
-          <div class="stat"><b>35</b><span>{t("prestatietellers", "performance counters")}</span></div>
-          <div class="stat"><b>5 min</b><span>{t("verzamelinterval", "collection interval")}</span></div>
-          <div class="stat"><b>30 {t("dagen", "days")}</b><span>{t("gratis proefperiode", "free trial")}</span></div>
-        </div>
-        <ul class="contact-list">
-          <li><span class="app-icon">{icon('upload')}</span><span><small>{t("Laatste release", "Latest release")}</small><a href="{DOWNLOAD}">BPIT.VMware.zip</a></span></li>
-          <li><span class="app-icon">{icon('file-text')}</span><span><small>{t("Documentatie (Engels, pdf)", "Documentation (PDF)")}</small><a href="{OVERVIEW_PDF}" target="_blank" rel="noopener">{t("Overzicht", "Overview")}</a> · <a href="{INSTALL_PDF}" target="_blank" rel="noopener">{t("Installatie- en licentiegids", "Installation and licensing guide")}</a></span></li>
-          <li><span class="app-icon">{icon('refresh')}</span><span><small>{t("Release notes en eerdere versies", "Release notes and earlier versions")}</small><a href="{RELEASES}" target="_blank" rel="noopener">GitHub Releases</a></span></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="split">
-      <div class="stack">
-        <h3>{t("Wat het doet", "What it does")}</h3>
-        <div class="rows rows--compact">{feature_rows}</div>
-      </div>
-      <div class="stack">
-        <h3>{t("Vereisten", "Requirements")}</h3>
-        <dl class="facts">{req_html}</dl>
-        <h3 style="margin-top: var(--spacing-6)">{t("Aan de slag", "Getting started")}</h3>
-        <ol class="numbered">
-          <li>{t("Download de release en importeer de management packs in SCOM.", "Download the release and import the management packs into SCOM.")}</li>
-          <li>{t("Registreer uw vCenter op de watcher node en maak het Run As-account aan.", "Register your vCenter on the watcher node and create the Run As account.")}</li>
-          <li>{t("Vraag een proeflicentie van 30 dagen aan met de instance-UUID van uw vCenter.", "Request a 30-day trial licence with your vCenter's instance UUID.")}</li>
-          <li>{t("Installeer de licentie. De eerste gezondheidsstatussen verschijnen binnen enkele minuten.", "Install the licence. The first health states appear within minutes.")}</li>
-        </ol>
-        <p class="supporting">{t("De licentie wordt lokaal gecontroleerd: het management pack contacteert BP IT Consulting of het internet niet, en stuurt geen data buiten uw netwerk.",
-                                  "The licence is checked locally: the management pack does not contact BP IT Consulting or the internet, and sends no data outside your network.")}</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section section--muted" aria-labelledby="pricing">
-  <div class="container">
-    <div class="section-head">
-      <span class="eyebrow">{t("Prijzen", "Pricing")}</span>
-      <h2 id="pricing">{t("Eén licentie per vCenter", "One licence per vCenter")}</h2>
-      <p class="lead">{t("Jaarabonnement per vCenter, volgens het aantal ESXi-hosts. Inbegrepen: alle nieuwe versies en support via e-mail (antwoord binnen 2 werkdagen).",
-                         "A yearly subscription per vCenter, based on the number of ESXi hosts. Included: all new versions and support by e-mail (answer within 2 business days).")}</p>
-    </div>
-    <div class="grid">{tier_cards}</div>
-    <div class="grid" style="margin-top: var(--spacing-6)">
-      <div class="callout callout--accent" data-reveal>
-        <span class="icon-tile">{icon('zap')}</span>
-        <div><h3>{t("Early-adopteraanbod", "Early adopter offer")}</h3>
-        <p>{t("De eerste 5 klanten krijgen 50 % korting op het eerste jaar, in ruil voor feedback en toestemming om hen (anoniem) als referentie te vermelden.",
-              "The first 5 customers get 50% off the first year, in return for feedback and permission to mention them as an (anonymous) reference.")}</p></div>
-      </div>
-      <div class="callout" data-reveal style="--reveal-delay: 80ms">
-        <span class="icon-tile">{icon('wrench')}</span>
-        <div><h3>{t("Installatiepakket", "Installation package")}: {eur(899)}</h3>
-        <p>{t("Installatie op afstand voor één management group en tot twee vCenters: controle van de vereisten, setup, import, licentie, overdracht en een opvolgcall na een week om drempels bij te stellen.",
-              "Remote installation for one management group and up to two vCenters: requirements check, set-up, import, licence, a handover and a follow-up call after one week to tune thresholds.")}</p></div>
-      </div>
-    </div>
-    <ul class="checklist checklist--muted" style="margin-top: var(--spacing-8)">
-      <li>{icon('check-circle')}<span>{t("Extra productie-vCenter: 25 % korting · DR/standby-vCenter: 50 % korting · lab-vCenter (tot 4 hosts): gratis.",
-                                         "Additional production vCenter: 25% off · DR/standby vCenter: 50% off · lab vCenter (up to 4 hosts): free.")}</span></li>
-      <li>{icon('check-circle')}<span>{t("Eeuwigdurende licentie: 2,5 × de jaarprijs, eenmalig. Onderhoud vanaf het tweede jaar 20 % per jaar (optioneel).",
-                                         "Perpetual licence: 2.5 × the yearly price, paid once. Maintenance from the second year at 20% per year (optional).")}</span></li>
-      <li>{icon('check-circle')}<span>{t("Alle prijzen in euro, exclusief btw.", "All prices in euro, excluding VAT.")} <a href="{REPO}#pricing" target="_blank" rel="noopener">{t("Volledige prijsvoorwaarden", "Full pricing terms")}</a></span></li>
-    </ul>
+        <span class="text-secondary">{t("Uw volledige vSphere-omgeving in SCOM: inventaris, 47 monitors, vCenter-alarmen en prestatiedata, zonder agents op ESXi. Vanaf € 1.200 per vCenter per jaar, met een gratis proefperiode van 30 dagen.",
+                                        "Your entire vSphere environment in SCOM: inventory, 47 monitors, vCenter alarms and performance data, with no agents on ESXi. From € 1,200 per vCenter per year, with a free 30-day trial.")}</span>
+      </span>
+      <span class="more">{t("Bekijk het management pack", "View the management pack")} {icon('arrow-right')}</span>
+    </a>
   </div>
 </section>
 
@@ -323,11 +212,7 @@ def page_monitoring(c: b.Ctx) -> str:
                 "url": f"{url}#health-check", "valueAddedTaxIncluded": False,
                 "description": t("Vaste prijs voor één management group tot 500 agents, volledig op afstand.",
                                  "Fixed price for one management group up to 500 agents, fully remote.")}))
-    c.ld.append({"@type": "SoftwareApplication", "@id": f"{url}#vmware-mp", "name": "BP IT VMware vSphere Management Pack for SCOM",
-                 "applicationCategory": "BusinessApplication", "operatingSystem": "Windows Server",
-                 "url": f"{url}#vmware", "publisher": {"@id": b.ORG_ID},
-                 "offers": {"@type": "AggregateOffer", "lowPrice": "1200", "highPrice": "12000", "priceCurrency": "EUR", "offerCount": 6}})
     return b.layout(c, t("SCOM-consultant: monitoring met SCOM", "SCOM consultant: monitoring with SCOM"),
-                    t("SCOM-consultant voor implementatie, migratie naar 2022 en 2025, health checks, management packs en SquaredUp-dashboards. Plus een VMware-management pack.",
-                      "SCOM consultant for implementation, migration to 2022 and 2025, health checks, management packs and SquaredUp dashboards. Plus a VMware management pack."),
+                    t("SCOM-consultant voor implementatie, migratie naar 2022 en 2025, health checks met vaste prijs, maatwerk management packs en SquaredUp-dashboards.",
+                      "SCOM consultant for implementation, migration to 2022 and 2025, fixed-price health checks, custom management packs and SquaredUp dashboards."),
                     body)

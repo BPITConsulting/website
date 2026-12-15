@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VMware management pack for SCOM · BP IT Consulting</title>
+<meta name="description" content="Monitor VMware vSphere in SCOM: inventory, 47 monitors, vCenter alarms and performance data, with no agents on ESXi. Free 30-day trial.">
+<meta name="theme-color" content="#F6F5F3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141518" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://www.bpitconsulting.be/en/vmware-scom-management-pack/"><link rel="alternate" hreflang="nl-BE" href="https://www.bpitconsulting.be/vmware-scom-management-pack/"><link rel="alternate" hreflang="en" href="https://www.bpitconsulting.be/en/vmware-scom-management-pack/"><link rel="alternate" hreflang="x-default" href="https://www.bpitconsulting.be/vmware-scom-management-pack/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BP IT Consulting">
+<meta property="og:title" content="VMware management pack for SCOM · BP IT Consulting">
+<meta property="og:description" content="Monitor VMware vSphere in SCOM: inventory, 47 monitors, vCenter alarms and performance data, with no agents on ESXi. Free 30-day trial.">
+<meta property="og:url" content="https://www.bpitconsulting.be/en/vmware-scom-management-pack/">
+<meta property="og:image" content="https://www.bpitconsulting.be/assets/img/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="BP IT Consulting: Odoo, SCOM monitoring, SCCM &amp; Intune and 3D printing">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="nl_BE">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="../../assets/img/favicon.png?v=6faf3733d2" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png?v=efde02ba84">
+<link rel="preload" href="../../assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/tokens.css?v=ae6b39d059">
+<link rel="stylesheet" href="../../assets/css/site.css?v=42bb3ee83c">
+<script>try{var m=localStorage.getItem("bpit-theme");if(m)document.documentElement.dataset.theme=m}catch(_){}</script>
+<script src="../../assets/js/site.js?v=fe37813b8d" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProfessionalService", "@id": "https://www.bpitconsulting.be/#org", "name": "BP IT Consulting", "url": "https://www.bpitconsulting.be/", "logo": {"@type": "ImageObject", "url": "https://www.bpitconsulting.be/assets/img/logo-original.jpg"}, "image": "https://www.bpitconsulting.be/assets/img/og-nl.png", "description": "IT consultancy in Wevelgem, Belgium: Odoo implementation, monitoring with SCOM, endpoint management with SCCM and Intune, and 3D printing on demand.", "email": "hello@bpitconsulting.be", "telephone": "+32491621266", "vatID": "BE0731635861", "address": {"@type": "PostalAddress", "streetAddress": "Menenstraat 413", "postalCode": "8560", "addressLocality": "Wevelgem", "addressRegion": "West-Vlaanderen", "addressCountry": "BE"}, "areaServed": {"@type": "Country", "name": "Belgium"}, "priceRange": "€€", "founder": {"@id": "https://www.bpitconsulting.be/#bert"}, "sameAs": ["https://www.linkedin.com/in/pinoyb/", "https://github.com/BPITConsulting"], "knowsAbout": ["Odoo", "ERP", "Peppol e-invoicing", "System Center Operations Manager (SCOM)", "Microsoft Configuration Manager (SCCM)", "Microsoft Intune", "SquaredUp", "VMware vSphere monitoring", "Windows Server", "3D printing"]}, {"@type": "WebSite", "@id": "https://www.bpitconsulting.be/#website", "url": "https://www.bpitconsulting.be/", "name": "BP IT Consulting", "inLanguage": ["nl-BE", "en"], "publisher": {"@id": "https://www.bpitconsulting.be/#org"}}, {"@type": "Person", "@id": "https://www.bpitconsulting.be/#bert", "name": "Bert Pinoy", "sameAs": ["https://www.linkedin.com/in/pinoyb/"]}, {"@type": "WebPage", "@id": "https://www.bpitconsulting.be/en/vmware-scom-management-pack/#webpage", "url": "https://www.bpitconsulting.be/en/vmware-scom-management-pack/", "name": "VMware management pack for SCOM · BP IT Consulting", "description": "Monitor VMware vSphere in SCOM: inventory, 47 monitors, vCenter alarms and performance data, with no agents on ESXi. Free 30-day trial.", "inLanguage": "en", "isPartOf": {"@id": "https://www.bpitconsulting.be/#website"}, "publisher": {"@id": "https://www.bpitconsulting.be/#org"}, "primaryImageOfPage": "https://www.bpitconsulting.be/assets/img/og-en.png", "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "item": "https://www.bpitconsulting.be/en/", "name": "Home"}, {"@type": "ListItem", "position": 2, "item": "https://www.bpitconsulting.be/en/monitoring/", "name": "Monitoring"}, {"@type": "ListItem", "position": 3, "item": "https://www.bpitconsulting.be/en/vmware-scom-management-pack/", "name": "VMware management pack"}]}}, {"@type": "SoftwareApplication", "@id": "https://www.bpitconsulting.be/en/vmware-scom-management-pack/#software", "name": "BP IT VMware vSphere Management Pack for SCOM", "description": "Management pack for System Center Operations Manager that monitors VMware vSphere: inventory, 47 monitors, vCenter alarms and 35 performance counters, with no agents on ESXi.", "applicationCategory": "BusinessApplication", "applicationSubCategory": "IT monitoring", "operatingSystem": "Windows Server", "url": "https://www.bpitconsulting.be/en/vmware-scom-management-pack/", "downloadUrl": "https://github.com/BPITConsulting/vmware-scom/releases/latest/download/BPIT.VMware.zip", "softwareHelp": "https://github.com/BPITConsulting/vmware-scom/releases/latest/download/BPIT-VMware-Overview-EN.pdf", "publisher": {"@id": "https://www.bpitconsulting.be/#org"}, "author": {"@id": "https://www.bpitconsulting.be/#bert"}, "offers": {"@type": "AggregateOffer", "lowPrice": "1200", "highPrice": "12000", "priceCurrency": "EUR", "offerCount": 6, "url": "https://www.bpitconsulting.be/en/vmware-scom-management-pack/#pricing"}}]}</script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="../../en/" aria-label="BP IT Consulting, home">
+      <img class="logo logo--light" src="../../assets/img/logo.png?v=0cbea13b97" srcset="../../assets/img/logo@2x.png?v=12639f55d5 2x" alt="BP IT Consulting" width="72" height="72"><img class="logo logo--dark" src="../../assets/img/logo-dark.png?v=3818010cc6" srcset="../../assets/img/logo-dark@2x.png?v=0dacbcd407 2x" alt="BP IT Consulting" width="72" height="72">
+    </a>
+    <nav class="nav" id="site-nav" aria-label="Main menu">
+      <a class="nav-link" href="../../en/odoo/">Odoo</a><a class="nav-link" href="../../en/monitoring/">Monitoring</a><a class="nav-link" href="../../en/sccm-intune/">SCCM &amp; Intune</a><a class="nav-link" href="../../en/3d-printing/">3D printing</a><a class="nav-link" href="../../en/blog/">Blog</a><a class="nav-link" href="../../en/faq/">FAQ</a><a class="nav-link" href="../../en/about/">About</a><a class="nav-link" href="../../en/contact/">Contact</a>
+      <a class="btn btn--primary nav-cta" href="../../en/contact/">Get in touch</a>
+    </nav>
+    <div class="header-actions">
+      <a class="lang-switch" href="../../vmware-scom-management-pack/" hreflang="nl" lang="nl"
+         aria-label="NL: Lees deze pagina in het Nederlands">NL</a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false"
+        data-label-dark="Switch to dark mode"
+        data-label-light="Switch to light mode"
+        aria-label="Toggle color mode">
+        <span class="theme-icon-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span><span class="theme-icon-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-14.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>
+      </button>
+      <button class="icon-btn menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-nav"
+        aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <a class="btn btn--primary btn--sm header-cta" href="../../en/contact/">Get in touch</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<section class="hero">
+  <div class="container split">
+    <div class="hero-copy">
+      <span class="eyebrow">In-house product · Management pack for SCOM</span>
+      <h1 class="display">VMware vSphere, <em>monitored in SCOM.</em></h1>
+      <p class="lead">The BP IT VMware vSphere Management Pack brings your entire vSphere environment into System Center Operations Manager: inventory, health, vCenter alarms and performance data, from one Windows server, with no agents on the ESXi hosts or in the VMs.</p>
+      <div class="cluster">
+        <a class="btn btn--primary" href="https://forms.cloud.microsoft/e/hPh8x9NZzg" target="_blank" rel="noopener">Request a trial licence <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
+        <a class="btn btn--secondary" href="https://github.com/BPITConsulting/vmware-scom" target="_blank" rel="noopener">View on GitHub</a>
+      </div>
+      <div class="cluster"><span class="status status--progress">Test phase</span><span class="tag">SCOM 2019 · 2022 · 2025</span><span class="tag">vCenter 8.0 U1+</span><span class="tag">30 days free</span></div>
+    </div>
+    <div class="board" aria-hidden="true">
+      <div class="board-inner">
+        <div class="board-head"><strong>vCenter · health</strong><span class="tag">SCOM</span></div>
+        <div class="board-rows">
+          <div class="board-row"><span class="app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/></svg></span><span><b>vCenter appliance</b><small>Services and backup</small></span><span class="status status--live">Healthy</span></div>
+          <div class="board-row"><span class="app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg></span><span><b>Cluster capacity</b><small>Can lose largest host</small></span><span class="status status--live">Healthy</span></div>
+          <div class="board-row"><span class="app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg></span><span><b>Datastore latency</b><small>DS-PROD-02</small></span><span class="status status--warning">Warning</span></div>
+          <div class="board-row"><span class="app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1Z"/><path d="m9 12 2 2 4-4"/></svg></span><span><b>vCenter certificate</b><small>Expires in 21 days</small></span><span class="status status--progress">Info</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--muted" aria-labelledby="features-title">
+  <div class="container stack" style="--stack-gap: var(--spacing-12)">
+    <div class="split">
+      <div class="stack">
+        <h2 id="features-title">What it does</h2>
+        <div class="rows rows--compact"><div class="row"><h3>Inventory</h3><p>vCenter, datacenters, clusters, ESXi hosts, datastores and virtual machines, with their relationships, in SCOM views and diagrams.</p></div><div class="row"><h3>Health</h3><p>47 monitors: vCenter appliance and backup, certificate and licence expiry, host hardware, cluster capacity (can the cluster lose its largest host?), datastore space and latency, CPU ready, swapping and snapshots.</p></div><div class="row"><h3>vCenter alarms</h3><p>Become SCOM alerts, and close by themselves when the alarm clears in vCenter.</p></div><div class="row"><h3>Performance data</h3><p>35 counters every 5 minutes, for reports and dashboards, for example in SquaredUp.</p></div><div class="row"><h3>Link with Windows</h3><p>Optional: every VM is linked to its Windows computer in SCOM, and a view shows the Windows VMs without a SCOM agent.</p></div><div class="row"><h3>Light and read-only</h3><p>One logon and a few bulk queries per vCenter every 5 minutes. Nothing installed on ESXi or in the VMs, no PowerCLI needed, nothing changed in vCenter.</p></div></div>
+      </div>
+      <div class="stack">
+        <h2 style="font-size: var(--font-size-xl)">Requirements</h2>
+        <dl class="facts"><div><dt>vCenter</dt><dd>vCenter Server 8.0 Update 1 or later</dd></div><div><dt>SCOM</dt><dd>SCOM 2019, 2022 or 2025</dd></div><div><dt>Watcher node</dt><dd>Windows Server with a SCOM agent and Windows PowerShell 5.1</dd></div><div><dt>Network</dt><dd>HTTPS (TCP 443) from the watcher node to vCenter</dd></div><div><dt>Service account</dt><dd>vCenter account with read-only rights</dd></div></dl>
+        <h2 style="font-size: var(--font-size-xl); margin-top: var(--spacing-6)">Getting started</h2>
+        <ol class="numbered">
+          <li>Download the release and import the management packs into SCOM.</li>
+          <li>Register your vCenter on the watcher node and create the Run As account.</li>
+          <li>Request a 30-day trial licence with your vCenter's instance UUID.</li>
+          <li>Install the licence. The first health states appear within minutes.</li>
+        </ol>
+        <p class="supporting">The licence is checked locally: the management pack does not contact BP IT Consulting or the internet, and sends no data outside your network.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="downloads-title">
+  <div class="container split">
+    <div class="stack">
+      <span class="eyebrow">Downloads</span>
+      <h2 id="downloads-title">Release and documentation</h2>
+      <p class="text-secondary">The latest version, the documentation and the release notes are on GitHub.</p>
+    </div>
+      <div class="stack">
+        <div class="board-stats" style="grid-template-columns: repeat(2, 1fr)">
+          <div class="stat"><b>47</b><span>monitors</span></div>
+          <div class="stat"><b>35</b><span>performance counters</span></div>
+          <div class="stat"><b>5 min</b><span>collection interval</span></div>
+          <div class="stat"><b>30 days</b><span>free trial</span></div>
+        </div>
+        <ul class="contact-list">
+          <li><span class="app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5M12 3v12"/></svg></span><span><small>Latest release</small><a href="https://github.com/BPITConsulting/vmware-scom/releases/latest/download/BPIT.VMware.zip">BPIT.VMware.zip</a></span></li>
+          <li><span class="app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v5h6"/><path d="M8 13h8M8 17h5"/></svg></span><span><small>Documentation (PDF)</small><a href="https://github.com/BPITConsulting/vmware-scom/releases/latest/download/BPIT-VMware-Overview-EN.pdf" target="_blank" rel="noopener">Overview</a> · <a href="https://github.com/BPITConsulting/vmware-scom/releases/latest/download/BPIT-VMware-Installation-Guide-EN.pdf" target="_blank" rel="noopener">Installation and licensing guide</a></span></li>
+          <li><span class="app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg></span><span><small>Release notes and earlier versions</small><a href="https://github.com/BPITConsulting/vmware-scom/releases" target="_blank" rel="noopener">GitHub Releases</a></span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--muted" id="pricing" aria-labelledby="pricing-title">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Pricing</span>
+      <h2 id="pricing-title">One licence per vCenter</h2>
+      <p class="lead">A yearly subscription per vCenter, based on the number of ESXi hosts. Included: all new versions and support by e-mail (answer within 2 business days).</p>
+    </div>
+    <div class="grid"><article class="card price" data-reveal style="--reveal-delay:0ms"><span class="tag">Small</span><p class="supporting">up to 8 ESXi hosts</p><p class="price-amount"><b>€ 1,200</b> <span>per vCenter per year</span></p><p class="supporting">Or perpetual: € 3,000 once</p></article><article class="card price" data-reveal style="--reveal-delay:80ms"><span class="tag">Medium</span><p class="supporting">up to 32 ESXi hosts</p><p class="price-amount"><b>€ 2,400</b> <span>per vCenter per year</span></p><p class="supporting">Or perpetual: € 6,000 once</p></article><article class="card price" data-reveal style="--reveal-delay:160ms"><span class="tag">Large</span><p class="supporting">unlimited</p><p class="price-amount"><b>€ 4,800</b> <span>per vCenter per year</span></p><p class="supporting">Or perpetual: € 12,000 once</p></article></div>
+    <div class="grid" style="margin-top: var(--spacing-6)">
+      <div class="callout callout--accent" data-reveal>
+        <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14Z"/></svg></span>
+        <div><h3>Early adopter offer</h3>
+        <p>The first 5 customers get 50% off the first year, in return for feedback and permission to mention them as an (anonymous) reference.</p></div>
+      </div>
+      <div class="callout" data-reveal style="--reveal-delay: 80ms">
+        <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"/></svg></span>
+        <div><h3>Installation package: € 899</h3>
+        <p>Remote installation for one management group and up to two vCenters: requirements check, set-up, import, licence, a handover and a follow-up call after one week to tune thresholds.</p></div>
+      </div>
+    </div>
+    <ul class="checklist checklist--muted" style="margin-top: var(--spacing-8)">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span>Additional production vCenter: 25% off · DR/standby vCenter: 50% off · lab vCenter (up to 4 hosts): free.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span>Perpetual licence: 2.5 × the yearly price, paid once. Maintenance from the second year at 20% per year (optional).</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span>All prices in euro, excluding VAT. <a href="https://github.com/BPITConsulting/vmware-scom#pricing" target="_blank" rel="noopener">Full pricing terms</a></span></li>
+    </ul>
+  </div>
+</section>
+
+
+<section class="section" aria-labelledby="help-title">
+  <div class="container">
+    <div class="callout callout--accent" data-reveal>
+      <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/></svg></span>
+      <div>
+        <h2 id="help-title" style="font-size: var(--font-size-lg)">Need more than VMware?</h2>
+        <p>I also build custom management packs, review existing SCOM environments with a health check and migrate to SCOM 2022 or 2025.</p>
+      </div>
+      <a class="btn btn--secondary" href="../../en/monitoring/">Monitoring with SCOM</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="cta-title">
+  <div class="container">
+    <div class="cta-band" data-reveal>
+      <h2 id="cta-title">A project or a question?</h2>
+      <p>Tell me where things get stuck today, in your business or in your IT environment. I'm happy to look at where the biggest gain is, with no obligation.</p>
+      <div class="cluster">
+        <a class="btn btn--primary" href="../../en/contact/">Get in touch <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        <a class="btn btn--secondary" href="mailto:hello@bpitconsulting.be"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> hello@bpitconsulting.be</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand brand--footer" href="../../en/" aria-label="BP IT Consulting"><img class="logo logo--light" src="../../assets/img/logo.png?v=0cbea13b97" srcset="../../assets/img/logo@2x.png?v=12639f55d5 2x" alt="BP IT Consulting" width="72" height="72"><img class="logo logo--dark" src="../../assets/img/logo-dark.png?v=3818010cc6" srcset="../../assets/img/logo-dark@2x.png?v=0dacbcd407 2x" alt="BP IT Consulting" width="72" height="72"></a>
+        <p>Consultancy that adds real value to your business, so you can focus on what really matters.</p>
+      </div>
+      <div>
+        <h2>Services</h2>
+        <ul>
+          <li><a href="../../en/odoo/">Odoo implementation</a></li>
+          <li><a href="../../en/monitoring/">Monitoring with SCOM</a></li>
+          <li><a href="../../en/sccm-intune/">Endpoint management (SCCM & Intune)</a></li>
+          <li><a href="../../en/vmware-scom-management-pack/">VMware management pack</a></li>
+          <li><a href="../../en/odoo/#hosting">Hosting & licences</a></li>
+          <li><a href="../../en/faq/#support">Support & SLA</a></li>
+          <li><a href="../../en/3d-printing/">3D printing</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Company</h2>
+        <ul>
+          <li><a href="../../en/about/">About</a></li>
+          <li><a href="../../en/#clients">Clients</a></li>
+          <li><a href="../../en/blog/">Blog</a></li>
+          <li><a href="../../en/faq/">FAQ</a></li>
+          <li><a href="../../en/contact/">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="mailto:hello@bpitconsulting.be">hello@bpitconsulting.be</a></li>
+          <li><a href="tel:+32491621266">+32 491 62 12 66</a></li>
+          <li><a href="https://www.openstreetmap.org/search?query=Menenstraat%20413%2C%208560%20Wevelgem" rel="noopener" target="_blank">Menenstraat 413<br>8560 Wevelgem</a></li>
+          <li><span class="text-secondary">VAT BE0731.635.861</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 BP IT Consulting</span>
+      <span>This website uses no cookies and no trackers. · <a href="../../en/privacy/">Privacy statement</a></span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
