@@ -303,6 +303,7 @@ def person_node(full: bool = False) -> dict:
             "image": f"{SITE_URL}/assets/img/bert.webp",
             "url": f"{SITE_URL}/{PAGES['about'][0 if LANG == 'nl' else 1]}",
             "knowsAbout": ["Odoo", "SCOM", "SCCM", "Intune", "SquaredUp", "PowerShell", "Windows Server"],
+            "knowsLanguage": ["nl", "en", "fr"],
         }
     return node
 
@@ -1027,7 +1028,7 @@ def page_about(c: Ctx) -> str:
         (t("Specialisatie", "Specialism"), t("Odoo, SCOM-monitoring, infrastructuur", "Odoo, SCOM monitoring, infrastructure")),
         (t("Certificaten", "Certifications"), "MCSE Cloud Platform & Infrastructure, ITIL v3"),
         (t("Regio", "Region"), t("Wevelgem · heel België", "Wevelgem · all of Belgium")),
-        (t("Talen", "Languages"), t("Nederlands, Engels", "Dutch, English")),
+        (t("Talen", "Languages"), t("Nederlands, Engels, Frans", "Dutch, English, French")),
     ]
     facts_html = "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in facts)
     focus = [
