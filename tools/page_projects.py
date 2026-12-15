@@ -19,7 +19,7 @@ def page_projects(c) -> str:
     img = lambda p: c.asset("img/projects/" + p)  # noqa: E731
 
     matchpuls = f"""
-<section class="section" aria-labelledby="matchpuls-title">
+<section class="section" id="matchpuls" aria-labelledby="matchpuls-title">
   <div class="container project">
     <div class="project-copy stack" data-reveal>
       <span class="eyebrow">{t("Voetbal · web-app voor clubs", "Football · web app for clubs")}</span>
@@ -50,7 +50,7 @@ def page_projects(c) -> str:
 </section>"""
 
     garmin = f"""
-<section class="section section--muted" aria-labelledby="garmin-title">
+<section class="section section--muted" id="garmin" aria-labelledby="garmin-title">
   <div class="container project project--flip">
     <div class="project-copy stack" data-reveal>
       <span class="eyebrow">{t("Sport · gratis web-app", "Sport · free web app")}</span>
@@ -118,3 +118,37 @@ def page_projects(c) -> str:
                     t("Eigen apps van Bert Pinoy: Matchpuls om jeugdvoetbalwedstrijden live te volgen, en een gratis trainingsoverzicht voor Garmin Connect.",
                       "Bert Pinoy's own apps: Matchpuls to follow youth football matches live, and a free training overview for Garmin Connect."),
                     body)
+
+
+def home_block(c) -> str:
+    """'Side projects' teaser for the home page, below the blog block."""
+    t, e = b.t, b.e
+    img = lambda p: c.asset("img/projects/" + p)  # noqa: E731
+    cards = [
+        ("matchpuls", "matchpuls-thumb.webp", "240", "240", t("Voetbal", "Football"), "Matchpuls",
+         t("Een jeugdvoetbalwedstrijd bijhouden vanaf de zijlijn, terwijl de ouders live meekijken.",
+           "Keep track of a youth football match from the sideline, while parents watch live."),
+         t("Matchpuls op de telefoon van de trainer", "Matchpuls on the coach's phone")),
+        ("garmin", "garmin-thumb.webp", "240", "240", t("Triatlon", "Triathlon"), t("Trainingsoverzicht voor Garmin Connect", "Training overview for Garmin Connect"),
+         t("Gratis web-app met trainingsbelasting, heatmap, vermogenscurves en slaap uit je eigen Garmin-gegevens.",
+           "Free web app with training load, a heatmap, power curves and sleep from your own Garmin data."),
+         t("Het trainingsoverzicht met demodata", "The training overview with demo data")),
+    ]
+    html_cards = "".join(
+        f'<a class="card project-teaser" href="{c.url("projects", anchor=key)}" data-reveal style="--reveal-delay:{i * 80}ms">'
+        f'<span class="project-teaser__img"><img src="{img(src)}" width="{w}" height="{h}" alt="{e(alt)}" loading="lazy"></span>'
+        f'<span class="project-teaser__body"><span class="tag">{tag}</span><b>{title}</b><span>{text}</span></span>'
+        f'<span class="project-teaser__arrow">{icon("arrow-right")}</span></a>'
+        for i, (key, src, w, h, tag, title, text, alt) in enumerate(cards))
+    return f"""
+<section class="section section--muted" aria-labelledby="projects-title">
+  <div class="container stack" style="--stack-gap: var(--spacing-6)">
+    <div class="section-head" style="margin-bottom: 0">
+      <span class="eyebrow">{t("Eigen projecten", "Side projects")}</span>
+      <h2 id="projects-title">{t("Wat ik bouw in mijn vrije tijd", "What I build in my spare time")}</h2>
+      <p>{t("Twee eigen apps rond mijn hobby's, allebei online en te proberen.", "Two apps of my own around my hobbies, both online and ready to try.")}</p>
+    </div>
+    <div class="project-teasers">{html_cards}</div>
+    <div><a class="btn btn--secondary" href="{c.url('projects')}">{t("Meer over mijn projecten", "More about my projects")} {icon('arrow-right', 'arrow')}</a></div>
+  </div>
+</section>"""

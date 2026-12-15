@@ -616,6 +616,7 @@ def page_home(c: Ctx) -> str:
   </div>
 </section>
 {page_blog.latest_block(c, tuple(page_blog.CATEGORIES))}
+{page_projects.home_block(c)}
 {cta_band(c)}"""
     return layout(c, t("BP IT Consulting · Odoo-partner en IT-consultant in Wevelgem", "BP IT Consulting · Odoo partner and IT consultant, Belgium"),
                   t("Odoo-partner en IT-consultant in Wevelgem: Odoo-implementatie met Peppol e-facturatie, monitoring met SCOM en endpointbeheer met SCCM en Intune.",
