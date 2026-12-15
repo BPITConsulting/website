@@ -41,13 +41,11 @@ EXPERIENCE = [
         "SquaredUp dashboards tailored to the different stakeholders.",
         "Support for internal team members on SCCM, SCOM and SquaredUp; preparing the migration from SCOM 2019 to SCOM 2022.",
     ]),
-    ("Freelance Infrastructure Engineer", "Trade union", "Oct 2019 – present", [
-        "Managing and expanding the SCOM environment, including custom management packs authored in Visual Studio for components without a management pack of their own.",
-        "Interactive SquaredUp dashboards that improved visibility for several IT teams.",
-        "Migration from SCOM 2019 to SCOM 2022; integration of SCOM with TOPdesk; maintaining the SCDPM environment.",
-    ]),
     ("Freelance System Center Consultant", "BP IT Consulting", "Oct 2019 – present", [
-        "SCOM and SCCM consultancy for several customers: health checks, improving existing environments and setting up new ones.",
+        "SCOM and SCCM consultancy for several clients: health checks, improving existing environments and setting up new ones.",
+        "Migrations from SCOM 2019 to SCOM 2022 and 2025.",
+        "Managing and expanding SCOM environments, including custom management packs authored in Visual Studio for components without a management pack of their own.",
+        "SquaredUp dashboards for several IT teams; integration of SCOM with TOPdesk; maintaining SCDPM environments.",
         "Author of the VMware vSphere management pack for SCOM (github.com/BPITConsulting/vmware-scom).",
     ]),
     ("Technical Consultant", "RealDolmen", "2018 – 2019", [
@@ -73,7 +71,7 @@ EDUCATION = [
     ("Mathematics & Sciences", "Sint-Aloysius College, Menen", "2004 – 2006", ""),
 ]
 SKILLS = [
-    ("Microsoft System Center", "SCOM (2012–2022), SCCM (2007–CB), DPM, Orchestrator, Updates Publisher"),
+    ("Microsoft System Center", "SCOM (2012–2025), SCCM (2007–CB), DPM, Orchestrator, Updates Publisher"),
     ("Monitoring", "Management pack authoring (Visual Studio), SquaredUp dashboards, TOPdesk integration"),
     ("Windows Server & AD", "2003–2019, Group Policy, WSUS, WDS, PKI"),
     ("Clients & cloud", "Windows XP–10, Office 2007–365, Intune, Azure"),
