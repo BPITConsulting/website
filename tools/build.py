@@ -127,7 +127,6 @@ def nav_items(c: Ctx) -> list[tuple[str, str]]:
         ("odoo", "Odoo"),
         ("monitoring", "Monitoring"),
         ("sccm", "SCCM & Intune"),
-        ("print", t("3D-printen", "3D printing")),
         ("blog", "Blog"),
         ("faq", "FAQ"),
         ("about", t("Over mij", "About")),
@@ -230,17 +229,37 @@ def footer(c: Ctx) -> str:
 </footer>"""
 
 
-def cta_band(c: Ctx) -> str:
+CTA_TOPICS = {
+    # topic: (title, text) for a page-specific closing call to action with a booking button
+    "monitoring": (("Hulp nodig met SCOM-monitoring?", "Need help with SCOM monitoring?"),
+                   ("Te veel ruis, een migratie op de planning of een management pack op maat? Plan een vrijblijvende kennismaking van 30 minuten en vertel me waar het knelt.",
+                    "Too much noise, a migration on the horizon or a custom management pack? Book a free 30-minute introductory call and tell me where things get stuck.")),
+    "sccm": (("Hulp nodig met SCCM, Intune of uw Microsoft-omgeving?", "Need help with SCCM, Intune or your Microsoft environment?"),
+             ("Updates die niet uitrollen, een Windows-migratie of de stap naar Intune? Plan een vrijblijvende kennismaking van 30 minuten en vertel me waar het knelt.",
+              "Updates that won't deploy, a Windows migration or the move to Intune? Book a free 30-minute introductory call and tell me where things get stuck.")),
+}
+
+
+def cta_band(c: Ctx, topic: str | None = None) -> str:
+    if topic:
+        (title_nl, title_en), (text_nl, text_en) = CTA_TOPICS[topic]
+        title, text = t(title_nl, title_en), t(text_nl, text_en)
+        buttons = (book_button("intro", t("Plan een kennismaking", "Book an introductory call"), "btn--primary")
+                   + f'<a class="btn btn--secondary" href="{c.url("contact")}">{t("Stuur een bericht", "Send a message")}</a>')
+    else:
+        title = t("Een project of een vraag?", "A project or a question?")
+        text = t("Vertel me waar het vandaag knelt, in uw bedrijf of in uw IT-omgeving. Ik bekijk graag vrijblijvend waar de grootste winst zit.",
+                 "Tell me where things get stuck today, in your business or in your IT environment. I'm happy to look at where the biggest gain is, with no obligation.")
+        buttons = (f'<a class="btn btn--primary" href="{c.url("contact")}">{t("Neem contact op", "Get in touch")} {icon("arrow-right", "arrow")}</a>'
+                   f'<a class="btn btn--secondary" href="mailto:{COMPANY["email"]}">{icon("mail")} {COMPANY["email"]}</a>')
     return f"""
 <section class="section" aria-labelledby="cta-title">
   <div class="container">
     <div class="cta-band" data-reveal>
-      <h2 id="cta-title">{t("Een project of een vraag?", "A project or a question?")}</h2>
-      <p>{t("Vertel me waar het vandaag knelt, in uw bedrijf of in uw IT-omgeving. Ik bekijk graag vrijblijvend waar de grootste winst zit.",
-            "Tell me where things get stuck today, in your business or in your IT environment. I'm happy to look at where the biggest gain is, with no obligation.")}</p>
+      <h2 id="cta-title">{title}</h2>
+      <p>{text}</p>
       <div class="cluster">
-        <a class="btn btn--primary" href="{c.url('contact')}">{t("Neem contact op", "Get in touch")} {icon('arrow-right', 'arrow')}</a>
-        <a class="btn btn--secondary" href="mailto:{COMPANY['email']}">{icon('mail')} {COMPANY['email']}</a>
+        {buttons}
       </div>
     </div>
   </div>
@@ -335,7 +354,7 @@ def json_ld(c: Ctx, full_title: str, description: str, page_url: str) -> str:
         trail = [(t("Start", "Home"), home)] + (c.crumbs if c.crumbs is not None else []) + [(None, page_url)]
         items = []
         for i, (name, url) in enumerate(trail, 1):
-            short = dict(nav_items(c)) | {"privacy": t("Privacyverklaring", "Privacy statement")}
+            short = dict(nav_items(c)) | {"privacy": t("Privacyverklaring", "Privacy statement"), "print": t("3D-printen", "3D printing")}
             items.append({"@type": "ListItem", "position": i, "item": url,
                           "name": name or c.crumb_name or short.get(c.key) or full_title.split(" · BP IT Consulting")[0]})
         page["breadcrumb"] = {"@type": "BreadcrumbList", "itemListElement": items}

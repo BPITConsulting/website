@@ -204,7 +204,7 @@ def page_monitoring(c: b.Ctx) -> str:
   </div>
 </section>
 {b.page_blog.latest_block(c, ("scom-4", "squaredup-5"))}
-{b.cta_band(c)}"""
+{b.cta_band(c, "monitoring")}"""
     url = c.abs_url(c.key, c.lang)
     c.ld.append(b.service_node(
         c, t("Monitoring met SCOM", "Monitoring with SCOM"), "System Center Operations Manager consultancy",

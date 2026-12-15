@@ -177,7 +177,7 @@ def page_sccm(c: b.Ctx) -> str:
   </div>
 </section>
 {b.page_blog.latest_block(c, ("squaredup-5",))}
-{b.cta_band(c)}"""
+{b.cta_band(c, "sccm")}"""
     c.ld.append(b.service_node(
         c, t("Endpointbeheer met SCCM en Intune", "Endpoint management with SCCM and Intune"), "Microsoft Configuration Manager and Intune consultancy",
         t("Uitrol van Windows, updatebeheer, softwaredistributie, Windows 11-migraties, co-management met Intune en rapportering.",
