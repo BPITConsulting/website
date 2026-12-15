@@ -841,6 +841,11 @@ def page_faq(c: Ctx) -> str:
             ("scom-versions", t("Met welke SCOM-versies werken jullie?", "Which SCOM versions do you work with?"),
              t("<p>Met alle recente versies, van SCOM 2012 tot 2025. We migreren ook bestaande omgevingen naar SCOM 2022 of 2025.</p>",
                "<p>All recent versions, from SCOM 2012 to 2025. We also migrate existing environments to SCOM 2022 or 2025.</p>")),
+            ("health-check", t("Wat kost een SCOM health check?", "What does a SCOM health check cost?"),
+             t("<p>€ 1.950 excl. btw, vaste prijs, voor één management group met tot 500 agents. Het werk gebeurt volledig op afstand. U krijgt een rapport met bevindingen en prioriteiten, en een online bespreking ervan.</p>"
+               "<p>De verbeteringen zelf zijn niet inbegrepen: die voer ik uit in regie, en het tarief geef ik mee wanneer er verbeteringen nodig zijn. Voor grotere omgevingen (meerdere management groups, gateways of meer dan 500 agents) start de prijs bij € 2.950, vast na een kort intakegesprek. Alle details staan op de <a href=\"../monitoring/#health-check\">monitoringpagina</a>.</p>",
+               "<p>€ 1,950 excl. VAT, fixed price, for one management group with up to 500 agents. The work is done fully remotely. You get a report with findings and priorities, and an online walkthrough of it.</p>"
+               "<p>The improvements themselves are not included: I carry those out on a time-and-materials basis, and give you the rate if improvements are needed. For larger environments (several management groups, gateways or more than 500 agents) the price starts at € 2,950, fixed after a short intake call. All details are on the <a href=\"../monitoring/#health-check\">monitoring page</a>.</p>")),
             ("vmware-mp", t("Hoe test ik het VMware-management pack?", "How do I try the VMware management pack?"),
              t("<p>Download de laatste release op GitHub, importeer de management packs en vraag een gratis proeflicentie van 30 dagen aan. Alle info staat op de <a href=\"../monitoring/#vmware\">monitoringpagina</a>.</p>",
                "<p>Download the latest release on GitHub, import the management packs and request a free 30-day trial licence. Everything is on the <a href=\"../monitoring/#vmware\">monitoring page</a>.</p>")),
