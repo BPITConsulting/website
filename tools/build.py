@@ -474,9 +474,9 @@ def page_home(c: Ctx) -> str:
     def track(ic, label, title, lead, items, extra, buttons, foot=""):
         lis = "".join(f"<li>{icon('check-circle')}<span>{x}</span></li>" for x in items)
         return (f'<article class="card track" data-reveal><div class="track-head"><span class="icon-tile">{icon(ic)}</span>'
-                f'<div><p class="track-for">{label}</p><h3>{title}</h3></div></div><p>{lead}</p>'
+                f'<div><p class="track-for">{label}</p><h3>{title}</h3></div>{foot}</div><p>{lead}</p>'
                 f'<ul class="checklist">{lis}</ul>{extra}<div class="track-foot">{buttons}'
-                f'{foot}</div></article>')
+                '</div></article>')
 
     odoo_track = track(
         "layers", t("Voor kmo's", "For SMEs"), t("Odoo-implementatie", "Odoo implementation"),
