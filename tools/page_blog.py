@@ -26,6 +26,7 @@ CATEGORIES = {
     "scom-4": ("SCOM", "monitoring"),
     "squaredup-5": ("SquaredUp", "monitoring"),
     "odoo-6": ("Odoo", "odoo"),
+    "zabbix-7": ("Zabbix", "monitoring"),
 }
 
 
@@ -159,7 +160,9 @@ def page_category(c) -> str:
                         "monitors, management packs and reports for System Center Operations Manager"),
               "SquaredUp": t("dashboards in SquaredUp, onder meer met updatedata uit SCCM",
                              "dashboards in SquaredUp, including update data from SCCM"),
-              "Odoo": t("Odoo, het alles-in-één ERP voor kmo's", "Odoo, the all-in-one ERP for SMEs")}
+              "Odoo": t("Odoo, het alles-in-één ERP voor kmo's", "Odoo, the all-in-one ERP for SMEs"),
+              "Zabbix": t("monitoring met Zabbix voor Linux-servers, Odoo en webapplicaties",
+                          "monitoring with Zabbix for Linux servers, Odoo and web applications")}
     return b.layout(c, t(f"{name}-artikels en tips", f"{name} articles and tips"),
                     t(f"Blogartikels van BP IT Consulting over {topics[name]}. Praktische tips uit echte projecten.",
                       f"Blog articles from BP IT Consulting about {topics[name]}. Practical tips from real projects."), body)
@@ -175,7 +178,11 @@ def page_post(c) -> str:
         c.og_image = (f"img/blog/{p['slug']}/og-{p['lang']}.png", p["title"])
     others = [x for x in POSTS if x is not orig and x["category"] in {k for k, v in CATEGORIES.items() if v[1] == related}][:3]
     others = others or [x for x in POSTS if x is not orig][:3]
-    if related == "monitoring":
+    if p["category"] == "zabbix-7":
+        aside_title = t("Hulp nodig met monitoring?", "Need help with monitoring?")
+        aside_text = t("Met SCOM voor Windows, of met Zabbix voor Linux, Odoo en webapplicaties.",
+                       "With SCOM for Windows, or with Zabbix for Linux, Odoo and web applications.")
+    elif related == "monitoring":
         aside_title = t("Hulp nodig met SCOM?", "Need help with SCOM?")
         aside_text = t("Van health check tot maatwerk management packs en SquaredUp-dashboards.",
                        "From health checks to custom management packs and SquaredUp dashboards.")

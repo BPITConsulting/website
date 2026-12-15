@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="nl-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zo bewaak ik mijn eigen apps met Zabbix · BP IT Consulting</title>
+<meta name="description" content="Voor Windows-omgevingen werk ik al meer dan 15 jaar met SCOM. Maar mijn eigen projecten draaien niet op Windows: het Garmin-trainingsoverzicht staat op…">
+<meta name="theme-color" content="#F6F5F3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141518" media="(prefers-color-scheme: dark)">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="BP IT Consulting">
+<meta property="og:title" content="Zo bewaak ik mijn eigen apps met Zabbix · BP IT Consulting">
+<meta property="og:description" content="Voor Windows-omgevingen werk ik al meer dan 15 jaar met SCOM. Maar mijn eigen projecten draaien niet op Windows: het Garmin-trainingsoverzicht staat op…">
+<meta property="og:url" content="https://www.bpitconsulting.be/blog/zabbix-7/zabbix-eigen-apps-bewaken-11/">
+<meta property="og:image" content="https://www.bpitconsulting.be/assets/img/og-nl.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="BP IT Consulting: Odoo, SCOM-monitoring, SCCM &amp; Intune en 3D-printen">
+<meta property="og:locale" content="nl_BE">
+<meta property="og:locale:alternate" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://www.bpitconsulting.be/blog/zabbix-7/zabbix-eigen-apps-bewaken-11/">
+<link rel="icon" href="../../../assets/img/favicon.png?v=6faf3733d2" type="image/png">
+<link rel="apple-touch-icon" href="../../../assets/img/apple-touch-icon.png?v=efde02ba84">
+<link rel="preload" href="../../../assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/css/tokens.css?v=ae6b39d059">
+<link rel="stylesheet" href="../../../assets/css/site.css?v=301f3df5a3">
+<script>try{var m=localStorage.getItem("bpit-theme");if(m)document.documentElement.dataset.theme=m}catch(_){}</script>
+<script src="../../../assets/js/site.js?v=57ca854d73" defer></script>
+<script async src="https://plausible.io/js/pa-h3RH0-Z1JlqJ1YJIdvRC6.js"></script>
+<script>window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};plausible.init()</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProfessionalService", "@id": "https://www.bpitconsulting.be/#org", "name": "BP IT Consulting", "url": "https://www.bpitconsulting.be/", "logo": {"@type": "ImageObject", "url": "https://www.bpitconsulting.be/assets/img/logo-original.jpg"}, "image": "https://www.bpitconsulting.be/assets/img/og-nl.png", "description": "IT-consultancy in Wevelgem: Microsoft System Center (monitoring met SCOM, endpointbeheer met SCCM en Intune), Windows-infrastructuur, Odoo-implementatie, en 3D-printen op aanvraag.", "email": "hello@bpitconsulting.be", "telephone": "+32491621266", "vatID": "BE0731635861", "address": {"@type": "PostalAddress", "streetAddress": "Menenstraat 413", "postalCode": "8560", "addressLocality": "Wevelgem", "addressRegion": "West-Vlaanderen", "addressCountry": "BE"}, "areaServed": {"@type": "Country", "name": "Belgium"}, "priceRange": "€€", "founder": {"@id": "https://www.bpitconsulting.be/#bert"}, "sameAs": ["https://www.linkedin.com/in/pinoyb/", "https://github.com/BPITConsulting"], "knowsAbout": ["Odoo", "ERP", "Peppol e-invoicing", "System Center Operations Manager (SCOM)", "Microsoft Configuration Manager (SCCM)", "Microsoft Intune", "SquaredUp", "VMware vSphere monitoring", "Windows Server", "3D printing"]}, {"@type": "WebSite", "@id": "https://www.bpitconsulting.be/#website", "url": "https://www.bpitconsulting.be/", "name": "BP IT Consulting", "inLanguage": ["nl-BE", "en"], "publisher": {"@id": "https://www.bpitconsulting.be/#org"}}, {"@type": "Person", "@id": "https://www.bpitconsulting.be/#bert", "name": "Bert Pinoy", "sameAs": ["https://www.linkedin.com/in/pinoyb/"]}, {"@type": "WebPage", "@id": "https://www.bpitconsulting.be/blog/zabbix-7/zabbix-eigen-apps-bewaken-11/#webpage", "url": "https://www.bpitconsulting.be/blog/zabbix-7/zabbix-eigen-apps-bewaken-11/", "name": "Zo bewaak ik mijn eigen apps met Zabbix · BP IT Consulting", "description": "Voor Windows-omgevingen werk ik al meer dan 15 jaar met SCOM. Maar mijn eigen projecten draaien niet op Windows: het Garmin-trainingsoverzicht staat op…", "inLanguage": "nl-BE", "isPartOf": {"@id": "https://www.bpitconsulting.be/#website"}, "publisher": {"@id": "https://www.bpitconsulting.be/#org"}, "primaryImageOfPage": "https://www.bpitconsulting.be/assets/img/og-nl.png", "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "item": "https://www.bpitconsulting.be/", "name": "Start"}, {"@type": "ListItem", "position": 2, "item": "https://www.bpitconsulting.be/blog/", "name": "Blog"}, {"@type": "ListItem", "position": 3, "item": "https://www.bpitconsulting.be/blog/zabbix-7/", "name": "Zabbix"}, {"@type": "ListItem", "position": 4, "item": "https://www.bpitconsulting.be/blog/zabbix-7/zabbix-eigen-apps-bewaken-11/", "name": "Zo bewaak ik mijn eigen apps met Zabbix"}]}}, {"@type": "BlogPosting", "@id": "https://www.bpitconsulting.be/blog/zabbix-7/zabbix-eigen-apps-bewaken-11/#post", "headline": "Zo bewaak ik mijn eigen apps met Zabbix", "description": "Voor Windows-omgevingen werk ik al meer dan 15 jaar met SCOM. Maar mijn eigen projecten draaien niet op Windows: het Garmin-trainingsoverzicht staat op…", "inLanguage": "nl-BE", "url": "https://www.bpitconsulting.be/blog/zabbix-7/zabbix-eigen-apps-bewaken-11/", "mainEntityOfPage": {"@id": "https://www.bpitconsulting.be/blog/zabbix-7/zabbix-eigen-apps-bewaken-11/#webpage"}, "image": "https://www.bpitconsulting.be/assets/img/og-nl.png", "author": {"@id": "https://www.bpitconsulting.be/#bert"}, "publisher": {"@id": "https://www.bpitconsulting.be/#org"}, "about": "Zabbix", "datePublished": "2026-12-15"}]}</script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Ga naar de inhoud</a>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="../../../" aria-label="BP IT Consulting, naar de startpagina">
+      <img class="logo logo--light" src="../../../assets/img/logo.png?v=0cbea13b97" srcset="../../../assets/img/logo@2x.png?v=12639f55d5 2x" alt="BP IT Consulting" width="72" height="72"><img class="logo logo--dark" src="../../../assets/img/logo-dark.png?v=3818010cc6" srcset="../../../assets/img/logo-dark@2x.png?v=0dacbcd407 2x" alt="BP IT Consulting" width="72" height="72">
+    </a>
+    <nav class="nav" id="site-nav" aria-label="Hoofdmenu">
+      <a class="nav-link" href="../../../monitoring/">Monitoring</a><a class="nav-link" href="../../../sccm-intune/">SCCM &amp; Intune</a><a class="nav-link" href="../../../odoo/">Odoo</a><a class="nav-link" href="../../../blog/">Blog</a><a class="nav-link" href="../../../faq/">FAQ</a><a class="nav-link" href="../../../over-ons/">Over mij</a><a class="nav-link" href="../../../contact/">Contact</a>
+      <a class="btn btn--primary nav-cta" href="../../../contact/">Neem contact op</a>
+    </nav>
+    <div class="header-actions">
+      <a class="lang-switch" href="../../../en/blog/zabbix-7/zabbix-eigen-apps-bewaken-11/" hreflang="en" lang="en"
+         aria-label="EN: Read this page in English">EN</a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false"
+        data-label-dark="Donkere modus inschakelen"
+        data-label-light="Lichte modus inschakelen"
+        aria-label="Kleurmodus wisselen">
+        <span class="theme-icon-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span><span class="theme-icon-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-14.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>
+      </button>
+      <button class="icon-btn menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-nav"
+        aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <a class="btn btn--primary btn--sm header-cta" href="../../../contact/">Neem contact op</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<article class="section post" style="padding-top: var(--spacing-12)">
+  <div class="container post-layout">
+    <div class="post-main">
+      <p class="breadcrumb"><a href="../../../blog/">Blog</a> / <a href="../../../blog/zabbix-7/">Zabbix</a></p>
+      <h1 lang="nl">Zo bewaak ik mijn eigen apps met Zabbix</h1>
+      <p class="post-byline supporting">Bert Pinoy · BP IT Consulting · <time datetime="2026-12-15">15 december 2026</time></p>
+      <div class="prose post-body" lang="nl"><p>Voor Windows-omgevingen werk ik al meer dan 15 jaar met SCOM. Maar mijn eigen projecten draaien niet op Windows: het <a href="/projecten/#garmin">Garmin-trainingsoverzicht</a> staat op een Linux-server, <a href="/projecten/#matchpuls">Matchpuls</a> heeft geen eigen server maar draait op Firebase en Azure Functions, en daarnaast bewaak ik Odoo-servers. Daarvoor gebruik ik Zabbix: open source, sterk op Linux en zonder licentiekosten. In dit artikel beschrijf ik hoe ik het opzette en wat ik onderweg leerde.</p>
+<h2>Eén Zabbix-server in de cloud</h2>
+<p>De basis is Zabbix 7.0 LTS op één cloudserver met 4 vCPU en 8 GB geheugen, met PostgreSQL als database en Apache voor de webinterface, achter HTTPS. Zabbix raadt voor een kleine installatie 8 GB aan; met minder geheugen begin je beter niet. De firewall laat alleen SSH, HTTP(S) en poort 10051 binnen. Alerts gaan via een webhook naar Microsoft 365, zodat ze als gewone mail binnenkomen. De hele opbouw, van een lege server tot bewaakte hosts, legde ik vast in een runbook: zo kan ik de omgeving opnieuw bouwen zonder te moeten nadenken.</p>
+<h2>Agents die zelf naar buiten verbinden</h2>
+<p>Op elke bewaakte server draait Zabbix agent 2 in <em>active</em> mode. De agent haalt zijn lijst met checks op bij de Zabbix-server en stuurt de resultaten zelf door, versleuteld met een preshared key. Er hoeft dus geen enkele poort open te staan op de bewaakte server. Daarnaast opent de Zabbix-server elke minuut de site, zoals een bezoeker dat zou doen. Zo zie je zowel wat er binnen de server gebeurt als wat een gebruiker ervaart.</p>
+<h2>Voorbeeld: het Garmin-trainingsoverzicht</h2>
+<p>Voor deze webapp schreef ik een eigen template. Op de server zelf hoeft daarvoor niets geïnstalleerd te worden: alles gebeurt met de ingebouwde checks van de agent en een webscenario.</p>
+<table>
+<thead><tr><th>Wat</th><th>Hoe</th><th>Probleem wanneer</th></tr></thead>
+<tbody>
+<tr><td>Site bereikbaar</td><td>Webscenario op <code>/api/health</code>, elke minuut</td><td>2 checks na elkaar mislukt</td></tr>
+<tr><td>Snelheid</td><td>Zelfde webscenario</td><td>Gemiddeld trager dan 5 s over 5 minuten</td></tr>
+<tr><td>App en nginx</td><td><code>systemd.unit.info</code> van beide services</td><td>Niet <code>active</code></td></tr>
+<tr><td>Certificaat</td><td><code>web.certificate.get</code>, elk uur</td><td>Verloopt binnen 14 dagen, of is ongeldig</td></tr>
+<tr><td>Herstart nodig</td><td>Bestaat <code>/run/reboot-required</code>?</td><td>Langer dan 24 uur</td></tr>
+</tbody>
+</table>
+<p>De app geeft daarnaast eigen tellers door, zoals mislukte oproepen naar de Garmin-API en fouten in de browser. Die leest de agent lokaal uit; van buitenaf is dat adres niet bereikbaar.</p>
+<p>Elke alert vermeldt meteen wat je moet nakijken. Vanochtend nog kreeg ik deze:</p>
+<pre>Problem: Garmin Overview: nginx is deactivating
+Severity: High
+What to do: Check with: sudo nginx -t; sudo systemctl status nginx</pre>
+<p>Een minuut later volgde de mail dat het probleem opgelost was. Zonder monitoring had ik het nooit geweten.</p>
+<p>Elke maandagochtend mailt Zabbix ook een weekrapport. De server schrijft het rapport naar een bestand, de agent leest het, en een trigger van niveau <em>Information</em> stuurt het door. Zo staan er geen mailgegevens op de webserver zelf. Een uittreksel:</p>
+<pre>VISITORS
+  Visitors (per day, like the statistics page): 83
+  Page loads: 10268
+ERRORS
+  Site errors (HTTP 5xx): 0
+  Garmin API errors: 2
+SERVER
+  Restarts for updates: 1
+  Certificate valid until: 25 Jan 2027 (42 days)</pre>
+<h2>Een app zonder eigen server: Matchpuls</h2>
+<p>Matchpuls heeft geen server waar een agent op kan draaien: de app gebruikt Firebase, en de nachtelijke taken (back-up, opkuis, herinneringen) zijn Azure Functions. Daarom schrijft elke taak na afloop een kort verslag in de database: tijdstip, gelukt of niet, en de duur. Zabbix leest die verslagen met een account dat alleen mag lezen, en meldt het als een back-up ouder is dan 26 uur of als een taak mislukt. Zo bewaak je ook serverless toepassingen.</p>
+<h2>Odoo-servers</h2>
+<p>Voor Odoo 19 en 20 schreef ik een installatiescript dat een server van begin tot einde in Zabbix zet, ook aan de kant van Zabbix zelf via de API. Het bewaakt de server, Odoo, PostgreSQL (verbindingen, locks, trage queries en de grootte van de database) en de publieke site. Problemen van niveau <em>Average</em> of hoger worden automatisch een ticket in de Odoo Helpdesk, zodat ze niet in een mailbox blijven liggen.</p>
+<h2>Wat ik onderweg leerde</h2>
+<ul>
+<li><strong>Leg bewuste keuzes vast.</strong> Zet je de ernst van een trigger op de host lager dan in de template, dan ben je die aanpassing kwijt bij een nieuwe import. Ik hou per omgeving een lijstje bij van zulke keuzes, met de reden en de datum.</li>
+<li><strong>Grafieken van zeldzame tellers: gebruik history, geen trends.</strong> Een teller die af en toe 1 is, wordt in trends over 7 dagen uitgemiddeld tot 0, en dan lijkt alles in orde.</li>
+<li><strong>Kijk naar items die <em>unsupported</em> zijn.</strong> Een trigger op zo'n item gaat nooit af. Bij systemd bijvoorbeeld moet je voor de eigenschap <code>Result</code> ook de interface <code>Service</code> opgeven.</li>
+<li><strong>Bouw vangnetten.</strong> De server herstart 's nachts zelf als dat nodig is na updates. De trigger "herstart nodig, langer dan 24 uur" gaat dus alleen af als die automatische herstart niet gebeurde.</li>
+</ul>
+<p>Werkt u met Linux-servers, Odoo of webapplicaties en wilt u weten wat er gebeurt voor uw gebruikers het merken? Bekijk <a href="../../../monitoring/">wat ik doe rond monitoring</a> of <a href="../../../contact/">neem contact op</a>.</p></div>
+    </div>
+    <aside class="post-aside">
+      <div class="card">
+        <h2 style="font-size: var(--font-size-lg)">Hulp nodig met monitoring?</h2>
+        <p>Met SCOM voor Windows, of met Zabbix voor Linux, Odoo en webapplicaties.</p>
+        <a class="btn btn--primary btn--sm" href="../../../monitoring/">Meer info <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      </div>
+    </aside>
+  </div>
+</article>
+<section class="section section--muted" aria-labelledby="more-title">
+  <div class="container stack" style="--stack-gap: var(--spacing-6)">
+    <h2 id="more-title">Meer artikels</h2>
+    <div class="post-list"><a class="post-row" href="../../../blog/scom-4/scom-2019-naar-scom-2025-migratie-10/"><span class="post-row__meta"><span class="tag">SCOM</span><span class="supporting"><time datetime="2026-12-15">15 december 2026</time></span></span><span class="post-row__text"><b lang="nl">Van SCOM 2019 naar SCOM 2025: aanpak van een side-by-side migratie</b><span lang="nl">Onlangs begeleidde ik een migratie van System Center Operations Manager 2019 naar SCOM 2025. Een in-place upgrade over twee versies heen is niet mogelijk, en de…</span></span><span class="post-row__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a><a class="post-row" href="../../../blog/scom-4/file-count-management-pack-updated-8/"><span class="post-row__meta"><span class="tag">SCOM</span><span class="tag" title="Artikel in het Engels">EN</span></span><span class="post-row__text"><b lang="en">File Count Management Pack Updated!</b><span lang="en">I’ve updated the File count management pack, check it out: Location of registry key changes (HKLM/Software/Filecount –&gt; HKLM/Software/SCOM/Filecount) Added perf rule to…</span></span><span class="post-row__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a><a class="post-row" href="../../../blog/scom-4/servers-without-perf-data-7/"><span class="post-row__meta"><span class="tag">SCOM</span><span class="tag" title="Artikel in het Engels">EN</span></span><span class="post-row__text"><b lang="en">Servers without Perf Data</b><span lang="en">Sometimes it happens that a server stops reporting performance data to SCOM. But we still get alerted when a monitor gets critical. When do you notice this problem?…</span></span><span class="post-row__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a></div>
+    <div><a class="btn btn--secondary" href="../../../blog/">Alle artikels <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand brand--footer" href="../../../" aria-label="BP IT Consulting"><img class="logo logo--light" src="../../../assets/img/logo.png?v=0cbea13b97" srcset="../../../assets/img/logo@2x.png?v=12639f55d5 2x" alt="BP IT Consulting" width="72" height="72"><img class="logo logo--dark" src="../../../assets/img/logo-dark.png?v=3818010cc6" srcset="../../../assets/img/logo-dark@2x.png?v=0dacbcd407 2x" alt="BP IT Consulting" width="72" height="72"></a>
+        <p>Consultancy met toegevoegde waarde voor uw business, zodat u zich kan focussen op wat echt belangrijk is.</p>
+      </div>
+      <div>
+        <h2>Diensten</h2>
+        <ul>
+          <li><a href="../../../monitoring/">Monitoring met SCOM</a></li>
+          <li><a href="../../../sccm-intune/">Endpointbeheer (SCCM & Intune)</a></li>
+          <li><a href="../../../vmware-scom-management-pack/">VMware-management pack</a></li>
+          <li><a href="../../../odoo/">Odoo-implementatie</a></li>
+          <li><a href="../../../odoo/#hosting">Hosting & licenties</a></li>
+          <li><a href="../../../faq/#support">Support & SLA</a></li>
+          <li><a href="../../../3d-printen/">3D-printen</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Bedrijf</h2>
+        <ul>
+          <li><a href="../../../over-ons/">Over mij</a></li>
+          <li><a href="../../../#clients">Klanten</a></li>
+          <li><a href="../../../blog/">Blog</a></li>
+          <li><a href="../../../projecten/">Eigen projecten</a></li>
+          <li><a href="../../../faq/">FAQ</a></li>
+          <li><a href="../../../contact/">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="mailto:hello@bpitconsulting.be">hello@bpitconsulting.be</a></li>
+          <li><a href="tel:+32491621266">+32 491 62 12 66</a></li>
+          <li><a href="https://www.openstreetmap.org/search?query=Menenstraat%20413%2C%208560%20Wevelgem" rel="noopener" target="_blank">Menenstraat 413<br>8560 Wevelgem</a></li>
+          <li><span class="text-secondary">BTW BE0731.635.861</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 BP IT Consulting</span>
+      <span>Deze website gebruikt geen cookies en volgt u niet. · <a href="../../../privacy/">Privacyverklaring</a></span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

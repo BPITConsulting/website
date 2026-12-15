@@ -143,6 +143,15 @@ def page_monitoring(c: b.Ctx) -> str:
       <h2 id="services-title">{t("SCOM-expertise, van opzet tot dagelijkse werking", "SCOM expertise, from set-up to daily operation")}</h2>
     </div>
     <div class="grid">{service_cards}</div>
+    <div class="zabbix-note" data-reveal>
+      <span class="icon-tile">{icon('chart')}</span>
+      <div class="stack" style="--stack-gap: var(--spacing-2)">
+        <h3>{t("Geen System Center? Ook met Zabbix", "No System Center? Zabbix works too")}</h3>
+        <p>{t("Voor Linux-servers, Odoo en webapplicaties gebruik ik Zabbix 7.0: agents die zelf naar buiten verbinden (geen open poort op uw server), een check van uw site elke minuut, en alerts per mail of als ticket in de Odoo Helpdesk.",
+              "For Linux servers, Odoo and web applications I use Zabbix 7.0: agents that connect outward themselves (no open port on your server), a check of your site every minute, and alerts by mail or as a ticket in the Odoo Helpdesk.")}</p>
+        <a class="case-link" href="{c.url('blog:zabbix-eigen-apps-bewaken-11')}">{t("Zo bewaak ik mijn eigen apps", "How I monitor my own apps")} {icon('arrow-right')}</a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -203,7 +212,7 @@ def page_monitoring(c: b.Ctx) -> str:
     <div class="rows rows--compact">{exp_rows}</div>
   </div>
 </section>
-{b.page_blog.latest_block(c, ("scom-4", "squaredup-5"))}
+{b.page_blog.latest_block(c, ("scom-4", "squaredup-5", "zabbix-7"))}
 {b.cta_band(c, "monitoring")}"""
     url = c.abs_url(c.key, c.lang)
     c.ld.append(b.service_node(
