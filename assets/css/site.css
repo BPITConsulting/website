@@ -398,6 +398,8 @@ p { text-wrap: pretty; }
   box-shadow: var(--shadow-med); max-width: 22rem;
 }
 .portrait img { inline-size: 100%; aspect-ratio: 1; object-fit: cover; border-radius: max(0px, calc(var(--radius-page) - var(--portrait-pad))); }
+.profile .portrait { inline-size: 8rem; }
+@media (min-width: 48rem) { .profile .portrait { inline-size: 9rem; } }
 .facts { display: grid; border-top: var(--border-width) solid var(--color-border); }
 .facts div { display: flex; justify-content: space-between; gap: var(--spacing-4); padding-block: var(--spacing-3); border-bottom: var(--border-width) solid var(--color-border); font-size: var(--font-size-sm); }
 .facts dt { color: var(--color-text-secondary); }
