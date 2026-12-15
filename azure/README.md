@@ -84,8 +84,8 @@ To update the code later, run `./deploy.sh` again.
 ### Live setup (December 2026)
 
 - Sender: `hello@bpit.consulting` (the mailbox; `hello@bpitconsulting.be` is an alias), recipient `hello@bpitconsulting.be`.
-- Exchange RBAC was set for both the managed identity and an app registration
-  (`bpitconsulting-contact-form`). When the `GRAPH_*` app settings exist, the function uses the app registration.
+- The function uses its **managed identity** (no `GRAPH_*` app settings, so no secret to renew).
+  An app registration was tried as a fallback while waiting and has been removed again.
 - Permissions took about 2 hours to apply after `setup-mail.ps1`; until then Graph answers 403 `ErrorAccessDenied`.
 
 ### If RBAC for Applications refuses the managed identity
