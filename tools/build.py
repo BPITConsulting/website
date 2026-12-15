@@ -124,9 +124,9 @@ class Ctx:
 
 def nav_items(c: Ctx) -> list[tuple[str, str]]:
     return [
-        ("odoo", "Odoo"),
         ("monitoring", "Monitoring"),
         ("sccm", "SCCM & Intune"),
+        ("odoo", "Odoo"),
         ("blog", "Blog"),
         ("faq", "FAQ"),
         ("about", t("Over mij", "About")),
@@ -191,10 +191,10 @@ def footer(c: Ctx) -> str:
       <div>
         <h2>{t("Diensten", "Services")}</h2>
         <ul>
-          <li><a href="{c.url('odoo')}">{t("Odoo-implementatie", "Odoo implementation")}</a></li>
           <li><a href="{c.url('monitoring')}">{t("Monitoring met SCOM", "Monitoring with SCOM")}</a></li>
           <li><a href="{c.url('sccm')}">{t("Endpointbeheer (SCCM & Intune)", "Endpoint management (SCCM & Intune)")}</a></li>
           <li><a href="{c.url('vmware')}">{t("VMware-management pack", "VMware management pack")}</a></li>
+          <li><a href="{c.url('odoo')}">{t("Odoo-implementatie", "Odoo implementation")}</a></li>
           <li><a href="{c.url('odoo', anchor='hosting')}">{t("Hosting & licenties", "Hosting & licences")}</a></li>
           <li><a href="{c.url('faq', anchor='support')}">{t("Support & SLA", "Support & SLA")}</a></li>
           <li><a href="{c.url('print')}">{t("3D-printen", "3D printing")}</a></li>
@@ -290,7 +290,7 @@ def org_node() -> dict:
         "url": SITE_URL + "/",
         "logo": {"@type": "ImageObject", "url": f"{SITE_URL}/assets/img/logo-original.jpg"},
         "image": f"{SITE_URL}/assets/img/og-nl.png",
-        "description": t("IT-consultancy in Wevelgem: Odoo-implementatie, monitoring met SCOM, endpointbeheer met SCCM en Intune, en 3D-printen op aanvraag.",
+        "description": t("IT-consultancy in Wevelgem: Microsoft System Center (monitoring met SCOM, endpointbeheer met SCCM en Intune), Windows-infrastructuur, Odoo-implementatie, en 3D-printen op aanvraag.",
                          "IT consultancy in Wevelgem, Belgium: Odoo implementation, monitoring with SCOM, endpoint management with SCCM and Intune, and 3D printing on demand."),
         "email": COMPANY["email"],
         "telephone": COMPANY["phone_raw"],
@@ -531,12 +531,13 @@ def page_home(c: Ctx) -> str:
         f'<a class="btn btn--primary btn--sm" href="{c.url("odoo")}">{t("Odoo voor uw bedrijf", "Odoo for your business")} {icon("arrow-right", "arrow")}</a>',
         f'<img class="track-badge" src="{c.asset("img/odoo-learning-partner.svg")}" alt="{t("Officiële Odoo Learning Partner", "Official Odoo Learning Partner")}" width="128" height="64">')
     sc_track = track(
-        "server", t("Voor IT-teams", "For IT teams"), t("System Center-expertise", "System Center expertise"),
-        t("Meer dan 15 jaar ervaring met SCOM en SCCM, bij retailers, overheid en andere organisaties. Volledig op afstand.",
-          "More than 15 years of experience with SCOM and SCCM, at retailers, government and other organisations. Fully remote."),
+        "server", t("Voor IT-teams", "For IT teams"), t("Microsoft System Center", "Microsoft System Center"),
+        t("Meer dan 15 jaar ervaring met SCOM, SCCM en de Windows-infrastructuur eronder, bij retailers, overheid en andere organisaties. Volledig op afstand.",
+          "More than 15 years of experience with SCOM, SCCM and the Windows infrastructure underneath, at retailers, government and other organisations. Fully remote."),
         [t("SCOM-implementatie en migratie naar 2022 en 2025", "SCOM implementation and migration to 2022 and 2025"),
          t("Maatwerk management packs en SquaredUp-dashboards", "Custom management packs and SquaredUp dashboards"),
-         t("Endpointbeheer met SCCM en Intune", "Endpoint management with SCCM and Intune"),
+         t("Endpointbeheer met SCCM en Intune: Windows, updates en software", "Endpoint management with SCCM and Intune: Windows, updates and software"),
+         t("Windows Server, Active Directory, PKI en PowerShell-automatisatie", "Windows Server, Active Directory, PKI and PowerShell automation"),
          f'<a href="{c.url("vmware")}">' + t("Eigen VMware vSphere-management pack voor SCOM", "In-house VMware vSphere management pack for SCOM") + "</a>"],
         f'<p class="track-price">{t("SCOM health check", "SCOM health check")} <b>{page_monitoring.eur(1950)}</b> {t("vaste prijs, excl. btw", "fixed price, excl. VAT")}</p>',
         f'<a class="btn btn--primary btn--sm" href="{c.url("monitoring")}">{t("Monitoring met SCOM", "Monitoring with SCOM")} {icon("arrow-right", "arrow")}</a>'
@@ -561,17 +562,18 @@ def page_home(c: Ctx) -> str:
     boards = f"""
     <div class="boards" aria-hidden="true">
       <div class="board"><div class="board-inner">
+        <div class="board-head"><strong>{t("Microsoft-omgeving", "Microsoft environment")}</strong><span class="tag">{t("IT-team", "IT team")}</span></div>
+        <div class="board-rows">
+          <div class="board-row"><span class="app-icon">{icon('server')}</span><span><b>{t("Windows-servers", "Windows servers")}</b><small>{t("SCOM · 412 agents", "SCOM · 412 agents")}</small></span><span class="status status--live">{t("Gezond", "Healthy")}</span></div>
+          <div class="board-row"><span class="app-icon">{icon('monitor')}</span><span><b>{t("Software-updates", "Software updates")}</b><small>{t("SCCM · 1.850 toestellen", "SCCM · 1,850 devices")}</small></span><span class="status status--live">{t("Uitgerold", "Deployed")}</span></div>
+          <div class="board-row"><span class="app-icon">{icon('cloud')}</span><span><b>VMware vSphere</b><small>3 vCenters</small></span><span class="status status--progress">{t("1 waarschuwing", "1 warning")}</span></div>
+        </div>
+      </div></div>
+      <div class="board board--offset"><div class="board-inner">
         <div class="board-head"><strong>{t("Odoo-omgeving", "Odoo workspace")}</strong><span class="tag">{t("Kmo", "SME")}</span></div>
         <div class="board-rows">
           <div class="board-row"><span class="app-icon">{icon('contact')}</span><span><b>{t("Verkoop &amp; CRM", "Sales &amp; CRM")}</b><small>{t("Van lead tot factuur", "From lead to invoice")}</small></span><span class="status status--live">Live</span></div>
           <div class="board-row"><span class="app-icon">{icon('receipt')}</span><span><b>{t("Boekhouding &amp; Peppol", "Accounting &amp; Peppol")}</b><small>{t("E-facturen automatisch", "E-invoices on autopilot")}</small></span><span class="status status--live">Live</span></div>
-        </div>
-      </div></div>
-      <div class="board board--offset"><div class="board-inner">
-        <div class="board-head"><strong>{t("SCOM-monitoring", "SCOM monitoring")}</strong><span class="tag">{t("IT-team", "IT team")}</span></div>
-        <div class="board-rows">
-          <div class="board-row"><span class="app-icon">{icon('server')}</span><span><b>{t("Windows-servers", "Windows servers")}</b><small>412 agents</small></span><span class="status status--live">{t("Gezond", "Healthy")}</span></div>
-          <div class="board-row"><span class="app-icon">{icon('cloud')}</span><span><b>VMware vSphere</b><small>3 vCenters</small></span><span class="status status--progress">{t("1 waarschuwing", "1 warning")}</span></div>
         </div>
       </div></div>
     </div>"""
@@ -580,17 +582,17 @@ def page_home(c: Ctx) -> str:
 <section class="hero">
   <div class="container split">
     <div class="hero-copy">
-      <span class="eyebrow">{t("IT-consultant in Wevelgem", "IT consultant in Wevelgem, Belgium")}</span>
-      <h1 class="display">{t("Software en systemen <em>die gewoon werken.</em>", "Software and systems <em>that simply work.</em>")}</h1>
-      <p class="lead">{t("Ik ben Bert Pinoy. Ik help kmo's vooruit met Odoo, en IT-teams met System Center: monitoring met SCOM en endpointbeheer met SCCM en Intune.",
-                         "I'm Bert Pinoy. I help SMEs move forward with Odoo, and IT teams with System Center: monitoring with SCOM and endpoint management with SCCM and Intune.")}</p>
+      <span class="eyebrow">{t("Microsoft- en Odoo-consultant in Wevelgem", "Microsoft and Odoo consultant in Belgium")}</span>
+      <h1 class="display">{t("Microsoft-infrastructuur <em>die gewoon werkt.</em>", "Microsoft infrastructure <em>that simply works.</em>")}</h1>
+      <p class="lead">{t("Ik ben Bert Pinoy. Al meer dan 15 jaar help ik IT-teams met Microsoft System Center: monitoring met SCOM, endpointbeheer met SCCM en Intune, en de Windows-infrastructuur eronder. En voor kmo's ben ik officiële Odoo learning partner.",
+                         "I'm Bert Pinoy. For more than 15 years I've been helping IT teams with Microsoft System Center: monitoring with SCOM, endpoint management with SCCM and Intune, and the Windows infrastructure underneath. And for SMEs, I'm an official Odoo learning partner.")}</p>
       <div class="cluster">
-        <a class="btn btn--primary" href="#services">{t("Bekijk wat ik doe", "See what I do")} {icon('arrow-right', 'arrow')}</a>
-        <a class="btn btn--secondary" href="{c.url('contact')}">{t("Neem contact op", "Get in touch")}</a>
+        <a class="btn btn--primary" href="#services">{t("Microsoft-diensten", "Microsoft services")} {icon('arrow-right', 'arrow')}</a>
+        <a class="btn btn--secondary" href="{c.url('odoo')}">{t("Odoo voor kmo's", "Odoo for SMEs")}</a>
       </div>
       <div class="hero-meta">
-        <span>{icon('check-circle')} {t("Officiële Odoo learning partner", "Official Odoo learning partner")}</span>
         <span>{icon('check-circle')} {t("15+ jaar System Center", "15+ years of System Center")}</span>
+        <span>{icon('check-circle')} {t("Officiële Odoo learning partner", "Official Odoo learning partner")}</span>
         <span>{icon('check-circle')} {t("Op afstand of ter plaatse", "Remote or on site")}</span>
       </div>
     </div>
@@ -604,7 +606,7 @@ def page_home(c: Ctx) -> str:
       <span class="eyebrow">{t("Diensten", "Services")}</span>
       <h2 id="services-title">{t("Twee specialisaties, één aanspreekpunt", "Two specialisms, one point of contact")}</h2>
     </div>
-    <div class="tracks">{odoo_track}{sc_track}</div>
+    <div class="tracks">{sc_track}{odoo_track}</div>
     <div class="others">{others_html}</div>
   </div>
 </section>
@@ -626,21 +628,21 @@ def page_home(c: Ctx) -> str:
       <h2 id="clients-title">{t("Zij gingen u reeds voor", "They went before you")}</h2>
     </div>
     <div class="stack" style="--stack-gap: var(--spacing-5)">
-      <h3>{t("Odoo-klanten", "Odoo clients")}</h3>
-      {clients_grid(c)}
-    </div>
-    <div class="stack" style="--stack-gap: var(--spacing-5)">
       <h3>{t("System Center-opdrachten", "System Center assignments")}</h3>
       <div class="rows rows--compact">{exp_rows}</div>
+    </div>
+    <div class="stack" style="--stack-gap: var(--spacing-5)">
+      <h3>{t("Odoo-klanten", "Odoo clients")}</h3>
+      {clients_grid(c)}
     </div>
   </div>
 </section>
 {page_blog.latest_block(c, tuple(page_blog.CATEGORIES))}
 {page_projects.home_block(c)}
 {cta_band(c)}"""
-    return layout(c, t("BP IT Consulting · Odoo-partner en IT-consultant in Wevelgem", "BP IT Consulting · Odoo partner and IT consultant, Belgium"),
-                  t("Odoo-partner en IT-consultant in Wevelgem: Odoo-implementatie met Peppol e-facturatie, monitoring met SCOM en endpointbeheer met SCCM en Intune.",
-                    "Odoo partner and IT consultant in Belgium: Odoo implementation with Peppol e-invoicing, monitoring with SCOM and endpoint management with SCCM and Intune."),
+    return layout(c, t("BP IT Consulting · SCOM-, SCCM- en Odoo-consultant in Wevelgem", "BP IT Consulting · SCOM, SCCM and Odoo consultant, Belgium"),
+                  t("SCOM-, SCCM- en Intune-consultant met 15+ jaar ervaring in Microsoft-infrastructuur, in Wevelgem. Ook officiële Odoo learning partner voor kmo's.",
+                    "SCOM, SCCM and Intune consultant with 15+ years of experience in Microsoft infrastructure, in Belgium. Also an official Odoo learning partner for SMEs."),
                   body)
 
 
