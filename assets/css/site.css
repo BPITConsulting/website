@@ -647,3 +647,20 @@ input[type="file"].input::file-selector-button { margin-right: var(--spacing-3);
 /* A form row whose second field is hidden (e.g. VAT number for private customers) uses the full width */
 .form-row:has(> .field[hidden]) { grid-template-columns: 1fr; }
 .field[hidden] { display: none; }
+
+/* ---- Cases ------------------------------------------------------------ */
+.cases { display: grid; gap: var(--spacing-6); grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
+.case { gap: var(--spacing-4); }
+.case-head { display: flex; align-items: center; gap: var(--spacing-3); }
+.case-head .icon-tile { margin-bottom: 0; }
+.case-sector { font-size: var(--font-size-sm); font-weight: var(--font-weight-semibold); color: var(--color-text-accent); }
+.case h3 { font-size: var(--font-size-lg); }
+.case-body { display: grid; gap: var(--spacing-4); margin: 0; }
+.case-body dt { font-size: var(--font-size-xs, 0.75rem); font-weight: var(--font-weight-semibold); text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-text-secondary); margin-bottom: var(--spacing-1); }
+.case-body dd { margin: 0; color: var(--color-text-secondary); }
+.case-tech { display: flex; flex-wrap: wrap; gap: var(--spacing-1-5); }
+.case-result { padding-top: var(--spacing-4); border-top: var(--border-width) solid var(--color-border); }
+.case-result dd { color: var(--color-text-primary); }
+.case-link { margin-top: auto; display: inline-flex; align-items: center; gap: var(--spacing-1); color: var(--color-text-accent); font-weight: var(--font-weight-semibold); text-decoration: none; }
+.case-link svg { inline-size: 1em; block-size: 1em; }
+.case-link:hover { text-decoration: underline; }

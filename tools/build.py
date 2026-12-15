@@ -637,6 +637,7 @@ def page_home(c: Ctx) -> str:
     </div>
   </div>
 </section>
+{page_cases.home_block(c)}
 {page_blog.latest_block(c, tuple(page_blog.CATEGORIES))}
 {page_projects.home_block(c)}
 {cta_band(c)}"""
@@ -1256,8 +1257,9 @@ import page_sccm  # noqa: E402
 import page_privacy  # noqa: E402
 import page_vmware  # noqa: E402
 import page_projects  # noqa: E402
+import page_cases  # noqa: E402
 
-page_monitoring.b = page_sccm.b = page_privacy.b = page_blog.b = page_vmware.b = page_projects.b = sys.modules[__name__]
+page_monitoring.b = page_sccm.b = page_privacy.b = page_blog.b = page_vmware.b = page_projects.b = page_cases.b = sys.modules[__name__]
 BLOG_RENDERERS = page_blog.register(PAGES)
 
 RENDERERS = {
