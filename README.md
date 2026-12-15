@@ -3,7 +3,7 @@
 The BP IT Consulting website: a fast, static, bilingual (NL/EN) site hosted on GitHub Pages.
 
 - **No framework, no runtime dependencies.** Plain HTML, CSS and a small JS file.
-- **No cookies, no trackers, no third-party requests.** The Figtree font is self-hosted.
+- **No cookies, no trackers.** The Figtree font is self-hosted. The only third-party request is the cookieless Plausible Analytics script (anonymous visitor statistics, EU-hosted).
 - **Light and dark mode**, following the visitor's system setting, with a toggle.
 - **Design system:** modelled on the principles of [Astryx](https://astryx.atmeta.com/docs/principles):
   semantic tokens instead of raw values, `light-dark()` colour pairs, a 4px spacing grid,

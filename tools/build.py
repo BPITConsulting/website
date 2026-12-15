@@ -223,7 +223,7 @@ def footer(c: Ctx) -> str:
     </div>
     <div class="footer-bottom">
       <span>© {YEAR} BP IT Consulting</span>
-      <span>{t("Deze website gebruikt geen cookies en geen trackers.", "This website uses no cookies and no trackers.")} · <a href="{c.url('privacy')}">{t("Privacyverklaring", "Privacy statement")}</a></span>
+      <span>{t("Deze website gebruikt geen cookies en volgt u niet.", "This website uses no cookies and does not track you.")} · <a href="{c.url('privacy')}">{t("Privacyverklaring", "Privacy statement")}</a></span>
     </div>
   </div>
 </footer>"""
@@ -414,6 +414,8 @@ def layout(c: Ctx, title: str, description: str, body: str) -> str:
 <link rel="stylesheet" href="{c.asset('css/site.css')}">
 <script>try{{var m=localStorage.getItem("bpit-theme");if(m)document.documentElement.dataset.theme=m}}catch(_){{}}</script>
 <script src="{c.asset('js/site.js')}" defer></script>
+<script async src="https://plausible.io/js/pa-h3RH0-Z1JlqJ1YJIdvRC6.js"></script>
+<script>window.plausible=window.plausible||function(){{(plausible.q=plausible.q||[]).push(arguments)}},plausible.init=plausible.init||function(i){{plausible.o=i||{{}}}};plausible.init()</script>
 {json_ld(c, full_title, description, page_url) if page_url else '<meta name="robots" content="noindex">'}
 </head>
 <body>

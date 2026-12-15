@@ -11,7 +11,7 @@ UPDATED = ("15 december 2026", "15 December 2026")
 def page_privacy(c: b.Ctx) -> str:
     t, C = b.t, b.COMPANY
     summary = [
-        t("Geen cookies, geen trackers, geen advertenties of statistiekdiensten.", "No cookies, no trackers, no advertising or analytics services."),
+        t("Geen cookies, geen advertenties en niets dat u van site tot site volgt. Bezoekersstatistieken zijn anoniem.", "No cookies, no advertising and nothing that follows you from site to site. Visitor statistics are anonymous."),
         t("Wat u in een formulier invult, gebruik ik alleen om u te antwoorden en uw aanvraag op te volgen.", "What you fill in on a form is used only to reply to you and follow up your request."),
         t("Ik verkoop of deel uw gegevens niet voor marketing.", "I do not sell or share your data for marketing."),
         t("U kan uw gegevens altijd inkijken, laten verbeteren of laten wissen.", "You can always see, correct or delete your data."),
@@ -24,7 +24,8 @@ def page_privacy(c: b.Ctx) -> str:
 
 <h2 id="bezoek">Als u de website bezoekt</h2>
 <ul>
-  <li><strong>Geen cookies of trackers.</strong> Ik gebruik geen analytics, geen advertentienetwerken en geen sociale-mediaknoppen die u volgen. Lettertypes en scripts komen van de website zelf, niet van externe diensten.</li>
+  <li><strong>Geen cookies.</strong> Ik gebruik geen advertentienetwerken en geen sociale-mediaknoppen die u volgen. Lettertypes komen van de website zelf, niet van externe diensten.</li>
+  <li><strong>Anonieme bezoekersstatistieken.</strong> Om te zien welke pagina's gelezen worden, gebruik ik <a href="https://plausible.io/data-policy" target="_blank" rel="noopener">Plausible Analytics</a> (Plausible Insights OÜ, Estland). Plausible plaatst geen cookies en bewaart geen IP-adressen of andere persoonsgegevens: het telt alleen geanonimiseerde bezoeken, zoals de bezochte pagina, de verwijzende website, het land en het type toestel. De gegevens staan op servers in de Europese Unie. Omdat u niet herkenbaar bent, vraag ik daarvoor geen toestemming.</li>
   <li><strong>Voorkeur voor licht of donker.</strong> Kiest u een kleurmodus, dan onthoudt uw browser die keuze lokaal (localStorage). Die keuze wordt niet naar mij verstuurd.</li>
   <li><strong>Hosting.</strong> De website staat op GitHub Pages (GitHub, Inc., Verenigde Staten). GitHub registreert het IP-adres van bezoekers voor de beveiliging van de dienst. Zie de <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">privacyverklaring van GitHub</a>.</li>
 </ul>
@@ -71,7 +72,8 @@ def page_privacy(c: b.Ctx) -> str:
 
 <h2 id="visit">When you visit the website</h2>
 <ul>
-  <li><strong>No cookies or trackers.</strong> I use no analytics, no advertising networks and no social media buttons that follow you. Fonts and scripts come from the website itself, not from external services.</li>
+  <li><strong>No cookies.</strong> I use no advertising networks and no social media buttons that follow you. Fonts come from the website itself, not from external services.</li>
+  <li><strong>Anonymous visitor statistics.</strong> To see which pages are read, I use <a href="https://plausible.io/data-policy" target="_blank" rel="noopener">Plausible Analytics</a> (Plausible Insights OÜ, Estonia). Plausible sets no cookies and stores no IP addresses or other personal data: it only counts anonymised visits, such as the page visited, the referring website, the country and the type of device. The data is stored on servers in the European Union. Because you cannot be identified, I do not ask for consent for this.</li>
   <li><strong>Light or dark preference.</strong> If you choose a colour mode, your browser remembers it locally (localStorage). That choice is not sent to me.</li>
   <li><strong>Hosting.</strong> The website runs on GitHub Pages (GitHub, Inc., United States). GitHub logs visitors' IP addresses to keep the service secure. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub's privacy statement</a>.</li>
 </ul>
@@ -126,6 +128,6 @@ def page_privacy(c: b.Ctx) -> str:
   </div>
 </section>"""
     return b.layout(c, t("Privacyverklaring", "Privacy statement"),
-                    t("Hoe BP IT Consulting omgaat met persoonsgegevens: geen cookies of trackers, en formuliergegevens alleen om u te antwoorden.",
-                      "How BP IT Consulting handles personal data: no cookies or trackers, form data only used to reply to you, and your rights under the GDPR."),
+                    t("Hoe BP IT Consulting omgaat met persoonsgegevens: geen cookies, anonieme statistieken, en formuliergegevens alleen om u te antwoorden.",
+                      "How BP IT Consulting handles personal data: no cookies, anonymous statistics, form data only used to reply to you, and your rights under the GDPR."),
                     body)
