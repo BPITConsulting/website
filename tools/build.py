@@ -63,6 +63,7 @@ PAGES = {
     "monitoring": ("monitoring/", "en/monitoring/"),
     "sccm": ("sccm-intune/", "en/sccm-intune/"),
     "vmware": ("vmware-scom-management-pack/", "en/vmware-scom-management-pack/"),
+    "projects": ("projecten/", "en/projects/"),
     "print": ("3d-printen/", "en/3d-printing/"),
     "faq": ("faq/", "en/faq/"),
     "about": ("over-ons/", "en/about/"),
@@ -206,6 +207,7 @@ def footer(c: Ctx) -> str:
           <li><a href="{c.url('about')}">{t("Over mij", "About")}</a></li>
           <li><a href="{c.url('home', anchor='clients')}">{t("Klanten", "Clients")}</a></li>
           <li><a href="{c.url('blog')}">Blog</a></li>
+          <li><a href="{c.url('projects')}">{t("Eigen projecten", "Side projects")}</a></li>
           <li><a href="{c.url('faq')}">FAQ</a></li>
           <li><a href="{c.url('contact')}">Contact</a></li>
         </ul>
@@ -1223,8 +1225,9 @@ import page_monitoring  # noqa: E402
 import page_sccm  # noqa: E402
 import page_privacy  # noqa: E402
 import page_vmware  # noqa: E402
+import page_projects  # noqa: E402
 
-page_monitoring.b = page_sccm.b = page_privacy.b = page_blog.b = page_vmware.b = sys.modules[__name__]
+page_monitoring.b = page_sccm.b = page_privacy.b = page_blog.b = page_vmware.b = page_projects.b = sys.modules[__name__]
 BLOG_RENDERERS = page_blog.register(PAGES)
 
 RENDERERS = {
@@ -1233,6 +1236,7 @@ RENDERERS = {
     "monitoring": page_monitoring.page_monitoring,
     "sccm": page_sccm.page_sccm,
     "vmware": page_vmware.page_vmware,
+    "projects": page_projects.page_projects,
     "print": page_print,
     "faq": page_faq,
     "about": page_about,
