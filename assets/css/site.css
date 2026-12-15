@@ -590,3 +590,4 @@ input[type="file"].input::file-selector-button { margin-right: var(--spacing-3);
 .vmware-teaser .icon-tile { margin: 0; }
 .vmware-teaser h2 { font-size: var(--font-size-xl); }
 @media (min-width: 48rem) { .vmware-teaser { grid-template-columns: auto 1fr auto; gap: var(--spacing-8); } }
+.track-badge { margin-left: auto; block-size: 4rem; inline-size: auto; }

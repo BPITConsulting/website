@@ -476,7 +476,7 @@ def page_home(c: Ctx) -> str:
         return (f'<article class="card track" data-reveal><div class="track-head"><span class="icon-tile">{icon(ic)}</span>'
                 f'<div><p class="track-for">{label}</p><h3>{title}</h3></div></div><p>{lead}</p>'
                 f'<ul class="checklist">{lis}</ul>{extra}<div class="track-foot">{buttons}'
-                f'{f"<span class=supporting>{foot}</span>" if foot else ""}</div></article>')
+                f'{foot}</div></article>')
 
     odoo_track = track(
         "layers", t("Voor kmo's", "For SMEs"), t("Odoo-implementatie", "Odoo implementation"),
@@ -488,7 +488,7 @@ def page_home(c: Ctx) -> str:
          t("Opleiding en support met duidelijke SLA", "Training and support with a clear SLA")],
         "",
         f'<a class="btn btn--primary btn--sm" href="{c.url("odoo")}">{t("Odoo voor uw bedrijf", "Odoo for your business")} {icon("arrow-right", "arrow")}</a>',
-        t("Officiële Odoo learning partner", "Official Odoo learning partner"))
+        f'<img class="track-badge" src="{c.asset("img/odoo-learning-partner.svg")}" alt="{t("Officiële Odoo Learning Partner", "Official Odoo Learning Partner")}" width="128" height="64">')
     sc_track = track(
         "server", t("Voor IT-teams", "For IT teams"), t("System Center-expertise", "System Center expertise"),
         t("Meer dan 15 jaar ervaring met SCOM en SCCM, bij retailers, overheid en andere organisaties. Volledig op afstand.",
