@@ -55,8 +55,8 @@ def page_projects(c) -> str:
     <div class="project-copy stack" data-reveal>
       <span class="eyebrow">{t("Sport · gratis web-app", "Sport · free web app")}</span>
       <h2 id="garmin-title">{t("Trainingsoverzicht voor Garmin Connect", "Training overview for Garmin Connect")}</h2>
-      <p>{t("Als triatleet met een zwak voor cijfers bouwde ik mijn eigen trainingsapp, op de persoonlijke API van Garmin Connect en met hulp van Claude Code. Iedereen met een Garmin-account kan ze gratis gebruiken.",
-            "As a triathlete with a soft spot for numbers, I built my own training app on the Garmin Connect personal API, with help from Claude Code. Anyone with a Garmin account can use it for free.")}</p>
+      <p>{t("Als triatleet met een zwak voor cijfers bouwde ik mijn eigen trainingsapp op de persoonlijke API van Garmin Connect, met een AI-agent als programmeerpartner. Iedereen met een Garmin-account kan ze gratis gebruiken.",
+            "As a triathlete with a soft spot for numbers, I built my own training app on the Garmin Connect personal API, with an AI agent as my coding partner. Anyone with a Garmin account can use it for free.")}</p>
       {checklist([
           t("Elke ochtend een hint of je klaar bent voor een zware training, uit HRV, slaap, Body Battery en belasting",
             "Every morning a hint whether you're ready for a hard session, from HRV, sleep, Body Battery and load"),
