@@ -85,6 +85,8 @@
 </tbody>
 </table>
 <p>De app geeft daarnaast eigen tellers door, zoals mislukte oproepen naar de Garmin-API en fouten in de browser. Die leest de agent lokaal uit; van buitenaf is dat adres niet bereikbaar.</p>
+</p><figure class="post-figure"><a href="../../../../assets/img/blog/zabbix-eigen-apps-bewaken-11/web.webp?v=6899e8046c" target="_blank" rel="noopener"><img src="../../../../assets/img/blog/zabbix-eigen-apps-bewaken-11/web.webp?v=6899e8046c" alt="Zabbix-dashboard van de webapp: statustegels, responstijd van de site, nieuwe accounts, bezoekers en mislukte checks (waarden op de assen weggelaten)" width="2000" height="499" loading="lazy"></a></figure><p>
+<figure class="post-figure"><a href="../../../../assets/img/blog/zabbix-eigen-apps-bewaken-11/api.webp?v=a3fe53999d" target="_blank" rel="noopener"><img src="../../../../assets/img/blog/zabbix-eigen-apps-bewaken-11/api.webp?v=a3fe53999d" alt="Zabbix-dashboard van de oproepen naar de Garmin-API: aantal oproepen, fouten en responstijd per uur en per dag (waarden op de assen weggelaten)" width="2000" height="414" loading="lazy"></a></figure>
 <p>Elke alert vermeldt meteen wat je moet nakijken. Vanochtend nog kreeg ik deze:</p>
 <pre>Problem: Garmin Overview: nginx is deactivating
 Severity: High
@@ -100,6 +102,8 @@ ERRORS
 SERVER
   Restarts for updates: 1
   Certificate valid until: 25 Jan 2027 (42 days)</pre>
+<p>En natuurlijk de server zelf: processor, geheugen, schijf en netwerk.</p>
+</p><figure class="post-figure"><a href="../../../../assets/img/blog/zabbix-eigen-apps-bewaken-11/server.webp?v=7ba09483cd" target="_blank" rel="noopener"><img src="../../../../assets/img/blog/zabbix-eigen-apps-bewaken-11/server.webp?v=7ba09483cd" alt="Zabbix-dashboard van de server: meters voor processor, geheugen en schijf, en grafieken van belasting, schijfgebruik en netwerkverkeer (waarden op de assen weggelaten)" width="2000" height="712" loading="lazy"></a></figure><p>
 <h2>Een app zonder eigen server: Matchpuls</h2>
 <p>Matchpuls heeft geen server waar een agent op kan draaien: de app gebruikt Firebase, en de nachtelijke taken (back-up, opkuis, herinneringen) zijn Azure Functions. Daarom schrijft elke taak na afloop een kort verslag in de database: tijdstip, gelukt of niet, en de duur. Zabbix leest die verslagen met een account dat alleen mag lezen, en meldt het als een back-up ouder is dan 26 uur of als een taak mislukt. Zo bewaak je ook serverless toepassingen.</p>
 <h2>Odoo-servers</h2>
