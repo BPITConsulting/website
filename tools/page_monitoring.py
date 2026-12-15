@@ -114,9 +114,9 @@ def page_monitoring(c: b.Ctx) -> str:
     )
 
     experience = [
-        (t("Vakbond", "Trade union"), t("Sinds 2019", "Since 2019"),
-         t("Beheer en uitbreiding van de SCOM-omgeving, maatwerk management packs, SquaredUp-dashboards voor meerdere IT-teams, migratie van SCOM 2019 naar 2022 en integratie met TOPdesk.",
-           "Managing and expanding the SCOM environment, custom management packs, SquaredUp dashboards for several IT teams, migration from SCOM 2019 to 2022 and integration with TOPdesk.")),
+        (t("Diverse klanten", "Various clients"), t("Sinds 2019", "Since 2019"),
+         t("Migraties van SCOM 2019 naar 2022 en 2025, beheer en uitbreiding van SCOM-omgevingen, maatwerk management packs, SquaredUp-dashboards voor meerdere IT-teams en integratie met TOPdesk.",
+           "Migrations from SCOM 2019 to 2022 and 2025, managing and expanding SCOM environments, custom management packs, SquaredUp dashboards for several IT teams and integration with TOPdesk.")),
         (t("Internationale retailgroep", "International retail group"), t("Sinds 2021", "Since 2021"),
          t("Opvolging en optimalisatie van de SCOM-omgeving, betere alerting, SquaredUp-dashboards per doelgroep en voorbereiding van de migratie naar SCOM 2022.",
            "Follow-up and optimisation of the SCOM environment, better alerting, SquaredUp dashboards per audience and preparing the migration to SCOM 2022.")),
@@ -208,8 +208,8 @@ def page_monitoring(c: b.Ctx) -> str:
         <p>{t("SCOM 2019 krijgt geen nieuwe functies meer. Ik breng uw omgeving naar een nieuwe versie, en ruim meteen op wat niet meer nodig is.",
               "SCOM 2019 no longer gets new features. I move your environment to a newer version, and clean up what is no longer needed along the way.")}</p>
         <ul class="checklist">{migration}</ul>
-        <p class="supporting">{t("Ervaring: migraties van SCOM 2019 naar 2022 bij verschillende klanten.",
-                                  "Experience: migrations from SCOM 2019 to 2022 for several clients.")}</p>
+        <p class="supporting">{t("Ervaring: migraties van SCOM 2019 naar 2022 en 2025 bij verschillende klanten.",
+                                  "Experience: migrations from SCOM 2019 to 2022 and 2025 for several clients.")}</p>
       </article>
     </div>
     <div><a class="btn btn--primary" href="{c.url('contact')}">{t("Vraag een voorstel aan", "Ask for a proposal")} {icon('arrow-right', 'arrow')}</a></div>
