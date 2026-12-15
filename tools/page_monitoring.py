@@ -121,6 +121,21 @@ def page_monitoring(c: b.Ctx) -> str:
   </div>
 </section>
 
+<section class="section" aria-labelledby="vmware">
+  <div class="container">
+    <a class="card card--link vmware-teaser" href="{c.url('vmware')}" data-reveal>
+      <span class="icon-tile">{icon('box')}</span>
+      <span class="stack" style="--stack-gap: var(--spacing-2)">
+        <span class="eyebrow">{t("Eigen product", "In-house product")}</span>
+        <h2 id="vmware">BP IT VMware vSphere Management Pack</h2>
+        <span class="text-secondary">{t("Uw volledige vSphere-omgeving in SCOM: inventaris, 47 monitors, vCenter-alarmen en prestatiedata, zonder agents op ESXi. Vanaf € 1.200 per vCenter per jaar, met een gratis proefperiode van 30 dagen.",
+                                        "Your entire vSphere environment in SCOM: inventory, 47 monitors, vCenter alarms and performance data, with no agents on ESXi. From € 1,200 per vCenter per year, with a free 30-day trial.")}</span>
+      </span>
+      <span class="more">{t("Bekijk het management pack", "View the management pack")} {icon('arrow-right')}</span>
+    </a>
+  </div>
+</section>
+
 <section class="section section--muted" aria-labelledby="services-title">
   <div class="container">
     <div class="section-head">
@@ -176,22 +191,7 @@ def page_monitoring(c: b.Ctx) -> str:
   </div>
 </section>
 
-<section class="section section--muted" aria-labelledby="vmware">
-  <div class="container">
-    <a class="card card--link vmware-teaser" href="{c.url('vmware')}" data-reveal>
-      <span class="icon-tile">{icon('box')}</span>
-      <span class="stack" style="--stack-gap: var(--spacing-2)">
-        <span class="eyebrow">{t("Eigen product", "In-house product")}</span>
-        <h2 id="vmware">BP IT VMware vSphere Management Pack</h2>
-        <span class="text-secondary">{t("Uw volledige vSphere-omgeving in SCOM: inventaris, 47 monitors, vCenter-alarmen en prestatiedata, zonder agents op ESXi. Vanaf € 1.200 per vCenter per jaar, met een gratis proefperiode van 30 dagen.",
-                                        "Your entire vSphere environment in SCOM: inventory, 47 monitors, vCenter alarms and performance data, with no agents on ESXi. From € 1,200 per vCenter per year, with a free 30-day trial.")}</span>
-      </span>
-      <span class="more">{t("Bekijk het management pack", "View the management pack")} {icon('arrow-right')}</span>
-    </a>
-  </div>
-</section>
-
-<section class="section" aria-labelledby="experience-title">
+<section class="section section--muted" aria-labelledby="experience-title">
   <div class="container split">
     <div class="stack">
       <span class="eyebrow">{t("Ervaring", "Experience")}</span>
