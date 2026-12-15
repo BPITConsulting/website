@@ -178,7 +178,11 @@ def page_sccm(c: b.Ctx) -> str:
 </section>
 {b.page_blog.latest_block(c, ("squaredup-5",))}
 {b.cta_band(c)}"""
-    return b.layout(c, t("Endpointbeheer met SCCM en Intune", "Endpoint management with SCCM and Intune"),
-                    t("Microsoft Configuration Manager (SCCM) en Intune: uitrol van Windows, updatebeheer, softwaredistributie, Windows 11-migraties en rapportering. Plus PKI, Windows Server en DPM.",
-                      "Microsoft Configuration Manager (SCCM) and Intune: Windows deployment, update management, software deployment, Windows 11 migrations and reporting. Plus PKI, Windows Server and DPM."),
+    c.ld.append(b.service_node(
+        c, t("Endpointbeheer met SCCM en Intune", "Endpoint management with SCCM and Intune"), "Microsoft Configuration Manager and Intune consultancy",
+        t("Uitrol van Windows, updatebeheer, softwaredistributie, Windows 11-migraties, co-management met Intune en rapportering.",
+          "Windows deployment, update management, software deployment, Windows 11 migrations, co-management with Intune and reporting.")))
+    return b.layout(c, t("SCCM- & Intune-consultant: endpointbeheer", "SCCM & Intune consultant: endpoint management"),
+                    t("SCCM- en Intune-consultant: Windows-uitrol, updatebeheer, softwaredistributie, Windows 11-migraties en rapportering voor pc's, laptops en kassa's.",
+                      "SCCM and Intune consultant: Windows deployment, update management, software deployment, Windows 11 migrations and reporting for PCs, laptops and tills."),
                     body)

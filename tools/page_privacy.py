@@ -121,5 +121,5 @@ def page_privacy(c: b.Ctx) -> str:
 </section>"""
     return b.layout(c, t("Privacyverklaring", "Privacy statement"),
                     t("Hoe BP IT Consulting omgaat met persoonsgegevens: geen cookies of trackers, en formuliergegevens alleen om u te antwoorden.",
-                      "How BP IT Consulting handles personal data: no cookies or trackers, and form data only to reply to you."),
+                      "How BP IT Consulting handles personal data: no cookies or trackers, form data only used to reply to you, and your rights under the GDPR."),
                     body)

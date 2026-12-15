@@ -64,7 +64,7 @@
   /* ---- Color: status ------------------------------------------------- */
   --color-success: light-dark(#198100, #64AF4C);
   --color-success-muted: light-dark(#DDF1D6, #64AF4C2E);
-  --color-info: light-dark(#0074E2, #6D9CFE);
+  --color-info: light-dark(#0064C4, #6D9CFE);
   --color-info-muted: light-dark(#DCEBFC, #6D9CFE2E);
   --color-warning: light-dark(#946200, #FFCE2F);
   --color-text-warning: light-dark(#8A5A00, #FFCE2F);

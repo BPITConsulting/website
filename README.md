@@ -23,6 +23,7 @@ tools/icons.py          inline SVG icons
 tools/page_*.py         monitoring and blog pages
 tools/blog_posts.json   blog posts migrated from the old site
 tools/make_cv.py        CV content; renders assets/docs/cv-bert-pinoy.pdf (run by hand)
+tools/make_og.py        Renders the social share images assets/img/og-nl.png and og-en.png (run by hand)
 azure/                  contact form backend (Azure Function, see azure/README.md)
 index.html, odoo/, …    generated Dutch pages
 en/…                    generated English pages

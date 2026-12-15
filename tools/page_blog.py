@@ -109,8 +109,9 @@ def page_index(c) -> str:
   </div>
 </section>
 {b.cta_band(c)}"""
-    return b.layout(c, "Blog", t("Praktische tips over SCOM, SquaredUp en Odoo van BP IT Consulting.",
-                                 "Practical tips about SCOM, SquaredUp and Odoo from BP IT Consulting."), body)
+    return b.layout(c, t("Blog over SCOM, SquaredUp en Odoo", "Blog about SCOM, SquaredUp and Odoo"),
+                    t("Praktische tips, scripts en management packs uit echte projecten: SCOM-monitoring, SquaredUp-dashboards en Odoo. Gratis te gebruiken.",
+                      "Practical tips, scripts and management packs from real projects: SCOM monitoring, SquaredUp dashboards and Odoo. Free to use."), body)
 
 
 def page_category(c) -> str:
@@ -128,7 +129,16 @@ def page_category(c) -> str:
   </div>
 </section>
 {b.cta_band(c)}"""
-    return b.layout(c, f"Blog · {name}", t(f"Artikels over {name} van BP IT Consulting.", f"Articles about {name} from BP IT Consulting."), body)
+    c.crumbs = [("Blog", c.abs_url("blog", c.lang))]
+    c.crumb_name = name
+    topics = {"SCOM": t("monitors, management packs en rapporten voor System Center Operations Manager",
+                        "monitors, management packs and reports for System Center Operations Manager"),
+              "SquaredUp": t("dashboards in SquaredUp, onder meer met updatedata uit SCCM",
+                             "dashboards in SquaredUp, including update data from SCCM"),
+              "Odoo": t("Odoo, het alles-in-één ERP voor kmo's", "Odoo, the all-in-one ERP for SMEs")}
+    return b.layout(c, t(f"{name}-artikels en tips", f"{name} articles and tips"),
+                    t(f"Blogartikels van BP IT Consulting over {topics[name]}. Praktische tips uit echte projecten.",
+                      f"Blog articles from BP IT Consulting about {topics[name]}. Practical tips from real projects."), body)
 
 
 def page_post(c) -> str:
@@ -170,6 +180,13 @@ def page_post(c) -> str:
     <div><a class="btn btn--secondary" href="{c.url('blog')}">{t("Alle artikels", "All articles")} {icon('arrow-right', 'arrow')}</a></div>
   </div>
 </section>"""
+    url = c.abs_url(c.key, p["lang"])
+    c.og_type = "article"
+    c.crumbs = [("Blog", c.abs_url("blog", c.lang)), (name, c.abs_url(cat_key(p["category"]), c.lang))]
+    c.ld.append({"@type": "BlogPosting", "@id": f"{url}#post", "headline": p["title"], "description": excerpt(p, 155),
+                 "inLanguage": "nl-BE" if p["lang"] == "nl" else "en", "url": url, "mainEntityOfPage": {"@id": f"{url}#webpage"},
+                 "image": f"{b.SITE_URL}/assets/img/og-{c.lang}.png", "author": {"@id": b.PERSON_ID},
+                 "publisher": {"@id": b.ORG_ID}, "about": name})
     return b.layout(c, p["title"], excerpt(p, 155), body)
 
 

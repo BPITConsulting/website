@@ -314,7 +314,20 @@ def page_monitoring(c: b.Ctx) -> str:
 </section>
 {b.page_blog.latest_block(c, ("scom-4", "squaredup-5"))}
 {b.cta_band(c)}"""
-    return b.layout(c, t("Monitoring met SCOM", "Monitoring with SCOM"),
-                    t("SCOM-implementatie, -migratie en -optimalisatie, maatwerk management packs en SquaredUp-dashboards. Plus het BP IT VMware vSphere Management Pack voor SCOM.",
-                      "SCOM implementation, migration and optimisation, custom management packs and SquaredUp dashboards. Plus the BP IT VMware vSphere Management Pack for SCOM."),
+    url = c.abs_url(c.key, c.lang)
+    c.ld.append(b.service_node(
+        c, t("Monitoring met SCOM", "Monitoring with SCOM"), "System Center Operations Manager consultancy",
+        t("SCOM-implementatie, migratie naar SCOM 2022 en 2025, health checks, maatwerk management packs en SquaredUp-dashboards.",
+          "SCOM implementation, migration to SCOM 2022 and 2025, health checks, custom management packs and SquaredUp dashboards."),
+        offers={"@type": "Offer", "name": t("SCOM health check", "SCOM health check"), "price": "1950", "priceCurrency": "EUR",
+                "url": f"{url}#health-check", "valueAddedTaxIncluded": False,
+                "description": t("Vaste prijs voor één management group tot 500 agents, volledig op afstand.",
+                                 "Fixed price for one management group up to 500 agents, fully remote.")}))
+    c.ld.append({"@type": "SoftwareApplication", "@id": f"{url}#vmware-mp", "name": "BP IT VMware vSphere Management Pack for SCOM",
+                 "applicationCategory": "BusinessApplication", "operatingSystem": "Windows Server",
+                 "url": f"{url}#vmware", "publisher": {"@id": b.ORG_ID},
+                 "offers": {"@type": "AggregateOffer", "lowPrice": "1200", "highPrice": "12000", "priceCurrency": "EUR", "offerCount": 6}})
+    return b.layout(c, t("SCOM-consultant: monitoring met SCOM", "SCOM consultant: monitoring with SCOM"),
+                    t("SCOM-consultant voor implementatie, migratie naar 2022 en 2025, health checks, management packs en SquaredUp-dashboards. Plus een VMware-management pack.",
+                      "SCOM consultant for implementation, migration to 2022 and 2025, health checks, management packs and SquaredUp dashboards. Plus a VMware management pack."),
                     body)

@@ -15,6 +15,7 @@ import html
 import json
 import os
 import pathlib
+import re
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
@@ -77,6 +78,10 @@ class Ctx:
     def __init__(self, key: str, lang: str):
         self.key, self.lang = key, lang
         self.canonical_lang = None  # set when the canonical URL is the other language
+        self.ld: list[dict] = []  # page-specific schema.org nodes
+        self.crumbs: list[tuple[str, str]] | None = None  # breadcrumb trail between home and this page
+        self.og_type = "website"
+        self.crumb_name = ""  # short breadcrumb label; defaults to the nav label or the title
         self.path = PAGES[key][0 if lang == "nl" else 1] if key in PAGES else ("" if lang == "nl" else "en/")
         self.depth = self.path.count("/")
         self.prefix = "../" * self.depth
@@ -143,7 +148,7 @@ def header(c: Ctx) -> str:
     </nav>
     <div class="header-actions">
       <a class="lang-switch" href="{c.url(switch_key, other)}" hreflang="{other}" lang="{other}"
-         aria-label="{t('Read this page in English', 'Lees deze pagina in het Nederlands')}">{other.upper()}</a>
+         aria-label="{other.upper()}: {t('Read this page in English', 'Lees deze pagina in het Nederlands')}">{other.upper()}</a>
       <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false"
         data-label-dark="{t('Donkere modus inschakelen', 'Switch to dark mode')}"
         data-label-light="{t('Lichte modus inschakelen', 'Switch to light mode')}"
@@ -236,13 +241,21 @@ def page_header(c: Ctx, eyebrow: str, title: str, lead: str) -> str:
 </section>"""
 
 
-def json_ld(c: Ctx) -> str:
-    data = {
-        "@context": "https://schema.org",
+ORG_ID = f"{SITE_URL}/#org"
+PERSON_ID = f"{SITE_URL}/#bert"
+WEBSITE_ID = f"{SITE_URL}/#website"
+
+
+def org_node() -> dict:
+    return {
         "@type": "ProfessionalService",
+        "@id": ORG_ID,
         "name": COMPANY["name"],
         "url": SITE_URL + "/",
-        "logo": f"{SITE_URL}/assets/img/logo-original.jpg",
+        "logo": {"@type": "ImageObject", "url": f"{SITE_URL}/assets/img/logo-original.jpg"},
+        "image": f"{SITE_URL}/assets/img/og-nl.png",
+        "description": t("IT-consultancy in Wevelgem: Odoo-implementatie, monitoring met SCOM, endpointbeheer met SCCM en Intune, en 3D-printen op aanvraag.",
+                         "IT consultancy in Wevelgem, Belgium: Odoo implementation, monitoring with SCOM, endpoint management with SCCM and Intune, and 3D printing on demand."),
         "email": COMPANY["email"],
         "telephone": COMPANY["phone_raw"],
         "vatID": COMPANY["vat_raw"],
@@ -251,17 +264,74 @@ def json_ld(c: Ctx) -> str:
             "streetAddress": COMPANY["street"],
             "postalCode": COMPANY["postal"],
             "addressLocality": COMPANY["city"],
+            "addressRegion": "West-Vlaanderen",
             "addressCountry": COMPANY["country"],
         },
-        "areaServed": "BE",
-        "founder": {"@type": "Person", "name": "Bert Pinoy", "sameAs": [COMPANY["linkedin"]]},
-        "knowsAbout": ["Odoo", "ERP", "Peppol e-invoicing", "IT infrastructure", "3D printing"],
+        "areaServed": {"@type": "Country", "name": "Belgium"},
+        "priceRange": "€€",
+        "founder": {"@id": PERSON_ID},
+        "sameAs": [COMPANY["linkedin"], "https://github.com/BPITConsulting"],
+        "knowsAbout": ["Odoo", "ERP", "Peppol e-invoicing", "System Center Operations Manager (SCOM)",
+                       "Microsoft Configuration Manager (SCCM)", "Microsoft Intune", "SquaredUp",
+                       "VMware vSphere monitoring", "Windows Server", "3D printing"],
     }
+
+
+def person_node(full: bool = False) -> dict:
+    node = {"@type": "Person", "@id": PERSON_ID, "name": "Bert Pinoy", "sameAs": [COMPANY["linkedin"]]}
+    if full:
+        node |= {
+            "jobTitle": t("Zaakvoerder en IT-consultant", "Managing director and IT consultant"),
+            "worksFor": {"@id": ORG_ID},
+            "image": f"{SITE_URL}/assets/img/bert.webp",
+            "url": f"{SITE_URL}/{PAGES['about'][0 if LANG == 'nl' else 1]}",
+            "knowsAbout": ["Odoo", "SCOM", "SCCM", "Intune", "SquaredUp", "PowerShell", "Windows Server"],
+        }
+    return node
+
+
+def service_node(c: "Ctx", name: str, service_type: str, description: str, **extra) -> dict:
+    return {"@type": "Service", "@id": f"{c.abs_url(c.key, c.lang)}#service", "name": name, "serviceType": service_type,
+            "description": description, "provider": {"@id": ORG_ID}, "areaServed": {"@type": "Country", "name": "Belgium"},
+            "url": c.abs_url(c.key, c.lang)} | extra
+
+
+def json_ld(c: Ctx, full_title: str, description: str, page_url: str) -> str:
+    lang_code = "nl-BE" if c.lang == "nl" else "en"
+    home = c.abs_url("home", c.lang)
+    page_types = {"about": "AboutPage", "contact": "ContactPage", "faq": "FAQPage", "blog": "CollectionPage"}
+    page = {"@type": page_types.get(c.key, "CollectionPage" if c.key.startswith("blog-cat:") else "WebPage"),
+            "@id": f"{page_url}#webpage", "url": page_url, "name": full_title, "description": description,
+            "inLanguage": lang_code, "isPartOf": {"@id": WEBSITE_ID}, "publisher": {"@id": ORG_ID},
+            "primaryImageOfPage": f"{SITE_URL}/assets/img/og-{c.lang}.png"}
+    if getattr(c, "faq", None):
+        page["mainEntity"] = c.faq
+    if c.key == "home":
+        page["about"] = {"@id": ORG_ID}
+    else:
+        trail = [(t("Start", "Home"), home)] + (c.crumbs if c.crumbs is not None else []) + [(None, page_url)]
+        items = []
+        for i, (name, url) in enumerate(trail, 1):
+            short = dict(nav_items(c)) | {"privacy": t("Privacyverklaring", "Privacy statement")}
+            items.append({"@type": "ListItem", "position": i, "item": url,
+                          "name": name or c.crumb_name or short.get(c.key) or full_title.split(" · BP IT Consulting")[0]})
+        page["breadcrumb"] = {"@type": "BreadcrumbList", "itemListElement": items}
+    graph = [
+        org_node(),
+        {"@type": "WebSite", "@id": WEBSITE_ID, "url": SITE_URL + "/", "name": COMPANY["name"],
+         "inLanguage": ["nl-BE", "en"], "publisher": {"@id": ORG_ID}},
+        person_node(full=c.key == "about"),
+        page,
+        *c.ld,
+    ]
+    data = {"@context": "https://schema.org", "@graph": graph}
     return f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>'
 
 
 def layout(c: Ctx, title: str, description: str, body: str) -> str:
     full_title = title if c.key == "home" else f"{title} · BP IT Consulting"
+    if len(full_title) > 65:  # Google cuts titles at ~60 characters; keep the page's own words
+        full_title = title
     alternates = ""
     canonical = ""
     if c.key in PAGES and c.canonical_lang is None:
@@ -271,6 +341,7 @@ def layout(c: Ctx, title: str, description: str, body: str) -> str:
             f'<link rel="alternate" hreflang="en" href="{c.abs_url(c.key, "en")}">'
             f'<link rel="alternate" hreflang="x-default" href="{c.abs_url(c.key, "nl")}">'
         )
+    page_url = c.abs_url(c.key, c.canonical_lang or c.lang) if c.key in PAGES else ""
     return f"""<!DOCTYPE html>
 <html lang="{'nl-BE' if c.lang == 'nl' else 'en'}">
 <head>
@@ -281,12 +352,18 @@ def layout(c: Ctx, title: str, description: str, body: str) -> str:
 <meta name="theme-color" content="#F6F5F3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141518" media="(prefers-color-scheme: dark)">
 {canonical}{alternates}
-<meta property="og:type" content="website">
+<meta property="og:type" content="{c.og_type}">
 <meta property="og:site_name" content="BP IT Consulting">
 <meta property="og:title" content="{e(full_title)}">
 <meta property="og:description" content="{e(description)}">
-<meta property="og:image" content="{SITE_URL}/assets/img/logo-original.jpg">
-<meta property="og:locale" content="{'nl_BE' if c.lang == 'nl' else 'en_US'}">
+{f'<meta property="og:url" content="{page_url}">' if page_url else ''}
+<meta property="og:image" content="{SITE_URL}/assets/img/og-{c.lang}.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{e(t("BP IT Consulting: Odoo, SCOM-monitoring, SCCM & Intune en 3D-printen", "BP IT Consulting: Odoo, SCOM monitoring, SCCM & Intune and 3D printing"))}">
+<meta property="og:locale" content="{'nl_BE' if c.lang == 'nl' else 'en_GB'}">
+<meta property="og:locale:alternate" content="{'en_GB' if c.lang == 'nl' else 'nl_BE'}">
+<meta name="twitter:card" content="summary_large_image">
 {f'<link rel="canonical" href="{c.abs_url(c.key, c.canonical_lang)}">' if c.canonical_lang else ''}
 <link rel="icon" href="{c.asset('img/favicon.png')}" type="image/png">
 <link rel="apple-touch-icon" href="{c.asset('img/apple-touch-icon.png')}">
@@ -295,7 +372,7 @@ def layout(c: Ctx, title: str, description: str, body: str) -> str:
 <link rel="stylesheet" href="{c.asset('css/site.css')}">
 <script>try{{var m=localStorage.getItem("bpit-theme");if(m)document.documentElement.dataset.theme=m}}catch(_){{}}</script>
 <script src="{c.asset('js/site.js')}" defer></script>
-{json_ld(c) if c.key == 'home' else ''}
+{json_ld(c, full_title, description, page_url) if page_url else '<meta name="robots" content="noindex">'}
 </head>
 <body>
 {header(c)}
@@ -520,9 +597,9 @@ def page_home(c: Ctx) -> str:
   </div>
 </section>
 {cta_band(c)}"""
-    return layout(c, t("BP IT Consulting · Odoo-partner in Wevelgem", "BP IT Consulting · Odoo partner in Belgium"),
-                  t("Odoo-implementatie op maat voor kmo's: analyse, inrichting, Peppol e-facturatie, migratie en support, met één vast aanspreekpunt. BP IT Consulting, Wevelgem.",
-                    "Tailored Odoo implementation for SMEs: analysis, set-up, Peppol e-invoicing, migration and support, with one dedicated contact. BP IT Consulting, Belgium."),
+    return layout(c, t("BP IT Consulting · Odoo-partner en IT-consultant in Wevelgem", "BP IT Consulting · Odoo partner and IT consultant, Belgium"),
+                  t("Odoo-partner en IT-consultant in Wevelgem: Odoo-implementatie met Peppol e-facturatie, monitoring met SCOM en endpointbeheer met SCCM en Intune.",
+                    "Odoo partner and IT consultant in Belgium: Odoo implementation with Peppol e-invoicing, monitoring with SCOM and endpoint management with SCCM and Intune."),
                   body)
 
 
@@ -654,7 +731,10 @@ def page_odoo(c: Ctx) -> str:
   </div>
 </section>
 {cta_band(c)}"""
-    return layout(c, t("Odoo-implementatie", "Odoo implementation"),
+    c.ld.append(service_node(c, t("Odoo-implementatie", "Odoo implementation"), "Odoo ERP implementation",
+                             t("Analyse, inrichting, Peppol e-facturatie, migratie, opleiding en support voor Odoo.",
+                               "Analysis, set-up, Peppol e-invoicing, migration, training and support for Odoo.")))
+    return layout(c, t("Odoo-partner: implementatie voor kmo's", "Odoo partner: implementation for SMEs"),
                   t("Waarom samenwerken met een Odoo-partner: implementatie op maat, Peppol e-facturatie, hosting, licenties en migratie vanuit Exact, Sage of SAP.",
                     "Why work with an Odoo partner: tailored implementation, Peppol e-invoicing, hosting, licences and migration from Exact, Sage or SAP."),
                   body)
@@ -791,7 +871,10 @@ def page_print(c: Ctx) -> str:
   </div>
 </section>
 {cta_band(c)}"""
-    return layout(c, t("3D-printen op aanvraag", "3D printing on demand"),
+    c.ld.append(service_node(c, t("3D-printen op aanvraag", "3D printing on demand"), "3D printing",
+                             t("PLA-prints op een Bambu Lab A1 op basis van uw STL- of 3MF-bestand, offerte binnen 24 uur.",
+                               "PLA prints on a Bambu Lab A1 from your STL or 3MF file, quote within 24 hours.")))
+    return layout(c, t("3D-printen op aanvraag in Wevelgem", "3D printing on demand in Belgium"),
                   t("Upload uw STL- of 3MF-bestand en ontvang binnen 24 uur een offerte. Geprint in PLA op een Bambu Lab A1, verzending inbegrepen.",
                     "Upload your STL or 3MF file and get a quote within 24 hours. Printed in PLA on a Bambu Lab A1, shipping included."),
                   body)
@@ -891,9 +974,12 @@ def page_faq(c: Ctx) -> str:
 </section>
 <script>if(location.hash){{var d=document.querySelector(location.hash);if(d&&d.tagName==="DETAILS")d.open=true}}</script>
 {cta_band(c)}"""
-    return layout(c, t("Veelgestelde vragen", "FAQ"),
-                  t("Antwoorden over Odoo-licenties, hosting, GDPR, Peppol e-facturatie, migratie, support en 3D-printen.",
-                    "Answers about Odoo licences, hosting, GDPR, Peppol e-invoicing, migration, support and 3D printing."),
+    plain = lambda h: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", h))).strip()
+    c.faq = [{"@type": "Question", "name": plain(q), "acceptedAnswer": {"@type": "Answer", "text": plain(a)}}
+             for _, _, items in groups for _, q, a in items]
+    return layout(c, t("Veelgestelde vragen over Odoo, SCOM en SCCM", "FAQ: Odoo, SCOM and SCCM"),
+                  t("Antwoorden over Odoo-licenties, Peppol e-facturatie, hosting en GDPR, support, SCOM-monitoring en health checks, SCCM en Intune, en 3D-printen.",
+                    "Answers about Odoo licences, Peppol e-invoicing, hosting and GDPR, support, SCOM monitoring and health checks, SCCM and Intune, and 3D printing."),
                   body)
 
 
@@ -958,9 +1044,9 @@ def page_about(c: Ctx) -> str:
     </div>
   </div>
 </section>"""
-    return layout(c, t("Over ons", "About"),
-                  t("Bert Pinoy, zaakvoerder van BP IT Consulting: 15 jaar IT-ervaring en gespecialiseerde Odoo-partner in Wevelgem.",
-                    "Bert Pinoy, managing director of BP IT Consulting: 15 years in IT and a specialised Odoo partner in Belgium."),
+    return layout(c, t("Over ons: Bert Pinoy", "About: Bert Pinoy"),
+                  t("Bert Pinoy, zaakvoerder van BP IT Consulting: meer dan 15 jaar ervaring met System Center (SCOM, SCCM), Windows Server en Odoo. Gevestigd in Wevelgem.",
+                    "Bert Pinoy, managing director of BP IT Consulting: more than 15 years of experience with System Center (SCOM, SCCM), Windows Server and Odoo. Based in Belgium."),
                   body)
 
 
@@ -1009,9 +1095,9 @@ def page_contact(c: Ctx) -> str:
     </div>
   </div>
 </section>"""
-    return layout(c, "Contact",
-                  t("Neem contact op met BP IT Consulting, Menenstraat 413, 8560 Wevelgem. hello@bpitconsulting.be",
-                    "Contact BP IT Consulting, Menenstraat 413, 8560 Wevelgem, Belgium. hello@bpitconsulting.be"),
+    return layout(c, t("Contact en offerte", "Contact and quotes"),
+                  t("Vraag een offerte of stel uw vraag over Odoo, SCOM of SCCM. BP IT Consulting, Menenstraat 413, 8560 Wevelgem. Bel +32 491 62 12 66 of mail ons.",
+                    "Ask for a quote or a question about Odoo, SCOM or SCCM. BP IT Consulting, Menenstraat 413, 8560 Wevelgem, Belgium. Call +32 491 62 12 66 or email us."),
                   body)
 
 
@@ -1127,7 +1213,7 @@ def main() -> None:
             c = Ctx(key, lang)
             write(f"{c.path}index.html", render(c))
             if c.canonical_lang in (None, lang):  # only canonical URLs in the sitemap
-                urls.append(c.abs_url(key, lang))
+                urls.append((c.abs_url(key, lang), c.canonical_lang is None and key, lang))
     LANG = "nl"
     write("404.html", page_404(Ctx("404", "nl")))
 
@@ -1140,8 +1226,17 @@ def main() -> None:
                 continue
             write(f"{rel}index.html", redirect_page(old, lang, key, anchor))
 
-    sitemap = "".join(f"<url><loc>{u}</loc></url>" for u in urls)
-    write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sitemap}</urlset>\n')
+    def entry(u: str, key, lang: str) -> str:
+        alts = ""
+        if key:  # page exists in both languages: list the hreflang set (Google's sitemap method)
+            nl, en = SITE_URL + "/" + PAGES[key][0], SITE_URL + "/" + PAGES[key][1]
+            alts = (f'<xhtml:link rel="alternate" hreflang="nl-BE" href="{nl}"/>'
+                    f'<xhtml:link rel="alternate" hreflang="en" href="{en}"/>'
+                    f'<xhtml:link rel="alternate" hreflang="x-default" href="{nl}"/>')
+        return f"<url><loc>{u}</loc>{alts}</url>\n"
+    sitemap = "".join(entry(*u) for u in urls)
+    write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+                         f'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n{sitemap}</urlset>\n')
     write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n")
 
 
