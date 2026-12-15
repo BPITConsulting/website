@@ -56,6 +56,21 @@
     revealables.forEach((el) => el.setAttribute("data-shown", ""));
   }
 
+  // ---- Fields only for business customers (e.g. VAT number) ------------
+  // Shown when the radio marked data-business is chosen. Hidden fields are disabled,
+  // so a value typed earlier is not sent. Without JS they simply stay visible.
+  document.querySelectorAll("form").forEach((form) => {
+    const fields = form.querySelectorAll("[data-business-only]");
+    const business = form.querySelector("input[data-business]");
+    if (!fields.length || !business) return;
+    const sync = () => fields.forEach((field) => {
+      field.hidden = !business.checked;
+      field.querySelectorAll("input, select, textarea").forEach((el) => { el.disabled = !business.checked; });
+    });
+    form.querySelectorAll(`input[name="${CSS.escape(business.name)}"]`).forEach((r) => r.addEventListener("change", sync));
+    sync();
+  });
+
   // ---- Forms -----------------------------------------------------------
   // Forms: with data-endpoint they post to the Azure Function (azure/README.md);
   // without one, or when sending fails, a pre-filled e-mail opens in the visitor's mail app.

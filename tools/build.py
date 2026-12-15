@@ -882,12 +882,12 @@ def page_print(c: Ctx) -> str:
           <legend>{t("Ik bestel als", "I'm ordering as")}</legend>
           <div class="segmented">
             <label><input type="radio" name="customer" value="{t('Particulier', 'Private')}" checked>{t("Particulier", "Private")}</label>
-            <label><input type="radio" name="customer" value="{t('Bedrijf', 'Business')}">{t("Bedrijf", "Business")}</label>
+            <label><input type="radio" name="customer" value="{t('Bedrijf', 'Business')}" data-business>{t("Bedrijf", "Business")}</label>
           </div>
         </fieldset>
         <div class="form-row">
           <div class="field"><label for="p-name">{t("Naam", "Name")} <span class="req">*</span></label><input class="input" id="p-name" name="name" autocomplete="name" required></div>
-          <div class="field"><label for="p-vat">{t("BTW-nummer", "VAT number")}</label><input class="input" id="p-vat" name="vat" placeholder="BE0123.456.789"></div>
+          <div class="field" data-business-only><label for="p-vat">{t("BTW-nummer", "VAT number")}</label><input class="input" id="p-vat" name="vat" placeholder="BE0123.456.789"></div>
         </div>
         <div class="form-row">
           <div class="field"><label for="p-email">E-mail <span class="req">*</span></label><input class="input" id="p-email" name="email" type="email" autocomplete="email" required></div>

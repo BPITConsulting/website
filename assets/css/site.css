@@ -643,3 +643,7 @@ input[type="file"].input::file-selector-button { margin-right: var(--spacing-3);
   .project-teaser__img { inline-size: 4.5rem; block-size: 4.5rem; }
   .project-teaser__arrow { display: none; }
 }
+
+/* A form row whose second field is hidden (e.g. VAT number for private customers) uses the full width */
+.form-row:has(> .field[hidden]) { grid-template-columns: 1fr; }
+.field[hidden] { display: none; }
