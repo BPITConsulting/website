@@ -23,7 +23,7 @@ from icons import icon  # noqa: E402
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE_URL = "https://www.bpitconsulting.be"
 # Azure Function that mails the forms (see azure/README.md). Empty: the forms open the visitor's e-mail app.
-CONTACT_ENDPOINT = os.environ.get("CONTACT_ENDPOINT", "")
+CONTACT_ENDPOINT = os.environ.get("CONTACT_ENDPOINT", "https://func-bpitconsulting-contact.azurewebsites.net/api/contact")
 YEAR = _dt.date.today().year
 BASE_PATH = "/" + os.environ.get("BASE_PATH", "").strip("/") + "/" if os.environ.get("BASE_PATH", "").strip("/") else "/"
 

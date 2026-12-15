@@ -90,7 +90,7 @@
     <div class="stack">
       <span class="eyebrow">Request</span>
       <h2 id="request-title">Request your quote</h2>
-      <p class="text-secondary">Fill in the form. When you send it, your e-mail app opens with a pre-filled message: attach your STL or 3MF file there.</p>
+      <p class="text-secondary">Fill in the form and attach your STL or 3MF file. You'll get a quote within 24 hours.</p>
       <ul class="checklist">
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>Quote within 24 hours</span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62L18.3 9.38a1 1 0 0 0-.78-.38H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg><span>Shipping included</span></li>
@@ -98,7 +98,7 @@
       </ul>
     </div>
     <div class="card form-card">
-      <form class="form" data-mailto="hello@bpitconsulting.be" data-subject-prefix="3D print request: " data-subject-field="subject" data-footer="(Remember to attach your STL or 3MF file.)">
+      <form class="form" data-mailto="hello@bpitconsulting.be" data-subject-prefix="3D print request: " data-subject-field="subject" data-footer="(Remember to attach your STL or 3MF file.)" data-endpoint="https://func-bpitconsulting-contact.azurewebsites.net/api/contact">
         <input type="hidden" name="form" value="print"><input type="hidden" name="lang" value="en"><div class="hp" aria-hidden="true"><label for="print-website2">Leave this field empty</label><input id="print-website2" name="website2" tabindex="-1" autocomplete="off"></div>
         <fieldset class="field">
           <legend>I'm ordering as</legend>
@@ -122,9 +122,9 @@
         </div>
         <div class="field"><label for="p-subject">Subject <span class="req">*</span></label><input class="input" id="p-subject" name="subject" required placeholder="e.g. replacement part for a bike rack"></div>
         <div class="field"><label for="p-notes">Notes</label><textarea class="input" id="p-notes" name="notes" placeholder="Quantity, dimensions, deadline…"></textarea></div>
-        
+        <div class="field"><label for="p-files">Files</label><input class="input" id="p-files" name="files" type="file" multiple accept=".stl,.3mf,.step,.stp,.obj,.zip,.png,.jpg,.jpeg,.pdf"><small class="form-hint">STL, 3MF, STEP, OBJ, ZIP, photo or PDF. Up to 3 MB in total; larger files can be e-mailed afterwards.</small></div>
         <div class="cluster"><button class="btn btn--primary" type="submit">Send request <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button></div>
-        <p class="form-error" role="alert" hidden></p><p class="form-status" role="status" data-sent="Thank you, your message has been sent. We&#x27;ll get back to you as soon as possible." data-mailto-text="Your e-mail app has opened. Don&#x27;t forget to attach your file.">Your e-mail app has opened. Don't forget to attach your file.</p>
+        <p class="form-note">Your message comes straight to us; we only use your e-mail address to reply.</p><p class="form-error" role="alert" hidden></p><p class="form-status" role="status" data-sent="Thank you, your message has been sent. We&#x27;ll get back to you as soon as possible." data-mailto-text="Your e-mail app has opened. Don&#x27;t forget to attach your file.">Your e-mail app has opened. Don't forget to attach your file.</p>
       </form>
     </div>
   </div>
