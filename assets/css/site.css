@@ -596,3 +596,8 @@ input[type="file"].input::file-selector-button { margin-right: var(--spacing-3);
 .track-badge { margin-left: auto; align-self: center; block-size: 2.5rem; inline-size: auto; }
 @media (min-width: 80rem) { .track-badge { block-size: 3rem; } }
 @media (max-width: 29.99rem) { .track-head .icon-tile { display: none; } }
+
+/* Booking card on the contact page */
+.book-card { flex-direction: row; align-items: flex-start; gap: var(--spacing-4); border-color: var(--color-accent-muted); }
+.book-card .icon-tile { flex: none; }
+@media (max-width: 30rem) { .book-card { flex-direction: column; } }

@@ -28,6 +28,19 @@ CONTACT_ENDPOINT = os.environ.get("CONTACT_ENDPOINT", "https://func-bpitconsulti
 YEAR = _dt.date.today().year
 BASE_PATH = "/" + os.environ.get("BASE_PATH", "").strip("/") + "/" if os.environ.get("BASE_PATH", "").strip("/") else "/"
 
+# Microsoft Bookings ("Bookings with me") pages: visitors pick a free slot in my calendar.
+BOOKINGS = {
+    "intro": "https://bookings.cloud.microsoft/bookwithme/user/c238cbd854d44210991df1fe0a8ef908@bpitconsulting.be/meetingtype/NBb6yANRoEqvSnGSD3MtsA2?anonymous&ismsaljsauthenabled&ep=mlink",
+    "health": "https://bookings.cloud.microsoft/bookwithme/user/c238cbd854d44210991df1fe0a8ef908@bpitconsulting.be/meetingtype/3EdSF09UzE-ws9FKMgOdww2?anonymous&ismsaljsauthenabled&ep=mlink",
+}
+
+
+def book_button(kind: str, label: str, cls: str = "btn--secondary") -> str:
+    """Button that opens a Bookings page in a new tab (no embedded third-party content)."""
+    return (f'<a class="btn {cls}" href="{e(BOOKINGS[kind])}" target="_blank" rel="noopener">'
+            f'{icon("calendar")} {label}</a>')
+
+
 COMPANY = {
     "name": "BP IT Consulting",
     "email": "hello@bpitconsulting.be",
@@ -1087,6 +1100,15 @@ def page_contact(c: Ctx) -> str:
         <li><span class="app-icon">{icon('map-pin')}</span><span><small>{t("Adres", "Address")}</small><a href="{COMPANY['maps']}" target="_blank" rel="noopener">{COMPANY['street']}, {COMPANY['postal']} {COMPANY['city']}</a></span></li>
         <li><span class="app-icon">{icon('building')}</span><span><small>{t("BTW-nummer", "VAT number")}</small><span class="value">{COMPANY['vat']}</span></span></li>
       </ul>
+      <div class="card book-card">
+        <span class="icon-tile">{icon('calendar')}</span>
+        <div class="stack" style="--stack-gap: var(--spacing-3)">
+          <h2 style="font-size: var(--font-size-lg)">{t("Liever meteen een moment vastleggen?", "Rather book a time right away?")}</h2>
+          <p>{t("Kies zelf een vrij moment in mijn agenda voor een vrijblijvende kennismaking van 30 minuten.",
+                "Pick a free slot in my calendar for a no-obligation 30-minute introductory call.")}</p>
+          <div>{book_button("intro", t("Plan een kennismaking", "Book an introductory call"), "btn--primary")}</div>
+        </div>
+      </div>
       <div class="stack">
         <h2 style="font-size: var(--font-size-lg)">{t("Wat u kan verwachten", "What to expect")}</h2>
         <ul class="checklist">

@@ -157,6 +157,7 @@ def page_monitoring(c: b.Ctx) -> str:
              "I carry those out on a time-and-materials basis. If improvements are needed, I'll give you the rate when we go through the report.")}</p>
           <p>{t("Grotere omgevingen (meerdere management groups, gateways of meer dan 500 agents): vanaf", "Larger environments (several management groups, gateways or more than 500 agents): from")} {eur(2950)}, {t("vaste prijs na een kort intakegesprek.", "fixed price after a short intake call.")}</p>
         </div>
+        <div>{b.book_button("health", t("Plan een gesprek over de health check", "Book a call about the health check"), "btn--primary")}</div>
       </article>
       <article class="card" id="migratie" data-reveal style="--reveal-delay: 80ms">
         <span class="icon-tile">{icon('layers')}</span>
@@ -170,7 +171,8 @@ def page_monitoring(c: b.Ctx) -> str:
                                   "Experience: migrations from SCOM 2019 to 2022 and 2025 for several clients.")}</p>
       </article>
     </div>
-    <div><a class="btn btn--primary" href="{c.url('contact')}">{t("Vraag een voorstel aan", "Ask for a proposal")} {icon('arrow-right', 'arrow')}</a></div>
+    <div class="cluster"><a class="btn btn--primary" href="{c.url('contact')}">{t("Vraag een voorstel aan", "Ask for a proposal")} {icon('arrow-right', 'arrow')}</a>
+      {b.book_button("intro", t("Plan een kennismaking", "Book an introductory call"))}</div>
   </div>
 </section>
 

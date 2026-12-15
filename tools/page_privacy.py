@@ -40,6 +40,9 @@ def page_privacy(c: b.Ctx) -> str:
 </ul>
 <p>Mailt of belt u me rechtstreeks, dan ga ik op dezelfde manier met uw gegevens om.</p>
 
+<h2 id="afspraak">Als u een afspraak inplant</h2>
+<p>Een afspraak inplannen gaat via Microsoft Bookings, op een pagina van Microsoft die opent in een nieuw tabblad. U geeft daar onder meer uw naam en e-mailadres op. De afspraak komt in mijn agenda in Microsoft 365 terecht, en u krijgt een bevestiging per e-mail. Ik gebruik die gegevens alleen voor de afspraak en de opvolging ervan. Op de Bookings-pagina zelf geldt ook het privacybeleid van Microsoft.</p>
+
 <h2 id="derden">Met wie ik gegevens deel</h2>
 <ul>
   <li><strong>Microsoft</strong> (Microsoft 365 en Azure) en <strong>GitHub</strong> verwerken gegevens in mijn opdracht, als verwerker.</li>
@@ -56,7 +59,7 @@ def page_privacy(c: b.Ctx) -> str:
 <p>Bent u niet tevreden, dan kan u klacht indienen bij de <a href="https://www.gegevensbeschermingsautoriteit.be" target="_blank" rel="noopener">Gegevensbeschermingsautoriteit</a>, Drukpersstraat 35, 1000 Brussel.</p>
 
 <h2 id="beveiliging">Beveiliging</h2>
-<p>De website werkt alleen via een versleutelde verbinding (HTTPS). Het formulier aanvaardt alleen berichten vanaf deze website en kan alleen mailen vanuit mijn eigen mailbox. Ik neem geen geautomatiseerde beslissingen over u en maken geen profielen.</p>
+<p>De website werkt alleen via een versleutelde verbinding (HTTPS). Het formulier aanvaardt alleen berichten vanaf deze website en kan alleen mailen vanuit mijn eigen mailbox. Ik neem geen geautomatiseerde beslissingen over u en maak geen profielen.</p>
 
 <h2 id="wijzigingen">Wijzigingen</h2>
 <p>Verandert er iets aan hoe ik met gegevens omga, dan pas ik deze verklaring aan. Laatst bijgewerkt op {UPDATED[0]}.</p>
@@ -83,6 +86,9 @@ def page_privacy(c: b.Ctx) -> str:
   <li><strong>No confirmation e-mail.</strong> The form itself sends no e-mail to the address you enter; I reply personally.</li>
 </ul>
 <p>If you e-mail or call me directly, I handle your data the same way.</p>
+
+<h2 id="booking">When you book a meeting</h2>
+<p>Booking a meeting goes through Microsoft Bookings, on a Microsoft page that opens in a new tab. There you enter, among other things, your name and e-mail address. The meeting ends up in my Microsoft 365 calendar, and you get a confirmation by e-mail. I use that data only for the meeting and its follow-up. On the Bookings page itself, Microsoft's privacy policy also applies.</p>
 
 <h2 id="third-parties">Who I share data with</h2>
 <ul>
