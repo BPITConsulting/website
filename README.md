@@ -23,7 +23,7 @@ tools/icons.py          inline SVG icons
 tools/page_*.py         monitoring, SCCM, VMware, privacy and blog pages
 tools/blog_posts.json   blog posts migrated from the old site
 tools/make_cv.py        CV content; renders assets/docs/cv-bert-pinoy.pdf (run by hand)
-tools/make_og.py        Renders the social share images assets/img/og-nl.png and og-en.png (run by hand)
+tools/make_og.py        Renders the social share images (assets/img/og-nl.png, og-en.png and per blog post with "og": true) (run by hand)
 tools/check_links.py    Checks internal links in the generated site (also runs in the deploy workflow)
 azure/                  contact form backend (Azure Function, see azure/README.md)
 index.html, odoo/, …    generated Dutch pages
@@ -49,7 +49,7 @@ Then open http://localhost:8000.
 
 ### Blog posts
 
-Blog posts live in `tools/blog_posts.json` (newest first) and are rendered by `tools/page_blog.py`.
+Blog posts live in `tools/blog_posts.json` (newest first) and are rendered by `tools/page_blog.py`. A post can carry a `translations` entry (`{"en": {"title": ..., "body": ...}}`) to be shown in English under /en/, and `"og": true` for its own share image made by `tools/make_og.py`.
 Each post has a `slug`, a `category` (`scom-4`, `squaredup-5` or `odoo-6`), its `lang` (`nl` or `en`),
 a `title` and an HTML `body`. Images go in `assets/img/blog/<post>/` and are referenced in the body as
 `@@IMG:blog/<post>/1.webp:<width>:<height>:<alt text>@@`. Posts keep the URLs of the old Odoo website

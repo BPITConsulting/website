@@ -82,6 +82,7 @@ class Ctx:
         self.ld: list[dict] = []  # page-specific schema.org nodes
         self.crumbs: list[tuple[str, str]] | None = None  # breadcrumb trail between home and this page
         self.og_type = "website"
+        self.og_image = None  # (path under assets/, alt text) to replace the generic share image
         self.crumb_name = ""  # short breadcrumb label; defaults to the nav label or the title
         self.path = PAGES[key][0 if lang == "nl" else 1] if key in PAGES else ("" if lang == "nl" else "en/")
         self.depth = self.path.count("/")
@@ -297,6 +298,11 @@ def service_node(c: "Ctx", name: str, service_type: str, description: str, **ext
             "url": c.abs_url(c.key, c.lang)} | extra
 
 
+def og_image_url(c: Ctx) -> str:
+    """Absolute URL of the page's share image (1200x630)."""
+    return f"{SITE_URL}/assets/{c.og_image[0] if c.og_image else f'img/og-{c.lang}.png'}"
+
+
 def json_ld(c: Ctx, full_title: str, description: str, page_url: str) -> str:
     lang_code = "nl-BE" if c.lang == "nl" else "en"
     home = c.abs_url("home", c.lang)
@@ -304,7 +310,7 @@ def json_ld(c: Ctx, full_title: str, description: str, page_url: str) -> str:
     page = {"@type": page_types.get(c.key, "CollectionPage" if c.key.startswith("blog-cat:") else "WebPage"),
             "@id": f"{page_url}#webpage", "url": page_url, "name": full_title, "description": description,
             "inLanguage": lang_code, "isPartOf": {"@id": WEBSITE_ID}, "publisher": {"@id": ORG_ID},
-            "primaryImageOfPage": f"{SITE_URL}/assets/img/og-{c.lang}.png"}
+            "primaryImageOfPage": og_image_url(c)}
     if getattr(c, "faq", None):
         page["mainEntity"] = c.faq
     if c.key == "home":
@@ -358,10 +364,10 @@ def layout(c: Ctx, title: str, description: str, body: str) -> str:
 <meta property="og:title" content="{e(full_title)}">
 <meta property="og:description" content="{e(description)}">
 {f'<meta property="og:url" content="{page_url}">' if page_url else ''}
-<meta property="og:image" content="{SITE_URL}/assets/img/og-{c.lang}.png">
+<meta property="og:image" content="{og_image_url(c)}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{e(t("BP IT Consulting: Odoo, SCOM-monitoring, SCCM & Intune en 3D-printen", "BP IT Consulting: Odoo, SCOM monitoring, SCCM & Intune and 3D printing"))}">
+<meta property="og:image:alt" content="{e(c.og_image[1] if c.og_image else t("BP IT Consulting: Odoo, SCOM-monitoring, SCCM & Intune en 3D-printen", "BP IT Consulting: Odoo, SCOM monitoring, SCCM & Intune and 3D printing"))}">
 <meta property="og:locale" content="{'nl_BE' if c.lang == 'nl' else 'en_GB'}">
 <meta property="og:locale:alternate" content="{'en_GB' if c.lang == 'nl' else 'nl_BE'}">
 <meta name="twitter:card" content="summary_large_image">

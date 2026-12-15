@@ -3,6 +3,10 @@
 Posts keep the URLs they had on the old Odoo website (/blog/<category>/<slug>/),
 so existing links and search results keep working. Each page exists with Dutch
 and English site chrome; the canonical URL is the one in the post's own language.
+A post with a "translations" entry ({"en": {"title", "body"}}) is shown in that
+language on that side of the site, and both URLs are canonical with hreflang.
+A post with "og": true has its own share images, assets/img/blog/<slug>/og-<lang>.png
+(made by tools/make_og.py).
 """
 from __future__ import annotations
 
@@ -46,6 +50,12 @@ def register(pages: dict) -> dict:
     return renderers
 
 
+def loc(p: dict) -> dict:
+    """The post as shown on the current side of the site: translated when available."""
+    tr = p.get("translations", {}).get(b.LANG)
+    return p | tr | {"lang": b.LANG} if tr else p
+
+
 def excerpt(p: dict, n: int = 170) -> str:
     text = html.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"<pre>.*?</pre>", " ", p["body"], flags=re.S)))
     text = re.sub(r"https?://\S+", "", text)
@@ -86,7 +96,7 @@ def post_date(p: dict) -> str:
 def post_rows(c, posts: list[dict]) -> str:
     t = b.t
     rows = []
-    for p in posts:
+    for p in map(loc, posts):
         name = CATEGORIES[p["category"]][0]
         lang_tag = f'<span class="tag" title="{t("Artikel in het Engels", "Article in English")}">EN</span>' \
             if p["lang"] == "en" and b.LANG == "nl" else (
@@ -157,11 +167,14 @@ def page_category(c) -> str:
 
 def page_post(c) -> str:
     t = b.t
-    p = next(x for x in POSTS if post_key(x) == c.key)
+    orig = next(x for x in POSTS if post_key(x) == c.key)
+    p = loc(orig)
     name, related = CATEGORIES[p["category"]]
-    c.canonical_lang = p["lang"]
-    others = [x for x in POSTS if x is not p and x["category"] in {k for k, v in CATEGORIES.items() if v[1] == related}][:3]
-    others = others or [x for x in POSTS if x is not p][:3]
+    c.canonical_lang = None if orig.get("translations") else p["lang"]
+    if p.get("og"):
+        c.og_image = (f"img/blog/{p['slug']}/og-{p['lang']}.png", p["title"])
+    others = [x for x in POSTS if x is not orig and x["category"] in {k for k, v in CATEGORIES.items() if v[1] == related}][:3]
+    others = others or [x for x in POSTS if x is not orig][:3]
     if related == "monitoring":
         aside_title = t("Hulp nodig met SCOM?", "Need help with SCOM?")
         aside_text = t("Van health check tot maatwerk management packs en SquaredUp-dashboards.",
