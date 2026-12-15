@@ -114,7 +114,7 @@ def page_index(c) -> str:
     t = b.t
     body = f"""
 {b.page_header(c, "Blog", t("Praktische tips uit het veld", "Practical tips from the field"),
-               t("Oplossingen en scripts uit echte projecten rond SCOM, SquaredUp en Odoo. De technische artikels zijn in het Engels geschreven.",
+               t("Oplossingen en scripts uit echte projecten rond SCOM, SquaredUp en Odoo. De meeste technische artikels zijn in het Engels geschreven.",
                  "Solutions and scripts from real projects around SCOM, SquaredUp and Odoo."))}
 <section class="section" style="padding-top: 0">
   <div class="container stack" style="--stack-gap: var(--spacing-8)">
