@@ -668,5 +668,5 @@ input[type="file"].input::file-selector-button { margin-right: var(--spacing-3);
 
 /* ---- Homepage: about me ------------------------------------------------ */
 .about-home { display: grid; gap: var(--spacing-8); align-items: center; }
-.about-home-photo { inline-size: 11rem; margin: 0; }
-@media (min-width: 48rem) { .about-home { grid-template-columns: auto 1fr; gap: var(--spacing-12); } .about-home-photo { inline-size: 13rem; } }
+.about-home-photo { inline-size: 8rem; margin: 0; }
+@media (min-width: 48rem) { .about-home { grid-template-columns: auto 1fr; gap: var(--spacing-12); } .about-home-photo { inline-size: 9rem; } }
