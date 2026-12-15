@@ -37,7 +37,7 @@ def cases(c) -> list[dict]:
                           "Built a management pack of my own that reads vCenter every 5 minutes with read-only rights. Hosts in maintenance stay quiet, and VMs that are switched off on purpose simply get a tag in vCenter."),
             "tech": ["SCOM", t("vCenter-API's", "vCenter APIs"), "SquaredUp"],
             "results": [
-                t("34 monitors en 25 prestatietellers voor de hele virtuele omgeving", "34 monitors and 25 performance counters for the whole virtual environment"),
+                t("47 monitors en 35 prestatietellers voor de hele virtuele omgeving", "47 monitors and 35 performance counters for the whole virtual environment"),
                 t("vCenter-alarmen worden SCOM-alerts die vanzelf sluiten", "vCenter alarms become SCOM alerts that close by themselves"),
                 t("Minder onverwachte downtime door betere monitoring", "Less unexpected downtime thanks to better monitoring"),
             ],
