@@ -526,7 +526,7 @@ input[type="file"].input::file-selector-button { margin-right: var(--spacing-3);
   color: inherit; text-decoration: none;
 }
 @media (min-width: 48rem) { .post-row { grid-template-columns: 9rem 1fr auto; } }
-.post-row__meta { display: flex; flex-wrap: wrap; gap: var(--spacing-1-5); align-self: start; padding-top: var(--spacing-0-5); }
+.post-row__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-1-5); align-self: start; padding-top: var(--spacing-0-5); }
 @media (max-width: 47.99rem) { .post-row__meta { grid-column: 1 / -1; } }
 .post-row__text { display: grid; gap: var(--spacing-1); }
 .post-row__text b { font-size: var(--font-size-lg); font-weight: var(--font-weight-semibold); line-height: 1.35; transition: color var(--duration-fast) var(--ease-standard); }

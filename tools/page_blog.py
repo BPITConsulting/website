@@ -70,6 +70,19 @@ def render_body(c, p: dict) -> str:
     return body
 
 
+MONTHS = {"nl": ["januari", "februari", "maart", "april", "mei", "juni", "juli", "augustus", "september", "oktober", "november", "december"],
+          "en": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]}
+
+
+def post_date(p: dict) -> str:
+    """<time> element for posts with a known publication date (only those with a real one)."""
+    if not p.get("date"):
+        return ""
+    y, m, d = (int(x) for x in p["date"].split("-"))
+    label = f"{d} {MONTHS[b.LANG][m - 1]} {y}" if b.LANG == "nl" else f"{d} {MONTHS['en'][m - 1]} {y}"
+    return f'<time datetime="{p["date"]}">{label}</time>'
+
+
 def post_rows(c, posts: list[dict]) -> str:
     t = b.t
     rows = []
@@ -80,7 +93,8 @@ def post_rows(c, posts: list[dict]) -> str:
             f'<span class="tag" title="{t("Artikel in het Nederlands", "Article in Dutch")}">NL</span>' if p["lang"] == "nl" and b.LANG == "en" else "")
         rows.append(
             f'<a class="post-row" href="{c.url(post_key(p))}">'
-            f'<span class="post-row__meta"><span class="tag">{name}</span>{lang_tag}</span>'
+            f'<span class="post-row__meta"><span class="tag">{name}</span>{lang_tag}'
+            f'{('<span class="supporting">' + post_date(p) + "</span>") if p.get("date") else ""}</span>'
             f'<span class="post-row__text"><b lang="{p["lang"]}">{html.escape(p["title"])}</b>'
             f'<span lang="{p["lang"]}">{html.escape(excerpt(p))}</span></span>'
             f'<span class="post-row__arrow">{icon("arrow-right")}</span></a>')
@@ -161,7 +175,7 @@ def page_post(c) -> str:
     <div class="post-main">
       <p class="breadcrumb"><a href="{c.url('blog')}">Blog</a> / <a href="{c.url(cat_key(p['category']))}">{name}</a></p>
       <h1 lang="{p['lang']}">{html.escape(p['title'])}</h1>
-      <p class="post-byline supporting">Bert Pinoy · BP IT Consulting{(' · ' + t('Artikel in het Engels', 'Article in English')) if p['lang'] == 'en' and b.LANG == 'nl' else ''}</p>
+      <p class="post-byline supporting">Bert Pinoy · BP IT Consulting{(' · ' + post_date(p)) if p.get('date') else ''}{(' · ' + t('Artikel in het Engels', 'Article in English')) if p['lang'] == 'en' and b.LANG == 'nl' else ''}</p>
       <div class="prose post-body" lang="{p['lang']}">{render_body(c, p)}</div>
     </div>
     <aside class="post-aside">
@@ -186,7 +200,8 @@ def page_post(c) -> str:
     c.ld.append({"@type": "BlogPosting", "@id": f"{url}#post", "headline": p["title"], "description": excerpt(p, 155),
                  "inLanguage": "nl-BE" if p["lang"] == "nl" else "en", "url": url, "mainEntityOfPage": {"@id": f"{url}#webpage"},
                  "image": f"{b.SITE_URL}/assets/img/og-{c.lang}.png", "author": {"@id": b.PERSON_ID},
-                 "publisher": {"@id": b.ORG_ID}, "about": name})
+                 "publisher": {"@id": b.ORG_ID}, "about": name}
+                | ({"datePublished": p["date"]} if p.get("date") else {}))
     return b.layout(c, p["title"], excerpt(p, 155), body)
 
 
