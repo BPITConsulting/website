@@ -76,10 +76,17 @@ the Azure CLI, Node.js and the Exchange Online module.
    (Function App → Log stream, or Application Insights); usually the permission from
    step 2 has not applied yet.
 
-4. **Connect the website:** set `CONTACT_ENDPOINT` in `tools/build.py` to the endpoint and
-   push to `main`. The forms then send directly, and the 3D-print form gets a file field.
+4. **Connect the website:** `CONTACT_ENDPOINT` in `tools/build.py` holds the endpoint
+   (connected since December 2026). The forms then send directly, and the 3D-print form has a file field.
 
 To update the code later, run `./deploy.sh` again.
+
+### Live setup (December 2026)
+
+- Sender: `hello@bpit.consulting` (the mailbox; `hello@bpitconsulting.be` is an alias), recipient `hello@bpitconsulting.be`.
+- Exchange RBAC was set for both the managed identity and an app registration
+  (`bpitconsulting-contact-form`). When the `GRAPH_*` app settings exist, the function uses the app registration.
+- Permissions took about 2 hours to apply after `setup-mail.ps1`; until then Graph answers 403 `ErrorAccessDenied`.
 
 ### If RBAC for Applications refuses the managed identity
 
