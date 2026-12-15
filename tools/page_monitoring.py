@@ -208,8 +208,8 @@ def page_monitoring(c: b.Ctx) -> str:
         <p>{t("SCOM 2019 krijgt geen nieuwe functies meer. Ik breng uw omgeving naar een nieuwe versie, en ruim meteen op wat niet meer nodig is.",
               "SCOM 2019 no longer gets new features. I move your environment to a newer version, and clean up what is no longer needed along the way.")}</p>
         <ul class="checklist">{migration}</ul>
-        <p class="supporting">{t("Ervaring: migratie van SCOM 2019 naar 2022 bij een vakbond, en de voorbereiding ervan bij een internationale retailgroep.",
-                                  "Experience: migration from SCOM 2019 to 2022 at a trade union, and preparing it at an international retail group.")}</p>
+        <p class="supporting">{t("Ervaring: migraties van SCOM 2019 naar 2022 bij verschillende klanten.",
+                                  "Experience: migrations from SCOM 2019 to 2022 for several clients.")}</p>
       </article>
     </div>
     <div><a class="btn btn--primary" href="{c.url('contact')}">{t("Vraag een voorstel aan", "Ask for a proposal")} {icon('arrow-right', 'arrow')}</a></div>
