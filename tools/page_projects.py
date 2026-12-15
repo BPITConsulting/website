@@ -120,8 +120,8 @@ def page_projects(c) -> str:
                     body)
 
 
-def home_block(c) -> str:
-    """'Side projects' teaser for the home page, below the blog block."""
+def teaser_cards(c) -> str:
+    """The two project cards linking to their section on the projects page (home and about page)."""
     t, e = b.t, b.e
     img = lambda p: c.asset("img/projects/" + p)  # noqa: E731
     cards = [
@@ -140,6 +140,12 @@ def home_block(c) -> str:
         f'<span class="project-teaser__body"><span class="tag">{tag}</span><b>{title}</b><span>{text}</span></span>'
         f'<span class="project-teaser__arrow">{icon("arrow-right")}</span></a>'
         for i, (key, src, w, h, tag, title, text, alt) in enumerate(cards))
+    return f'<div class="project-teasers">{html_cards}</div>'
+
+
+def home_block(c) -> str:
+    """'Side projects' teaser for the home page, below the blog block."""
+    t = b.t
     return f"""
 <section class="section section--muted" aria-labelledby="projects-title">
   <div class="container stack" style="--stack-gap: var(--spacing-6)">
@@ -148,7 +154,7 @@ def home_block(c) -> str:
       <h2 id="projects-title">{t("Wat ik bouw in mijn vrije tijd", "What I build in my spare time")}</h2>
       <p>{t("Twee eigen apps rond mijn hobby's, allebei online en te proberen.", "Two apps of my own around my hobbies, both online and ready to try.")}</p>
     </div>
-    <div class="project-teasers">{html_cards}</div>
+    {teaser_cards(c)}
     <div><a class="btn btn--secondary" href="{c.url('projects')}">{t("Meer over mijn projecten", "More about my projects")} {icon('arrow-right', 'arrow')}</a></div>
   </div>
 </section>"""

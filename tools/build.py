@@ -1072,6 +1072,13 @@ def page_about(c: Ctx) -> str:
         <h2>{t("Waar ik het verschil maak", "Where I make the difference")}</h2>
         <div class="rows">{focus_html}</div>
       </div>
+      <div class="stack" style="--stack-gap: var(--spacing-4)">
+        <h2>{t("Naast het werk", "Outside work")}</h2>
+        <p class="text-secondary">{t("Ook in mijn vrije tijd bouw ik graag: eigen apps rond voetbal en triatlon, die allebei online staan en te proberen zijn.",
+                                     "In my spare time I like to build too: apps of my own around football and triathlon, both online and ready to try.")}</p>
+        {page_projects.teaser_cards(c)}
+        <p><a href="{c.url('projects')}">{t("Meer over mijn eigen projecten", "More about my side projects")}</a></p>
+      </div>
       <div class="callout callout--accent">
         <span class="icon-tile">{icon('target')}</span>
         <p>{t("Benieuwd waar de grootste winst zit in uw bedrijf? Laten we samen kijken.",
