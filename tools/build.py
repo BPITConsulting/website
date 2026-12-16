@@ -622,8 +622,10 @@ def page_home(c: Ctx) -> str:
     <div class="hero-copy">
       <span class="eyebrow">{t("Microsoft- en Odoo-consultant in Wevelgem", "Microsoft and Odoo consultant in Belgium")}</span>
       <h1 class="display">{t("Microsoft-infrastructuur <em>die gewoon werkt.</em>", "Microsoft infrastructure <em>that simply works.</em>")}</h1>
-      <p class="lead">{t("Ik ben Bert Pinoy. Al meer dan 15 jaar help ik IT-teams met Microsoft System Center: monitoring met SCOM, endpointbeheer met SCCM en Intune, en de Windows-infrastructuur eronder. En voor kmo's ben ik officiële Odoo learning partner.",
-                         "I'm Bert Pinoy. For more than 15 years I've been helping IT teams with Microsoft System Center: monitoring with SCOM, endpoint management with SCCM and Intune, and the Windows infrastructure underneath. And for SMEs, I'm an official Odoo learning partner.")}</p>
+      <p class="lead">{t("Ik ben Bert Pinoy. Al meer dan 15 jaar help ik IT-teams met SCOM-monitoring, SCCM, Intune en Windows-infrastructuur.",
+                         "I'm Bert Pinoy. For more than 15 years I've been helping IT teams with SCOM monitoring, SCCM, Intune and Windows infrastructure.")}</p>
+      <p class="lead">{t("Daarnaast begeleid ik kmo's als officiële Odoo Learning Partner bij hun digitalisering.",
+                         "I also guide SMEs through their digitalisation as an official Odoo Learning Partner.")}</p>
       <div class="cluster">
         <a class="btn btn--primary" href="#services">{t("Microsoft-diensten", "Microsoft services")} {icon('arrow-right', 'arrow')}</a>
         <a class="btn btn--secondary" href="{c.url('odoo')}">{t("Odoo voor kmo's", "Odoo for SMEs")}</a>
