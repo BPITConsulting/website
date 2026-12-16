@@ -570,14 +570,14 @@ def page_home(c: Ctx) -> str:
         f'<img class="track-badge" src="{c.asset("img/odoo-learning-partner.svg")}" alt="{t("Officiële Odoo Learning Partner", "Official Odoo Learning Partner")}" width="128" height="64">')
     sc_track = track(
         "server", t("Voor IT-teams", "For IT teams"), t("Microsoft System Center", "Microsoft System Center"),
-        t("Meer dan 15 jaar ervaring met SCOM, SCCM en de Windows-infrastructuur eronder, bij retailers, overheid en andere organisaties. Volledig op afstand.",
-          "More than 15 years of experience with SCOM, SCCM and the Windows infrastructure underneath, at retailers, government and other organisations. Fully remote."),
-        [t("SCOM-implementatie en migratie naar 2022 en 2025", "SCOM implementation and migration to 2022 and 2025"),
-         t("Maatwerk management packs en SquaredUp-dashboards", "Custom management packs and SquaredUp dashboards"),
-         t("Endpointbeheer met SCCM en Intune: Windows, updates en software", "Endpoint management with SCCM and Intune: Windows, updates and software"),
-         t("Windows Server, Active Directory, PKI en PowerShell-automatisatie", "Windows Server, Active Directory, PKI and PowerShell automation"),
+        t("Monitoring, beheer en updates van uw Windows-omgeving, met meer dan 15 jaar ervaring. Volledig op afstand.",
+          "Monitoring, management and updates for your Windows environment, with more than 15 years of experience. Fully remote."),
+        [t("Monitoring met SCOM, van implementatie tot migratie", "Monitoring with SCOM, from implementation to migration"),
+         t("SCOM health check aan een vaste prijs van ", "SCOM health check at a fixed price of ") + page_monitoring.eur(1950),
+         t("Updates en toestellen beheren met SCCM en Intune", "Updates and devices managed with SCCM and Intune"),
+         t("Dashboards in SquaredUp, op maat van uw team", "SquaredUp dashboards tailored to your team"),
          f'<a href="{c.url("vmware")}">' + t("Eigen VMware vSphere-management pack voor SCOM", "In-house VMware vSphere management pack for SCOM") + "</a>"],
-        f'<p class="track-price">{t("SCOM health check", "SCOM health check")} <b>{page_monitoring.eur(1950)}</b> {t("vaste prijs, excl. btw", "fixed price, excl. VAT")}</p>',
+        "",
         f'<a class="btn btn--primary btn--sm" href="{c.url("monitoring")}">{t("Monitoring met SCOM", "Monitoring with SCOM")} {icon("arrow-right", "arrow")}</a>'
         f'<a class="btn btn--secondary btn--sm" href="{c.url("sccm")}">SCCM &amp; Intune</a>')
 
