@@ -255,6 +255,9 @@ def cta_band(c: Ctx, topic: str | None = None) -> str:
                  "Tell me where things get stuck today, in your business or in your IT environment. I'm happy to look at where the biggest gain is, with no obligation.")
         buttons = (f'<a class="btn btn--primary" href="{c.url("contact")}">{t("Neem contact op", "Get in touch")} {icon("arrow-right", "arrow")}</a>'
                    f'<a class="btn btn--secondary" href="mailto:{COMPANY["email"]}">{icon("mail")} {COMPANY["email"]}</a>')
+    note = ""
+    if topic == "home":
+        note = f'\n      <p class="cta-note">{t("Vrijblijvend kennismakingsgesprek · Rechtstreeks met Bert", "No-obligation introductory call · Directly with Bert")}</p>'
     return f"""
 <section class="section" aria-labelledby="cta-title">
   <div class="container">
@@ -263,7 +266,7 @@ def cta_band(c: Ctx, topic: str | None = None) -> str:
       <p>{text}</p>
       <div class="cluster">
         {buttons}
-      </div>
+      </div>{note}
     </div>
   </div>
 </section>"""

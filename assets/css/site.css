@@ -377,6 +377,7 @@ p { text-wrap: pretty; }
 }
 .cta-band h2 { font-size: var(--font-size-3xl); max-width: 18ch; letter-spacing: -0.025em; }
 .cta-band p { max-width: 46ch; opacity: 0.8; font-size: var(--font-size-lg); }
+.cta-band .cta-note { font-size: var(--font-size-sm); opacity: 0.75; }
 .cta-band .btn--primary { --btn-bg: var(--color-brand); --btn-fg: #111111; }
 .cta-band .btn--secondary { --btn-bg: transparent; --btn-fg: var(--color-text-inverted); --btn-border: color-mix(in srgb, var(--color-text-inverted) 30%, transparent); }
 .cta-band .btn--secondary::after { background: color-mix(in srgb, var(--color-text-inverted) 10%, transparent); }
