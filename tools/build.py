@@ -185,8 +185,8 @@ def footer(c: Ctx) -> str:
     <div class="footer-grid">
       <div class="footer-about">
         <a class="brand brand--footer" href="{c.url('home')}" aria-label="BP IT Consulting">{logo(c)}</a>
-        <p>{t("Consultancy met toegevoegde waarde voor uw business, zodat u zich kan focussen op wat echt belangrijk is.",
-              "Consultancy that adds real value to your business, so you can focus on what really matters.")}</p>
+        <p>{t("Stabiele IT, slimme processen, één aanspreekpunt.",
+              "Stable IT, smart processes, one point of contact.")}</p>
       </div>
       <div>
         <h2>{t("Diensten", "Services")}</h2>
