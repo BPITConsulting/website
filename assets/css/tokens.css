@@ -123,7 +123,7 @@
   --font-family-body: "Figtree", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-family-heading: var(--font-family-body);
   --font-family-code: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  --font-size-sm: 0.8125rem;   /* 13 */
+  --font-size-sm: 0.875rem;    /* 14 */
   --font-size-base: 1rem;      /* 16 */
   --font-size-lg: 1.25rem;     /* 20 */
   --font-size-xl: 1.5625rem;   /* 25 */
