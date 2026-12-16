@@ -485,9 +485,9 @@ def why_cards() -> str:
         ("layers", t("Software én infrastructuur", "Software and infrastructure"),
          t("Ik ken zowel de bedrijfssoftware als de servers, netwerken en monitoring eronder. Problemen los ik op waar ze ontstaan.",
            "I know both the business software and the servers, networks and monitoring underneath. I fix problems where they start.")),
-        ("target", t("Duidelijke afspraken", "Clear agreements"),
-         t("Vaste prijzen waar het kan, zoals de SCOM health check. Werk in regie alleen na een heldere inschatting vooraf.",
-           "Fixed prices where possible, like the SCOM health check. Time-and-materials work only after a clear estimate up front.")),
+        ("target", t("Duidelijke afspraken, zonder verrassingen", "Clear agreements, no surprises"),
+         t("Vooraf een heldere scope, transparante communicatie en regelmatige opvolging. U weet wat er gebeurt, wanneer en waarom.",
+           "A clear scope up front, transparent communication and regular follow-up. You know what is happening, when and why.")),
     ]
     return "".join(
         f'<article class="card" data-reveal style="--reveal-delay:{i * 80}ms"><span class="icon-tile">{icon(ic)}</span>'
