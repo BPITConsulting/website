@@ -539,6 +539,8 @@ def about_block(c: Ctx) -> str:
                          "I'm Bert Pinoy, managing director and sole consultant of BP IT Consulting in Wevelgem, Belgium. At RealDolmen I built SCCM and SCOM environments from 2010 to 2019; since then I've done so as an independent consultant, alongside Odoo projects for SMEs.")}</p>
       <p class="text-secondary">{t("Geen wisselende consultants of onnodige tussenpersonen. U werkt rechtstreeks met de specialist die uw omgeving kent en beheert.",
                                   "No rotating consultants or unnecessary intermediaries. You work directly with the specialist who knows and manages your environment.")}</p>
+      <p class="text-secondary">{t("Beschikbaar voor projectmatige opdrachten, technische ondersteuning en langdurige consultancy, zowel op afstand als ter plaatse.",
+                                  "Available for project-based assignments, technical support and long-term consultancy, both remotely and on site.")}</p>
       <div class="cluster" style="--cluster-gap: var(--spacing-2)">{tags}</div>
       <div class="cluster">
         <a class="btn btn--secondary" href="{c.url('about')}">{t("Meer over mij", "More about me")} {icon('arrow-right', 'arrow')}</a>
