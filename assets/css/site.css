@@ -631,15 +631,22 @@ input[type="file"].input::file-selector-button { margin-right: var(--spacing-3);
 .browser img { display: block; inline-size: 100%; block-size: auto; }
 
 /* Home: side projects teaser */
-.project-teasers { display: grid; gap: var(--spacing-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); }
+.project-teasers { display: grid; gap: var(--spacing-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
 .project-teaser { flex-direction: row; align-items: center; gap: var(--spacing-5); color: inherit; text-decoration: none; }
 .project-teaser:hover { border-color: var(--color-accent); }
-.project-teaser__img { flex: none; inline-size: 7.5rem; block-size: 7.5rem; overflow: hidden; border-radius: var(--radius-element); border: 1px solid var(--color-border); }
+.project-teaser__img { flex: none; inline-size: 6rem; block-size: 6rem; overflow: hidden; border-radius: var(--radius-element); border: 1px solid var(--color-border); }
 .project-teaser__img img { inline-size: 100%; block-size: 100%; object-fit: cover; object-position: top center; display: block; }
 .project-teaser__body { display: flex; flex-direction: column; gap: var(--spacing-1); min-inline-size: 0; }
 .project-teaser__body .tag { align-self: flex-start; }
 .project-teaser__body b { font-weight: var(--font-weight-semibold); }
 .project-teaser__body span:last-child { color: var(--color-text-secondary); font-size: var(--font-size-sm); }
+.cn-variants { display: grid; gap: var(--spacing-6); grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+.cn-variant { gap: var(--spacing-4); }
+.cn-variant img { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border-radius: var(--radius-element); border: 1px solid var(--color-border); }
+.cn-variant h3 { font-size: var(--font-size-lg); }
+.cn-variant p { color: var(--color-text-secondary); }
+.cn-variant .cluster { margin-top: auto; align-items: center; }
+.cn-gh { font-size: var(--font-size-sm); font-weight: var(--font-weight-semibold); }
 .project-teaser__arrow { margin-left: auto; color: var(--color-icon-secondary); }
 .project-teaser__arrow svg { inline-size: 1.25rem; block-size: 1.25rem; }
 @media (max-width: 30rem) {

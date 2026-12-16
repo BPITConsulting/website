@@ -7,6 +7,10 @@ b = None  # set by build.py to the running build module (shared LANG state)
 
 MATCHPULS = "https://matchpuls.be/"
 GARMIN = "https://garmin.bpitconsulting.be/"
+CN_GH = "https://github.com/bertpinoy/"
+CN_HAMMERHEAD = "https://chromewebstore.google.com/detail/climbnamer-for-hammerhead/kjaaciimnhgoclngjofflbpaheanemjo"
+CN_GARMIN = "https://chromewebstore.google.com/detail/climbnamer-for-garmin-con/ejokejjhepoeeebomjahihncemjbmfda"
+CN_KAROO = "https://github.com/bertpinoy/ClimbNamer-Karoo/releases/latest"
 
 
 def checklist(items: list[str]) -> str:
@@ -80,8 +84,77 @@ def page_projects(c) -> str:
   </div>
 </section>"""
 
+    climbnamer = f"""
+<section class="section" id="climbnamer" aria-labelledby="climbnamer-title">
+  <div class="container">
+    <div class="project">
+      <div class="project-copy stack" data-reveal>
+        <span class="eyebrow">{t("Fietsen · open source", "Cycling · open source")}</span>
+        <h2 id="climbnamer-title">ClimbNamer</h2>
+        <p class="project-sub">{t("Elke helling op je route met naam", "Every climb on your route, by name")}</p>
+        <p>{t("Routeplanners tonen hellingen als \u201cklim 1\u201d of \u201cklim 2\u201d. ClimbNamer zoekt er de echte naam bij, zoals Kemmelberg of Rodeberg, uit OpenStreetMap: de top of pas bij de top van de klim, anders de straat, anders \u201cklim bij\u201d het dichtste dorp.",
+              "Route planners show climbs as \u201cclimb 1\u201d or \u201cclimb 2\u201d. ClimbNamer finds the real name, such as Kemmelberg or Rodeberg, from OpenStreetMap: the summit or pass at the top of the climb, otherwise the road, otherwise \u201cclimb near\u201d the closest village.")}</p>
+        {checklist([
+            t("Ongeveer 1.150 Benelux-toppen zitten al ingebouwd", "About 1,150 Benelux summits are built in"),
+            t("Een naam aanpassen kan met één klik", "Renaming a climb takes one click"),
+            t("Geen account, geen analytics, geen server", "No account, no analytics, no server"),
+            t("Open source onder de Apache 2.0-licentie", "Open source under the Apache 2.0 licence"),
+        ])}
+      </div>
+      <figure class="browser" data-reveal style="--reveal-delay: 80ms">
+        <div class="browser-bar" aria-hidden="true"><span></span><span></span><span></span><b>connect.garmin.com</b></div>
+        <img src="{img('climbnamer-garmin.webp')}" width="1280" height="800" loading="lazy"
+          alt="{e(t('ClimbNamer in Garmin Connect: vijf benoemde hellingen in een lijst, op de kaart en op het hoogteprofiel', 'ClimbNamer in Garmin Connect: five named climbs in a list, on the map and on the elevation chart'))}">
+      </figure>
+    </div>
+    <div class="cn-variants" style="margin-top: var(--spacing-12)">
+      <article class="card cn-variant" data-reveal>
+        <img src="{img('climbnamer-hammerhead.webp')}" width="1280" height="800" loading="lazy"
+          alt="{e(t('ClimbNamer op het Hammerhead Dashboard: drie benoemde hellingen naast de route', 'ClimbNamer on the Hammerhead Dashboard: three named climbs next to the route'))}">
+        <div class="stack" style="--stack-gap: var(--spacing-2)">
+          <h3>Hammerhead Dashboard</h3>
+          <p>{t("Browserextensie voor Chrome en Edge die de hellingen op je routes en ritten in het Hammerhead Dashboard benoemt.",
+                "Browser extension for Chrome and Edge that names the climbs on your routes and rides in the Hammerhead Dashboard.")}</p>
+        </div>
+        <div class="cluster">
+          <a class="btn btn--secondary" href="{CN_HAMMERHEAD}" target="_blank" rel="noopener">Chrome Web Store {icon('arrow-up-right', 'arrow')}</a>
+          <a class="cn-gh" href="{CN_GH}ClimbNamer" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </article>
+      <article class="card cn-variant" data-reveal style="--reveal-delay: 80ms">
+        <img src="{img('climbnamer-karoo.webp')}" width="1280" height="791" loading="lazy"
+          alt="{e(t('ClimbNamer op de Hammerhead Karoo: de volgende klim in een dataveld, een melding voor de klim en de klim zelf', 'ClimbNamer on the Hammerhead Karoo: the next climb in a data field, an alert before the climb and the climb itself'))}">
+        <div class="stack" style="--stack-gap: var(--spacing-2)">
+          <h3>Hammerhead Karoo</h3>
+          <p>{t("Extensie op de fietscomputer zelf: de naam in een dataveld, een melding voor de klim en labels op de kaart. Werkt ook offline.",
+                "Extension on the bike computer itself: the name in a data field, an alert before the climb and labels on the map. Works offline too.")}</p>
+        </div>
+        <div class="cluster">
+          <a class="btn btn--secondary" href="{CN_KAROO}" target="_blank" rel="noopener">{t("Download de APK", "Download the APK")} {icon('arrow-up-right', 'arrow')}</a>
+          <a class="cn-gh" href="{CN_GH}ClimbNamer-Karoo" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </article>
+      <article class="card cn-variant" data-reveal style="--reveal-delay: 160ms">
+        <img src="{img('climbnamer-garmin-course.webp')}" width="1280" height="800" loading="lazy"
+          alt="{e(t('ClimbNamer in Garmin Connect met benoemde hellingen op kaart en hoogteprofiel', 'ClimbNamer in Garmin Connect with named climbs on the map and the elevation chart'))}">
+        <div class="stack" style="--stack-gap: var(--spacing-2)">
+          <h3>Garmin Connect &amp; Strava</h3>
+          <p>{t("Browserextensie die zelf de hellingen op een parcours of route zoekt, ze benoemt en ze op het hoogteprofiel en de kaart toont.",
+                "Browser extension that detects the climbs on a course or route itself, names them and shows them on the elevation chart and the map.")}</p>
+        </div>
+        <div class="cluster">
+          <a class="btn btn--secondary" href="{CN_GARMIN}" target="_blank" rel="noopener">Chrome Web Store {icon('arrow-up-right', 'arrow')}</a>
+          <a class="cn-gh" href="{CN_GH}ClimbNamer-Garmin" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </article>
+    </div>
+    <p class="supporting" style="margin-top: var(--spacing-6)">{t("Hammerhead, Garmin en Strava zijn merken van hun respectieve eigenaars. ClimbNamer is niet verbonden aan Hammerhead, SRAM, Garmin of Strava. Kaartgegevens © OpenStreetMap-bijdragers.",
+                             "Hammerhead, Garmin and Strava are trademarks of their respective owners. ClimbNamer is not affiliated with Hammerhead, SRAM, Garmin or Strava. Map data © OpenStreetMap contributors.")}</p>
+  </div>
+</section>"""
+
     why = f"""
-<section class="section" aria-labelledby="why-title">
+<section class="section section--muted" aria-labelledby="why-title">
   <div class="container">
     <div class="callout callout--accent" data-reveal>
       <span class="icon-tile">{icon('wrench')}</span>
@@ -96,9 +169,9 @@ def page_projects(c) -> str:
 </section>"""
 
     body = b.page_header(c, t("Projecten", "Projects"), t("Eigen projecten", "Side projects"),
-                         t("Naast mijn werk voor klanten bouw ik eigen apps rond mijn hobby's: voetbal en triatlon. Ze zijn allebei online en te proberen.",
-                           "Besides my work for clients, I build my own apps around my hobbies: football and triathlon. Both are online and ready to try.")) \
-        + matchpuls + garmin + why
+                         t("Naast mijn werk voor klanten bouw ik eigen apps rond mijn hobby's: voetbal, triatlon en fietsen. Ze zijn allemaal online en te proberen.",
+                           "Besides my work for clients, I build my own apps around my hobbies: football, triathlon and cycling. They are all online and ready to try.")) \
+        + matchpuls + garmin + climbnamer + why
 
     url = c.abs_url(c.key, c.lang)
     c.crumb_name = t("Eigen projecten", "Side projects")
@@ -114,9 +187,14 @@ def page_projects(c) -> str:
                                   "Free web app with training load, a heatmap, power curves and sleep from your own Garmin data."),
                  "author": {"@id": b.PERSON_ID}, "publisher": {"@id": b.ORG_ID},
                  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}})
-    return b.layout(c, t("Eigen projecten: Matchpuls en Garmin-trainingsoverzicht", "Side projects: Matchpuls and a Garmin training overview"),
-                    t("Eigen apps van Bert Pinoy: Matchpuls om jeugdvoetbalwedstrijden live te volgen, en een gratis trainingsoverzicht voor Garmin Connect.",
-                      "Bert Pinoy's own apps: Matchpuls to follow youth football matches live, and a free training overview for Garmin Connect."),
+    c.ld.append({"@type": "SoftwareApplication", "@id": f"{url}#climbnamer", "name": "ClimbNamer", "url": CN_GH + "ClimbNamer",
+                 "applicationCategory": "SportsApplication", "operatingSystem": "Chrome, Edge, Hammerhead Karoo",
+                 "description": t("Benoemt de hellingen op fietsroutes in Garmin Connect, Strava, het Hammerhead Dashboard en op de Hammerhead Karoo, met namen uit OpenStreetMap.",
+                                  "Names the climbs on cycling routes in Garmin Connect, Strava, the Hammerhead Dashboard and on the Hammerhead Karoo, with names from OpenStreetMap."),
+                 "author": {"@id": b.PERSON_ID}, "license": "https://www.apache.org/licenses/LICENSE-2.0"})
+    return b.layout(c, t("Eigen projecten: Matchpuls, Garmin-trainingsoverzicht en ClimbNamer", "Side projects: Matchpuls, a Garmin training overview and ClimbNamer"),
+                    t("Eigen apps van Bert Pinoy: Matchpuls om jeugdvoetbalwedstrijden live te volgen, een gratis trainingsoverzicht voor Garmin Connect en ClimbNamer om hellingen te benoemen.",
+                      "Bert Pinoy's own apps: Matchpuls to follow youth football matches live, a free training overview for Garmin Connect and ClimbNamer to name climbs."),
                     body)
 
 
@@ -133,6 +211,10 @@ def teaser_cards(c) -> str:
          t("Gratis web-app met trainingsbelasting, heatmap, vermogenscurves en slaap uit je eigen Garmin-gegevens.",
            "Free web app with training load, a heatmap, power curves and sleep from your own Garmin data."),
          t("Het trainingsoverzicht met demodata", "The training overview with demo data")),
+        ("climbnamer", "climbnamer-thumb.webp", "240", "240", t("Fietsen", "Cycling"), "ClimbNamer",
+         t("Echte namen voor de hellingen op je route, in Garmin Connect, Strava, het Hammerhead Dashboard en op de Karoo.",
+           "Real names for the climbs on your route, in Garmin Connect, Strava, the Hammerhead Dashboard and on the Karoo."),
+         t("ClimbNamer op de Karoo tijdens de Kemmelberg", "ClimbNamer on the Karoo while climbing the Kemmelberg")),
     ]
     html_cards = "".join(
         f'<a class="card project-teaser" href="{c.url("projects", anchor=key)}" data-reveal style="--reveal-delay:{i * 80}ms">'
@@ -152,7 +234,7 @@ def home_block(c) -> str:
     <div class="section-head" style="margin-bottom: 0">
       <span class="eyebrow">{t("Eigen projecten", "Side projects")}</span>
       <h2 id="projects-title">{t("Technologie stopt niet na de werkuren", "Technology doesn't stop after working hours")}</h2>
-      <p>{t("Twee eigen apps rond mijn hobby's, allebei online en te proberen.", "Two apps of my own around my hobbies, both online and ready to try.")}</p>
+      <p>{t("Eigen apps en extensies rond mijn hobby's, allemaal online en te proberen.", "Apps and extensions of my own around my hobbies, all online and ready to try.")}</p>
     </div>
     {teaser_cards(c)}
     <div><a class="btn btn--secondary" href="{c.url('projects')}">{t("Meer over mijn projecten", "More about my projects")} {icon('arrow-right', 'arrow')}</a></div>
