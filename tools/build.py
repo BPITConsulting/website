@@ -570,8 +570,8 @@ def page_home(c: Ctx) -> str:
         f'<img class="track-badge" src="{c.asset("img/odoo-learning-partner.svg")}" alt="{t("Officiële Odoo Learning Partner", "Official Odoo Learning Partner")}" width="128" height="64">')
     sc_track = track(
         "server", t("Voor IT-teams", "For IT teams"), t("Microsoft System Center", "Microsoft System Center"),
-        t("Monitoring, beheer en updates van uw Windows-omgeving, met meer dan 15 jaar ervaring. Volledig op afstand.",
-          "Monitoring, management and updates for your Windows environment, with more than 15 years of experience. Fully remote."),
+        t("Monitoring, beheer en updates van uw Windows-omgeving, met meer dan 15 jaar ervaring.",
+          "Monitoring, management and updates for your Windows environment, with more than 15 years of experience."),
         [t("Monitoring met SCOM, van implementatie tot migratie", "Monitoring with SCOM, from implementation to migration"),
          t("SCOM health check aan een vaste prijs van ", "SCOM health check at a fixed price of ") + page_monitoring.eur(1950),
          t("Updates en toestellen beheren met SCCM en Intune", "Updates and devices managed with SCCM and Intune"),
