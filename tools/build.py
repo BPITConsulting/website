@@ -231,6 +231,9 @@ def footer(c: Ctx) -> str:
 
 CTA_TOPICS = {
     # topic: (title, text) for a page-specific closing call to action with a booking button
+    "home": (("Een IT-uitdaging of Odoo-project?", "An IT challenge or an Odoo project?"),
+             ("Van een gerichte SCOM health check tot een volledige implementatie. Vertel me waar u tegenaan loopt en we bekijken samen de mogelijkheden.",
+              "From a focused SCOM health check to a full implementation. Tell me what you are running into and we will look at the options together.")),
     "monitoring": (("Hulp nodig met SCOM-monitoring?", "Need help with SCOM monitoring?"),
                    ("Te veel ruis, een migratie op de planning of een management pack op maat? Plan een vrijblijvende kennismaking van 30 minuten en vertel me waar het knelt.",
                     "Too much noise, a migration on the horizon or a custom management pack? Book a free 30-minute introductory call and tell me where things get stuck.")),
@@ -673,7 +676,7 @@ def page_home(c: Ctx) -> str:
 {about_block(c)}
 {page_blog.latest_block(c, tuple(page_blog.CATEGORIES))}
 {page_projects.home_block(c)}
-{cta_band(c)}"""
+{cta_band(c, "home")}"""
     return layout(c, t("BP IT Consulting · SCOM-, SCCM- en Odoo-consultant in Wevelgem", "BP IT Consulting · SCOM, SCCM and Odoo consultant, Belgium"),
                   t("SCOM-, SCCM- en Intune-consultant met 15+ jaar ervaring in Microsoft-infrastructuur, in Wevelgem. Ook officiële Odoo learning partner voor kmo's.",
                     "SCOM, SCCM and Intune consultant with 15+ years of experience in Microsoft infrastructure, in Belgium. Also an official Odoo learning partner for SMEs."),
