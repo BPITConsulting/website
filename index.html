@@ -25,7 +25,7 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=efde02ba84">
 <link rel="preload" href="assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/tokens.css?v=ae6b39d059">
-<link rel="stylesheet" href="assets/css/site.css?v=6b54f8c7fb">
+<link rel="stylesheet" href="assets/css/site.css?v=b820f13319">
 <script>try{var m=localStorage.getItem("bpit-theme");if(m)document.documentElement.dataset.theme=m}catch(_){}</script>
 <script src="assets/js/site.js?v=57ca854d73" defer></script>
 <script async src="https://plausible.io/js/pa-h3RH0-Z1JlqJ1YJIdvRC6.js"></script>
@@ -141,7 +141,7 @@
     <div class="section-head">
       <span class="eyebrow">Uit de praktijk</span>
       <h2 id="cases-title">Recente opdrachten</h2>
-      <p class="lead">Drie opdrachten uit het voorbije jaar. Klantnamen laat ik weg, de aanpak en het resultaat niet.</p>
+      <p class="lead">Een greep uit recente opdrachten. Klantnamen laat ik weg, de aanpak en het resultaat niet.</p>
     </div>
     <div class="cases">
       <article class="card case" id="case-scom-migratie" data-reveal>
@@ -176,6 +176,17 @@
           <div class="case-result"><dt>Resultaat</dt><dd><ul class="checklist"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span>Problemen per distributiepunt in één oogopslag</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span>Minder problemen bij de installatie van updates</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span>Betere opvolging van de gezondheid van de omgeving</span></li></ul></dd></div>
         </dl>
         
+      </article>
+      <article class="card case" id="case-patch-dashboards" data-reveal>
+        <div class="case-head"><span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1Z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="case-sector">Meerdere klanten</span></div>
+        <h3>Patch-compliance in één oogopslag</h3>
+        <dl class="case-body">
+          <div><dt>Uitdaging</dt><dd>Na een kritieke update, zoals voor de IIS-lekken van december, wil iedereen meteen weten welke servers al gepatcht zijn. In de SCCM-console is dat niet snel terug te vinden.</dd></div>
+          <div><dt>Aanpak</dt><dd>SquaredUp-dashboards gebouwd die via de SQL-integratie rechtstreeks de SCCM-database lezen: per groep servers een donut, en een lijst met de niet-compliant servers bovenaan. Voor klanten zonder SquaredUp: SSRS-rapporten op dezelfde gegevens.</dd></div>
+          <div><dt>Technologie</dt><dd class="case-tech"><span class="tag">SCCM</span><span class="tag">SquaredUp</span><span class="tag">SQL</span><span class="tag">SSRS</span></dd></div>
+          <div class="case-result"><dt>Resultaat</dt><dd><ul class="checklist"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span>Servers die nog updates missen of op een herstart wachten, springen er meteen uit</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span>Beheerteam en management kijken naar hetzelfde overzicht</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span>Ook bruikbaar bij de gewone maandelijkse patchronde</span></li></ul></dd></div>
+        </dl>
+        <a class="case-link" href="blog/squaredup-5/iis-lekken-december-patchcompliance-squaredup-12/">Lees meer over de dashboards <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
       </article></div>
   </div>
 </section>

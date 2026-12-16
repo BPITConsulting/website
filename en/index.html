@@ -25,7 +25,7 @@
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png?v=efde02ba84">
 <link rel="preload" href="../assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/tokens.css?v=ae6b39d059">
-<link rel="stylesheet" href="../assets/css/site.css?v=6b54f8c7fb">
+<link rel="stylesheet" href="../assets/css/site.css?v=b820f13319">
 <script>try{var m=localStorage.getItem("bpit-theme");if(m)document.documentElement.dataset.theme=m}catch(_){}</script>
 <script src="../assets/js/site.js?v=57ca854d73" defer></script>
 <script async src="https://plausible.io/js/pa-h3RH0-Z1JlqJ1YJIdvRC6.js"></script>
@@ -141,7 +141,7 @@
     <div class="section-head">
       <span class="eyebrow">From practice</span>
       <h2 id="cases-title">Recent assignments</h2>
-      <p class="lead">Three assignments from the past year. I leave out client names, not the approach and the result.</p>
+      <p class="lead">A selection of recent assignments. I leave out client names, not the approach and the result.</p>
     </div>
     <div class="cases">
       <article class="card case" id="case-scom-migratie" data-reveal>
@@ -176,6 +176,17 @@
           <div class="case-result"><dt>Result</dt><dd><ul class="checklist"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span>Problems per distribution point at a glance</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span>Fewer problems when installing updates</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span>Better follow-up of the environment's health</span></li></ul></dd></div>
         </dl>
         
+      </article>
+      <article class="card case" id="case-patch-dashboards" data-reveal>
+        <div class="case-head"><span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1Z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="case-sector">Several clients</span></div>
+        <h3>Patch compliance at a glance</h3>
+        <dl class="case-body">
+          <div><dt>Challenge</dt><dd>After a critical update, such as the one for the December IIS vulnerabilities, everyone wants to know right away which servers are already patched. The SCCM console does not show that quickly.</dd></div>
+          <div><dt>Approach</dt><dd>Built SquaredUp dashboards that read the SCCM database directly through the SQL integration: a donut per group of servers, and a list with the non-compliant servers at the top. For clients without SquaredUp: SSRS reports on the same data.</dd></div>
+          <div><dt>Technology</dt><dd class="case-tech"><span class="tag">SCCM</span><span class="tag">SquaredUp</span><span class="tag">SQL</span><span class="tag">SSRS</span></dd></div>
+          <div class="case-result"><dt>Result</dt><dd><ul class="checklist"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span>Servers still missing updates or waiting for a restart stand out immediately</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span>The operations team and management look at the same overview</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span>Just as useful in the regular monthly patch round</span></li></ul></dd></div>
+        </dl>
+        <a class="case-link" href="../en/blog/squaredup-5/iis-lekken-december-patchcompliance-squaredup-12/">Read more about the dashboards <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
       </article></div>
   </div>
 </section>

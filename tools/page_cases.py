@@ -60,6 +60,23 @@ def cases(c) -> list[dict]:
             ],
             "link": None,
         },
+        {
+            "key": "patch-dashboards",
+            "icon": "shield",
+            "sector": t("Meerdere klanten", "Several clients"),
+            "title": t("Patch-compliance in één oogopslag", "Patch compliance at a glance"),
+            "challenge": t("Na een kritieke update, zoals voor de IIS-lekken van december, wil iedereen meteen weten welke servers al gepatcht zijn. In de SCCM-console is dat niet snel terug te vinden.",
+                           "After a critical update, such as the one for the December IIS vulnerabilities, everyone wants to know right away which servers are already patched. The SCCM console does not show that quickly."),
+            "approach": t("SquaredUp-dashboards gebouwd die via de SQL-integratie rechtstreeks de SCCM-database lezen: per groep servers een donut, en een lijst met de niet-compliant servers bovenaan. Voor klanten zonder SquaredUp: SSRS-rapporten op dezelfde gegevens.",
+                          "Built SquaredUp dashboards that read the SCCM database directly through the SQL integration: a donut per group of servers, and a list with the non-compliant servers at the top. For clients without SquaredUp: SSRS reports on the same data."),
+            "tech": ["SCCM", "SquaredUp", "SQL", "SSRS"],
+            "results": [
+                t("Servers die nog updates missen of op een herstart wachten, springen er meteen uit", "Servers still missing updates or waiting for a restart stand out immediately"),
+                t("Beheerteam en management kijken naar hetzelfde overzicht", "The operations team and management look at the same overview"),
+                t("Ook bruikbaar bij de gewone maandelijkse patchronde", "Just as useful in the regular monthly patch round"),
+            ],
+            "link": (c.url("blog:iis-lekken-december-patchcompliance-squaredup-12"), t("Lees meer over de dashboards", "Read more about the dashboards")),
+        },
     ]
 
 
@@ -96,8 +113,8 @@ def home_block(c, keys: list[str] | None = None, muted: bool = False) -> str:
     <div class="section-head">
       <span class="eyebrow">{t("Uit de praktijk", "From practice")}</span>
       <h2 id="cases-title">{t("Recente opdrachten", "Recent assignments")}</h2>
-      <p class="lead">{t("Drie opdrachten uit het voorbije jaar. Klantnamen laat ik weg, de aanpak en het resultaat niet.",
-                         "Three assignments from the past year. I leave out client names, not the approach and the result.")}</p>
+      <p class="lead">{t("Een greep uit recente opdrachten. Klantnamen laat ik weg, de aanpak en het resultaat niet.",
+                         "A selection of recent assignments. I leave out client names, not the approach and the result.")}</p>
     </div>
     <div class="cases">{cards}</div>
   </div>
