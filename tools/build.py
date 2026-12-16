@@ -531,8 +531,8 @@ def about_block(c: Ctx) -> str:
       <h2 id="about-title">{t("U werkt rechtstreeks met mij", "You work directly with me")}</h2>
       <p class="lead">{t("Ik ben Bert Pinoy, zaakvoerder en enige consultant van BP IT Consulting in Wevelgem. Bij RealDolmen bouwde ik van 2010 tot 2019 SCCM- en SCOM-omgevingen; sindsdien doe ik dat als zelfstandige, naast Odoo-projecten voor kmo's.",
                          "I'm Bert Pinoy, managing director and sole consultant of BP IT Consulting in Wevelgem, Belgium. At RealDolmen I built SCCM and SCOM environments from 2010 to 2019; since then I've done so as an independent consultant, alongside Odoo projects for SMEs.")}</p>
-      <p class="text-secondary">{t("Geen accountmanager of doorschuiven: wie het eerste gesprek voert, doet ook het werk en de opvolging.",
-                                  "No account manager, no passing the buck: the person you talk to first is the one who does the work and the follow-up.")}</p>
+      <p class="text-secondary">{t("Geen wisselende consultants of onnodige tussenpersonen. U werkt rechtstreeks met de specialist die uw omgeving kent en beheert.",
+                                  "No rotating consultants or unnecessary intermediaries. You work directly with the specialist who knows and manages your environment.")}</p>
       <div class="cluster" style="--cluster-gap: var(--spacing-2)">{tags}</div>
       <div class="cluster">
         <a class="btn btn--secondary" href="{c.url('about')}">{t("Meer over mij", "More about me")} {icon('arrow-right', 'arrow')}</a>
