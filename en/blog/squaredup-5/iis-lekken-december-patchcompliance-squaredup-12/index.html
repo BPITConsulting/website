@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kritieke IIS-lekken in december: patch-compliance opvolgen met SquaredUp</title>
+<meta name="description" content="Op dinsdag 8 december bracht Microsoft zijn maandelijkse beveiligingsupdates uit. Nog geen dag later werd een van de lekken in IIS al op grote schaal…">
+<meta name="theme-color" content="#F6F5F3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141518" media="(prefers-color-scheme: dark)">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="BP IT Consulting">
+<meta property="og:title" content="Kritieke IIS-lekken in december: patch-compliance opvolgen met SquaredUp">
+<meta property="og:description" content="Op dinsdag 8 december bracht Microsoft zijn maandelijkse beveiligingsupdates uit. Nog geen dag later werd een van de lekken in IIS al op grote schaal…">
+<meta property="og:url" content="https://www.bpitconsulting.be/blog/squaredup-5/iis-lekken-december-patchcompliance-squaredup-12/">
+<meta property="og:image" content="https://www.bpitconsulting.be/assets/img/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="BP IT Consulting: Odoo, SCOM monitoring, SCCM &amp; Intune and 3D printing">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="nl_BE">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://www.bpitconsulting.be/blog/squaredup-5/iis-lekken-december-patchcompliance-squaredup-12/">
+<link rel="icon" href="../../../../assets/img/favicon.png?v=6faf3733d2" type="image/png">
+<link rel="apple-touch-icon" href="../../../../assets/img/apple-touch-icon.png?v=efde02ba84">
+<link rel="preload" href="../../../../assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../assets/css/tokens.css?v=ae6b39d059">
+<link rel="stylesheet" href="../../../../assets/css/site.css?v=6b54f8c7fb">
+<script>try{var m=localStorage.getItem("bpit-theme");if(m)document.documentElement.dataset.theme=m}catch(_){}</script>
+<script src="../../../../assets/js/site.js?v=57ca854d73" defer></script>
+<script async src="https://plausible.io/js/pa-h3RH0-Z1JlqJ1YJIdvRC6.js"></script>
+<script>window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};plausible.init()</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProfessionalService", "@id": "https://www.bpitconsulting.be/#org", "name": "BP IT Consulting", "url": "https://www.bpitconsulting.be/", "logo": {"@type": "ImageObject", "url": "https://www.bpitconsulting.be/assets/img/logo-original.jpg"}, "image": "https://www.bpitconsulting.be/assets/img/og-nl.png", "description": "IT consultancy in Wevelgem, Belgium: Odoo implementation, monitoring with SCOM, endpoint management with SCCM and Intune, and 3D printing on demand.", "email": "hello@bpitconsulting.be", "telephone": "+32491621266", "vatID": "BE0731635861", "address": {"@type": "PostalAddress", "streetAddress": "Menenstraat 413", "postalCode": "8560", "addressLocality": "Wevelgem", "addressRegion": "West-Vlaanderen", "addressCountry": "BE"}, "areaServed": {"@type": "Country", "name": "Belgium"}, "priceRange": "€€", "founder": {"@id": "https://www.bpitconsulting.be/#bert"}, "sameAs": ["https://www.linkedin.com/in/pinoyb/", "https://github.com/BPITConsulting"], "knowsAbout": ["Odoo", "ERP", "Peppol e-invoicing", "System Center Operations Manager (SCOM)", "Microsoft Configuration Manager (SCCM)", "Microsoft Intune", "SquaredUp", "VMware vSphere monitoring", "Windows Server", "3D printing"]}, {"@type": "WebSite", "@id": "https://www.bpitconsulting.be/#website", "url": "https://www.bpitconsulting.be/", "name": "BP IT Consulting", "inLanguage": ["nl-BE", "en"], "publisher": {"@id": "https://www.bpitconsulting.be/#org"}}, {"@type": "Person", "@id": "https://www.bpitconsulting.be/#bert", "name": "Bert Pinoy", "sameAs": ["https://www.linkedin.com/in/pinoyb/"]}, {"@type": "WebPage", "@id": "https://www.bpitconsulting.be/blog/squaredup-5/iis-lekken-december-patchcompliance-squaredup-12/#webpage", "url": "https://www.bpitconsulting.be/blog/squaredup-5/iis-lekken-december-patchcompliance-squaredup-12/", "name": "Kritieke IIS-lekken in december: patch-compliance opvolgen met SquaredUp", "description": "Op dinsdag 8 december bracht Microsoft zijn maandelijkse beveiligingsupdates uit. Nog geen dag later werd een van de lekken in IIS al op grote schaal…", "inLanguage": "en", "isPartOf": {"@id": "https://www.bpitconsulting.be/#website"}, "publisher": {"@id": "https://www.bpitconsulting.be/#org"}, "primaryImageOfPage": "https://www.bpitconsulting.be/assets/img/og-en.png", "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "item": "https://www.bpitconsulting.be/en/", "name": "Home"}, {"@type": "ListItem", "position": 2, "item": "https://www.bpitconsulting.be/en/blog/", "name": "Blog"}, {"@type": "ListItem", "position": 3, "item": "https://www.bpitconsulting.be/en/blog/squaredup-5/", "name": "SquaredUp"}, {"@type": "ListItem", "position": 4, "item": "https://www.bpitconsulting.be/blog/squaredup-5/iis-lekken-december-patchcompliance-squaredup-12/", "name": "Kritieke IIS-lekken in december: patch-compliance opvolgen met SquaredUp"}]}}, {"@type": "BlogPosting", "@id": "https://www.bpitconsulting.be/blog/squaredup-5/iis-lekken-december-patchcompliance-squaredup-12/#post", "headline": "Kritieke IIS-lekken in december: patch-compliance opvolgen met SquaredUp", "description": "Op dinsdag 8 december bracht Microsoft zijn maandelijkse beveiligingsupdates uit. Nog geen dag later werd een van de lekken in IIS al op grote schaal…", "inLanguage": "nl-BE", "url": "https://www.bpitconsulting.be/blog/squaredup-5/iis-lekken-december-patchcompliance-squaredup-12/", "mainEntityOfPage": {"@id": "https://www.bpitconsulting.be/blog/squaredup-5/iis-lekken-december-patchcompliance-squaredup-12/#webpage"}, "image": "https://www.bpitconsulting.be/assets/img/og-en.png", "author": {"@id": "https://www.bpitconsulting.be/#bert"}, "publisher": {"@id": "https://www.bpitconsulting.be/#org"}, "about": "SquaredUp", "datePublished": "2026-12-16"}]}</script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="../../../../en/" aria-label="BP IT Consulting, home">
+      <img class="logo logo--light" src="../../../../assets/img/logo.png?v=0cbea13b97" srcset="../../../../assets/img/logo@2x.png?v=12639f55d5 2x" alt="BP IT Consulting" width="72" height="72"><img class="logo logo--dark" src="../../../../assets/img/logo-dark.png?v=3818010cc6" srcset="../../../../assets/img/logo-dark@2x.png?v=0dacbcd407 2x" alt="BP IT Consulting" width="72" height="72">
+    </a>
+    <nav class="nav" id="site-nav" aria-label="Main menu">
+      <a class="nav-link" href="../../../../en/monitoring/">Monitoring</a><a class="nav-link" href="../../../../en/sccm-intune/">SCCM &amp; Intune</a><a class="nav-link" href="../../../../en/odoo/">Odoo</a><a class="nav-link" href="../../../../en/blog/">Blog</a><a class="nav-link" href="../../../../en/faq/">FAQ</a><a class="nav-link" href="../../../../en/about/">About</a><a class="nav-link" href="../../../../en/contact/">Contact</a>
+      <a class="btn btn--primary nav-cta" href="../../../../en/contact/">Get in touch</a>
+    </nav>
+    <div class="header-actions">
+      <a class="lang-switch" href="../../../../blog/squaredup-5/iis-lekken-december-patchcompliance-squaredup-12/" hreflang="nl" lang="nl"
+         aria-label="NL: Lees deze pagina in het Nederlands">NL</a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false"
+        data-label-dark="Switch to dark mode"
+        data-label-light="Switch to light mode"
+        aria-label="Toggle color mode">
+        <span class="theme-icon-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span><span class="theme-icon-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-14.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>
+      </button>
+      <button class="icon-btn menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-nav"
+        aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <a class="btn btn--primary btn--sm header-cta" href="../../../../en/contact/">Get in touch</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<article class="section post" style="padding-top: var(--spacing-12)">
+  <div class="container post-layout">
+    <div class="post-main">
+      <p class="breadcrumb"><a href="../../../../en/blog/">Blog</a> / <a href="../../../../en/blog/squaredup-5/">SquaredUp</a></p>
+      <h1 lang="nl">Kritieke IIS-lekken in december: patch-compliance opvolgen met SquaredUp</h1>
+      <p class="post-byline supporting">Bert Pinoy · BP IT Consulting · <time datetime="2026-12-16">16 December 2026</time></p>
+      <div class="prose post-body" lang="nl"><p>Op dinsdag 8 december bracht Microsoft zijn maandelijkse beveiligingsupdates uit. Nog geen dag later werd een van de lekken in IIS al op grote schaal misbruikt, en twee dagen later volgde een extra noodupdate voor een tweede IIS-lek dat ook al aangevallen werd. Dan wil je niet alleen de updates snel uitrollen, maar ook meteen kunnen zien welke servers ze effectief hebben.</p>
+<h2>Om welke lekken gaat het?</h2>
+<ul>
+<li><strong>CVE-2026-142748 (“NemesIIS”)</strong>: een lek in ASP.NET op .NET Framework, bereikbaar via IIS. Een aanvaller zonder account kan met één verzoek code uitvoeren op de server (CVSS 9.8). Ook een standaardinstallatie van IIS met ASP.NET is kwetsbaar. De oplossing zit in de .NET Framework-update van 8 december, en pas na een volledige herstart van de server; het herstarten van IIS volstaat niet. Vanaf 9 december werd het lek misbruikt, onder meer om webshells, cryptominers en ransomware te plaatsen, en CISA zette het nog dezelfde dag op zijn lijst van actief misbruikte lekken.</li>
+<li><strong>CVE-2026-105519</strong>: een lek in IIS zelf waarmee een aanvaller zonder account toegangsbeperkingen kan omzeilen en in het slechtste geval code kan uitvoeren (CVSS 8.1). Het treft toepassingen die ASP.NET Forms-authenticatie gebruiken. Microsoft bracht hiervoor op 10 december een update buiten de gewone cyclus uit, omdat het lek al misbruikt werd. Let op: die update vervangt de .NET-update van 8 december niet. U hebt ze allebei nodig.</li>
+<li><strong>CVE-2026-145705 (“IIS2Bleed”)</strong>: een lek in HTTP.sys, het onderdeel van Windows waar IIS op draait. Via HTTP/2 of HTTP/3 kan een aanvaller stukken geheugen uitlezen, mogelijk ook de inhoud van <code>web.config</code> met de machine keys van ASP.NET. Volgens Microsoft werd dit lek nog niet misbruikt, maar het zit in dezelfde update van 8 december en hoort dus bij dezelfde ronde.</li>
+</ul>
+<p>Werd een server al aangevallen voor hij gepatcht was, dan is patchen alleen niet genoeg: een aanvaller die de machine keys heeft buitgemaakt, kan daar ook na de update nog mee verder. Vervang die keys dan en onderzoek de server.</p>
+<h2>Welke servers zijn al in orde?</h2>
+<p>Met Configuration Manager rol je updates uit, maar de vraag die op zo'n moment iedereen stelt is eenvoudiger: welke servers zijn al in orde, en welke nog niet? Daarvoor maakte ik bij klanten dashboards in SquaredUp die de update-compliance van de betrokken servers in één oogopslag tonen. Bovenaan staat per collectie een donut met het aandeel servers dat de updates heeft. Daaronder volgt een lijst met elke server en of hij compliant is of niet, met de niet-compliant servers bovenaan.</p>
+</p><figure class="post-figure"><a href="../../../../assets/img/blog/iis-lekken-december-patchcompliance-squaredup-12/dashboard.webp?v=7a6e96bf73" target="_blank" rel="noopener"><img src="../../../../assets/img/blog/iis-lekken-december-patchcompliance-squaredup-12/dashboard.webp?v=7a6e96bf73" alt="Voorbeeld van een SquaredUp-dashboard voor patch-compliance: per collectie een donut met het percentage compliant servers, en daaronder een lijst met servers en hun status (fictieve servernamen en cijfers)" width="2400" height="1550" loading="lazy"></a></figure><p>
+<p>Zo ziet u meteen waar u moet ingrijpen. Een server die wacht op een herstart, een download die mislukte of een server die buiten de onderhoudsvensters valt, springt er meteen uit. Het beheerteam en het management kijken naar hetzelfde scherm, en niemand hoeft lijsten te exporteren of naar de stand van zaken te vragen.</p>
+<h2>Ook voor gewone patchrondes</h2>
+<p>Zo'n dashboard is niet alleen nuttig bij een noodgeval. Ook bij de gewone maandelijkse patchronde ziet u zo per collectie hoe ver de uitrol staat, en welke servers achterblijven. In een <a href="../../../blog/squaredup-5/visualize-windows-update-info-from-sccm-in-squared-up-3/">eerder artikel</a> liet ik al zien hoe je update-informatie uit Configuration Manager per server in SquaredUp toont.</p>
+<h2>Geen SquaredUp?</h2>
+<p>Niet elke klant gebruikt SquaredUp. Voor hen maakte ik klassieke SQL-rapporten op de database van Configuration Manager, die dezelfde vragen beantwoorden: welke servers missen nog updates, en in welke collectie zitten ze. Minder interactief, maar net zo bruikbaar om de stand van zaken op te volgen.</p>
+<p>Wilt u na een kritieke update ook snel weten welke servers nog openstaan? Bekijk <a href="../../../sccm-intune/">wat ik doe rond SCCM en Intune</a> of <a href="../../../contact/">neem contact op</a>.</p></div>
+    </div>
+    <aside class="post-aside">
+      <div class="card">
+        <h2 style="font-size: var(--font-size-lg)">Patching under control?</h2>
+        <p>Roll out updates with SCCM and see which servers are already done, with dashboards or reports.</p>
+        <a class="btn btn--primary btn--sm" href="../../../../en/sccm-intune/">Learn more <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      </div>
+    </aside>
+  </div>
+</article>
+<section class="section section--muted" aria-labelledby="more-title">
+  <div class="container stack" style="--stack-gap: var(--spacing-6)">
+    <h2 id="more-title">More articles</h2>
+    <div class="post-list"><a class="post-row" href="../../../../en/blog/zabbix-7/zabbix-eigen-apps-bewaken-11/"><span class="post-row__meta"><span class="tag">Zabbix</span><span class="supporting"><time datetime="2026-12-15">15 December 2026</time></span></span><span class="post-row__text"><b lang="en">How I monitor my own apps with Zabbix</b><span lang="en">I have been working with SCOM in Windows environments for more than 15 years. But my own projects do not run on Windows: the Garmin training overview runs on a Linux…</span></span><span class="post-row__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a><a class="post-row" href="../../../../en/blog/scom-4/scom-2019-naar-scom-2025-migratie-10/"><span class="post-row__meta"><span class="tag">SCOM</span><span class="supporting"><time datetime="2026-12-15">15 December 2026</time></span></span><span class="post-row__text"><b lang="en">From SCOM 2019 to SCOM 2025: a side-by-side migration approach</b><span lang="en">I recently guided a migration from System Center Operations Manager 2019 to SCOM 2025. An in-place upgrade across two versions is not possible, and over the years the…</span></span><span class="post-row__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a><a class="post-row" href="../../../../en/blog/scom-4/file-count-management-pack-updated-8/"><span class="post-row__meta"><span class="tag">SCOM</span></span><span class="post-row__text"><b lang="en">File Count Management Pack Updated!</b><span lang="en">I’ve updated the File count management pack, check it out: Location of registry key changes (HKLM/Software/Filecount –&gt; HKLM/Software/SCOM/Filecount) Added perf rule to…</span></span><span class="post-row__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a></div>
+    <div><a class="btn btn--secondary" href="../../../../en/blog/">All articles <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand brand--footer" href="../../../../en/" aria-label="BP IT Consulting"><img class="logo logo--light" src="../../../../assets/img/logo.png?v=0cbea13b97" srcset="../../../../assets/img/logo@2x.png?v=12639f55d5 2x" alt="BP IT Consulting" width="72" height="72"><img class="logo logo--dark" src="../../../../assets/img/logo-dark.png?v=3818010cc6" srcset="../../../../assets/img/logo-dark@2x.png?v=0dacbcd407 2x" alt="BP IT Consulting" width="72" height="72"></a>
+        <p>Consultancy that adds real value to your business, so you can focus on what really matters.</p>
+      </div>
+      <div>
+        <h2>Services</h2>
+        <ul>
+          <li><a href="../../../../en/monitoring/">Monitoring with SCOM</a></li>
+          <li><a href="../../../../en/sccm-intune/">Endpoint management (SCCM & Intune)</a></li>
+          <li><a href="../../../../en/vmware-scom-management-pack/">VMware management pack</a></li>
+          <li><a href="../../../../en/odoo/">Odoo implementation</a></li>
+          <li><a href="../../../../en/odoo/#hosting">Hosting & licences</a></li>
+          <li><a href="../../../../en/faq/#support">Support & SLA</a></li>
+          <li><a href="../../../../en/3d-printing/">3D printing</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Company</h2>
+        <ul>
+          <li><a href="../../../../en/about/">About</a></li>
+          <li><a href="../../../../en/#clients">Clients</a></li>
+          <li><a href="../../../../en/blog/">Blog</a></li>
+          <li><a href="../../../../en/projects/">Side projects</a></li>
+          <li><a href="../../../../en/faq/">FAQ</a></li>
+          <li><a href="../../../../en/contact/">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="mailto:hello@bpitconsulting.be">hello@bpitconsulting.be</a></li>
+          <li><a href="tel:+32491621266">+32 491 62 12 66</a></li>
+          <li><a href="https://www.openstreetmap.org/search?query=Menenstraat%20413%2C%208560%20Wevelgem" rel="noopener" target="_blank">Menenstraat 413<br>8560 Wevelgem</a></li>
+          <li><span class="text-secondary">VAT BE0731.635.861</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 BP IT Consulting</span>
+      <span>This website uses no cookies and does not track you. · <a href="../../../../en/privacy/">Privacy statement</a></span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

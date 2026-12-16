@@ -178,7 +178,13 @@ def page_post(c) -> str:
         c.og_image = (f"img/blog/{p['slug']}/og-{p['lang']}.png", p["title"])
     others = [x for x in POSTS if x is not orig and x["category"] in {k for k, v in CATEGORIES.items() if v[1] == related}][:3]
     others = others or [x for x in POSTS if x is not orig][:3]
-    if p["category"] == "zabbix-7":
+    aside_link = related
+    if p["slug"].startswith("iis-lekken-december"):
+        aside_title = t("Patching onder controle?", "Patching under control?")
+        aside_text = t("Updates uitrollen met SCCM en zien welke servers al in orde zijn, met dashboards of rapporten.",
+                       "Roll out updates with SCCM and see which servers are already done, with dashboards or reports.")
+        aside_link = "sccm"
+    elif p["category"] == "zabbix-7":
         aside_title = t("Hulp nodig met monitoring?", "Need help with monitoring?")
         aside_text = t("Met SCOM voor Windows, of met Zabbix voor Linux, Odoo en webapplicaties.",
                        "With SCOM for Windows, or with Zabbix for Linux, Odoo and web applications.")
@@ -202,7 +208,7 @@ def page_post(c) -> str:
       <div class="card">
         <h2 style="font-size: var(--font-size-lg)">{aside_title}</h2>
         <p>{aside_text}</p>
-        <a class="btn btn--primary btn--sm" href="{c.url(related)}">{t("Meer info", "Learn more")} {icon('arrow-right', 'arrow')}</a>
+        <a class="btn btn--primary btn--sm" href="{c.url(aside_link)}">{t("Meer info", "Learn more")} {icon('arrow-right', 'arrow')}</a>
       </div>
     </aside>
   </div>
