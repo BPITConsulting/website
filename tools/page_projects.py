@@ -151,7 +151,7 @@ def home_block(c) -> str:
   <div class="container stack" style="--stack-gap: var(--spacing-6)">
     <div class="section-head" style="margin-bottom: 0">
       <span class="eyebrow">{t("Eigen projecten", "Side projects")}</span>
-      <h2 id="projects-title">{t("Wat ik bouw in mijn vrije tijd", "What I build in my spare time")}</h2>
+      <h2 id="projects-title">{t("Technologie stopt niet na de werkuren", "Technology doesn't stop after working hours")}</h2>
       <p>{t("Twee eigen apps rond mijn hobby's, allebei online en te proberen.", "Two apps of my own around my hobbies, both online and ready to try.")}</p>
     </div>
     {teaser_cards(c)}
