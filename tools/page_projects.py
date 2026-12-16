@@ -139,8 +139,8 @@ def page_projects(c) -> str:
           alt="{e(t('ClimbNamer in Garmin Connect met benoemde hellingen op kaart en hoogteprofiel', 'ClimbNamer in Garmin Connect with named climbs on the map and the elevation chart'))}">
         <div class="stack" style="--stack-gap: var(--spacing-2)">
           <h3>Garmin Connect &amp; Strava</h3>
-          <p>{t("Browserextensie die zelf de hellingen op een parcours of route zoekt, ze benoemt en ze op het hoogteprofiel en de kaart toont.",
-                "Browser extension that detects the climbs on a course or route itself, names them and shows them on the elevation chart and the map.")}</p>
+          <p>{t("Browserextensie voor Chrome en Edge die de hellingen op je parcours in Garmin Connect en je routes in Strava zoekt en benoemt.",
+                "Browser extension for Chrome and Edge that finds and names the climbs on your courses in Garmin Connect and your routes in Strava.")}</p>
         </div>
         <div class="cluster">
           <a class="btn btn--secondary" href="{CN_GARMIN}" target="_blank" rel="noopener">Chrome Web Store {icon('arrow-up-right', 'arrow')}</a>
