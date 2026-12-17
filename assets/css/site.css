@@ -647,7 +647,7 @@ input[type="file"].input::file-selector-button { margin-right: var(--spacing-3);
 .cn-variant p { color: var(--color-text-secondary); }
 .cn-variant .cluster { margin-top: auto; align-items: center; }
 .cn-official { display: flex; flex-direction: column; gap: var(--spacing-2); padding: var(--spacing-3) var(--spacing-4); border-radius: var(--radius-element); background: var(--color-background-muted); color: var(--color-text-primary) !important; font-size: var(--font-size-sm); }
-.cn-official img { inline-size: 8rem; block-size: auto; aspect-ratio: auto !important; border: 0 !important; border-radius: 0 !important; }
+.cn-official .hh-logo { inline-size: 8rem; block-size: auto; flex: none; color: var(--color-text-primary); }
 .cn-official--row { flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: var(--spacing-4); align-self: flex-start; }
 .cn-gh { font-size: var(--font-size-sm); font-weight: var(--font-weight-semibold); }
 .project-teaser__arrow { margin-left: auto; color: var(--color-icon-secondary); }

@@ -8,6 +8,8 @@ b = None  # set by build.py to the running build module (shared LANG state)
 MATCHPULS = "https://matchpuls.be/"
 GARMIN = "https://garmin.bpitconsulting.be/"
 CN_GH = "https://github.com/bertpinoy/"
+HAMMERHEAD_LOGO = ('<svg class="hh-logo" viewBox="0 0 2067.88 176.43" fill="currentColor" role="img" aria-label="Hammerhead">'
+                   '<title>Hammerhead</title><g><path d="M565.45,1.31c-5.16,.94-9.3,3.89-12.33,8.78l-47.84,74.8L457.68,10.35c-3.13-4.96-7.43-8.04-12.58-9.01h-24.83V175.44l22.42-.11c7.71-2.11,12.89-8.9,12.89-16.87V69.74l34.36,51.54c3.97,6.12,8.83,9.1,14.86,9.1s11.13-2.97,15.09-9.07l34.62-52.02v88.93c0,7.88,5.62,15.07,13.39,17.12l22.4,.11V1.31h-24.84Z" /><path d="M1192.19,58.86v.47c0,15.13-11.85,24.53-30.93,24.53h-39.47V34.58h39.23c11.64,0,31.17,3.15,31.17,24.28m36.26-1.19v-.48c0-15.08-5.08-28.28-14.77-38.22-11.75-11.49-29.14-17.56-50.29-17.56h-77.41V174.93h22.34c7.92-1.96,13.45-9.04,13.45-17.24v-41.38h31.65l28.19,48.72,.19,.31c4.43,6.01,9.96,8.93,16.9,8.93h35.25l-41.55-65.2c23.29-8.63,36.04-26.75,36.04-51.41" /><path d="M802.83,1.34c-5.16,.92-9.3,3.85-12.33,8.75l-47.85,74.8-47.6-74.54c-3.13-4.95-7.44-8.03-12.57-9h-24.84V175.44l22.42-.11c7.71-2.1,12.89-8.89,12.89-16.87V69.74l34.36,51.54c3.98,6.12,8.84,9.1,14.87,9.1s11.13-2.98,15.09-9.07l34.61-52.02v88.92c0,7.88,5.63,15.08,13.4,17.13l22.4,.11V1.34h-24.84Z" /><path d="M1007.26,141.95h-80.11v-38.11h68.23c9.01,0,16.34-7.22,16.34-16.11s-7.33-16.58-16.34-16.58h-68.23V34.47h78.92c8.75,0,15.92-6.85,16.32-15.59V1.77h-131.02V174.66h132.22v-17.13c-.42-8.59-7.74-15.58-16.32-15.58" /><path d="M305.55,13.81c-4.09-9.04-11.11-13.81-20.34-13.81h-1.42c-9.24,0-16.55,4.9-20.57,13.82l-72.45,162.61h25.31c7.53,0,13.72-4.21,16.57-11.28l51.39-118.25,50.92,117.31c3.32,7.89,9.46,12.22,17.27,12.22h25.54L305.55,13.81Z" /><path d="M122.03,1.19c-7.91,1.96-13.44,9.02-13.44,17.21v52.54H35.79V18.4c0-8.18-5.53-15.25-13.44-17.21H0V175.31H22.35c7.91-1.96,13.44-9.03,13.44-17.21v-53.5H108.58v53.5c0,8.18,5.53,15.25,13.44,17.21h22.34V1.19h-22.34Z" /><path d="M1976.2,141.48h-29.5V34.95h29.5c16.06,0,29.77,5.22,39.64,15.1,9.55,9.55,14.82,23.1,14.82,38.16v.49c0,31.57-21.88,52.79-54.46,52.79m0-139.72h-65.29V156.64c0,10.1,7.92,18.01,18.01,18.01h47.28c25.84,0,49.32-8.86,66.07-24.94,16.5-15.85,25.6-37.69,25.6-61.5v-.48c0-49.8-38.56-85.97-91.67-85.97" /><path d="M1622.19,141.95h-80.11v-38.11h68.23c9.01,0,16.35-7.22,16.35-16.11s-7.33-16.58-16.35-16.58h-68.23V34.47h78.93c8.74,0,15.91-6.85,16.31-15.59V1.77h-131.03V174.66h132.22v-17.13c-.42-8.59-7.74-15.58-16.32-15.58" /><path d="M1793.57,13.81c-4.08-9.04-11.11-13.81-20.33-13.81h-1.43c-9.24,0-16.55,4.9-20.58,13.82l-72.44,162.61h25.32c7.52,0,13.71-4.21,16.56-11.28l51.39-118.25,50.91,117.31c2.62,6.21,6.98,10.21,12.53,11.64l-.29,.57h30.57L1793.57,13.81Z" /><path d="M1417.64,1.19c-7.91,1.96-13.44,9.02-13.44,17.21v52.54h-72.8V18.4c0-8.18-5.53-15.25-13.44-17.21h-22.33V175.31h22.34c7.91-1.96,13.44-9.03,13.44-17.21v-53.5h72.8v53.5c0,8.18,5.53,15.25,13.44,17.21h22.34V1.19h-22.34Z" /></g></svg>')
 CN_HAMMERHEAD = "https://chromewebstore.google.com/detail/climbnamer-for-hammerhead/kjaaciimnhgoclngjofflbpaheanemjo"
 CN_GARMIN = "https://chromewebstore.google.com/detail/climbnamer-for-garmin-con/ejokejjhepoeeebomjahihncemjbmfda"
 
@@ -99,7 +101,7 @@ def page_projects(c) -> str:
             t("Geen account, geen analytics, geen server", "No account, no analytics, no server"),
             t("Open source onder de Apache 2.0-licentie", "Open source under the Apache 2.0 licence"),
         ])}
-        <p class="cn-official cn-official--row"><img src="{img('hammerhead-logo.svg')}" width="2068" height="176" alt="Hammerhead">
+        <p class="cn-official cn-official--row">{HAMMERHEAD_LOGO}
           <span>{t("Officieel beschikbaar in de Extension Library op de Karoo", "Officially available in the Extension Library on the Karoo")}</span></p>
       </div>
       <figure class="browser" data-reveal style="--reveal-delay: 80ms">
@@ -129,7 +131,7 @@ def page_projects(c) -> str:
           <h3>Hammerhead Karoo</h3>
           <p>{t("Extensie op de fietscomputer zelf: de naam in een dataveld, een melding voor de klim en labels op de kaart. Werkt ook offline.",
                 "Extension on the bike computer itself: the name in a data field, an alert before the climb and labels on the map. Works offline too.")}</p>
-          <p class="cn-official"><img src="{img('hammerhead-logo.svg')}" width="2068" height="176" alt="Hammerhead">
+          <p class="cn-official">{HAMMERHEAD_LOGO}
             <span>{t("Officieel te downloaden via de Extension Library op de Karoo, met automatische updates.",
                      "Officially available from the Extension Library on the Karoo, with automatic updates.")}</span></p>
         </div>
