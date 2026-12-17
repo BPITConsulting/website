@@ -683,8 +683,8 @@ input[type="file"].input::file-selector-button { margin-right: var(--spacing-3);
 
 /* ---- Homepage: about me ------------------------------------------------ */
 .about-home { display: grid; gap: var(--spacing-8); align-items: center; }
-.about-home-photo { inline-size: 8rem; margin: 0; }
-@media (min-width: 48rem) { .about-home { grid-template-columns: auto 1fr; gap: var(--spacing-12); } .about-home-photo { inline-size: 9rem; } }
+.about-home-photo { inline-size: 8rem; margin: 0; justify-self: center; }
+@media (min-width: 48rem) { .about-home { grid-template-columns: auto 1fr; gap: var(--spacing-12); } .about-home-photo { inline-size: 9rem; justify-self: start; } }
 
 /* ---- Monitoring: compact Zabbix note ------------------------------------ */
 .zabbix-note { display: flex; gap: var(--spacing-4); align-items: flex-start; margin-top: var(--spacing-6); padding: var(--spacing-5) var(--spacing-6); border: var(--border-width) dashed var(--color-border); border-radius: var(--radius-container); background: var(--color-background-card); }
