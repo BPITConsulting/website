@@ -169,7 +169,7 @@ def page_sccm(c: b.Ctx) -> str:
       <p class="text-secondary">{t("Een selectie van opdrachten rond Configuration Manager.", "A selection of assignments around Configuration Manager.")}</p>
       <div class="cluster" style="--cluster-gap: var(--spacing-2)">{stack_html}</div>
       <div class="cluster" style="--cluster-gap: var(--spacing-2)">
-        <a class="btn btn--secondary btn--sm" href="{c.asset('docs/cv-bert-pinoy.pdf')}" download="CV Bert Pinoy.pdf" type="application/pdf">{icon('download')} {t("Download mijn cv", "Download my CV")}</a>
+        <a class="btn btn--secondary btn--sm" href="{c.asset(t('docs/cv-bert-pinoy-nl.pdf', 'docs/cv-bert-pinoy.pdf'))}" download="CV Bert Pinoy.pdf" type="application/pdf">{icon('download')} {t("Download mijn cv", "Download my CV")}</a>
         <a class="btn btn--secondary btn--sm" href="{b.COMPANY['linkedin']}" target="_blank" rel="noopener">{icon('linkedin')} LinkedIn</a>
       </div>
     </div>
