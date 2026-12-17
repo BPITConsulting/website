@@ -153,8 +153,8 @@ def page_projects(c) -> str:
         </div>
       </article>
     </div>
-    <p class="supporting" style="margin-top: var(--spacing-6)">{t("Hammerhead, Garmin en Strava zijn merken van hun respectieve eigenaars. ClimbNamer is niet verbonden aan Hammerhead, SRAM, Garmin of Strava. Kaartgegevens © OpenStreetMap-bijdragers.",
-                             "Hammerhead, Garmin and Strava are trademarks of their respective owners. ClimbNamer is not affiliated with Hammerhead, SRAM, Garmin or Strava. Map data © OpenStreetMap contributors.")}</p>
+    <p class="supporting" style="margin-top: var(--spacing-6)">{t("Hammerhead, Garmin en Strava zijn merken van hun respectieve eigenaars. ClimbNamer is een onafhankelijk project. Kaartgegevens © OpenStreetMap-bijdragers.",
+                             "Hammerhead, Garmin and Strava are trademarks of their respective owners. ClimbNamer is an independent project. Map data © OpenStreetMap contributors.")}</p>
   </div>
 </section>"""
 
