@@ -99,6 +99,8 @@ def page_projects(c) -> str:
             t("Geen account, geen analytics, geen server", "No account, no analytics, no server"),
             t("Open source onder de Apache 2.0-licentie", "Open source under the Apache 2.0 licence"),
         ])}
+        <p class="cn-official cn-official--row"><img src="{img('hammerhead-logo.svg')}" width="2068" height="176" alt="Hammerhead">
+          <span>{t("Officieel beschikbaar in de Extension Library op de Karoo", "Officially available in the Extension Library on the Karoo")}</span></p>
       </div>
       <figure class="browser" data-reveal style="--reveal-delay: 80ms">
         <div class="browser-bar" aria-hidden="true"><span></span><span></span><span></span><b>connect.garmin.com</b></div>
