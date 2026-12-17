@@ -646,8 +646,9 @@ input[type="file"].input::file-selector-button { margin-right: var(--spacing-3);
 .cn-variant h3 { font-size: var(--font-size-lg); }
 .cn-variant p { color: var(--color-text-secondary); }
 .cn-variant .cluster { margin-top: auto; align-items: center; }
-.cn-official { display: flex; flex-direction: column; gap: var(--spacing-2); padding: var(--spacing-3) var(--spacing-4); border-radius: var(--radius-element); background: var(--color-background-muted); color: var(--color-text-primary) !important; font-size: var(--font-size-sm); }
-.cn-official .hh-logo { inline-size: 8rem; block-size: auto; flex: none; color: var(--color-text-primary); }
+.cn-official { display: flex; flex-direction: column; gap: var(--spacing-3); padding: var(--spacing-3) var(--spacing-4); border-radius: var(--radius-element); background: var(--color-background-muted); color: var(--color-text-primary) !important; font-size: var(--font-size-sm); }
+/* Hammerhead brand guide: wordmark only in charcoal #202020 or white, min. 68 px wide, clear space = the "H" */
+.cn-official .hh-logo { inline-size: 8rem; block-size: auto; flex: none; color: light-dark(#202020, #FFFFFF); }
 .cn-official--row { flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: var(--spacing-4); align-self: flex-start; }
 .cn-gh { font-size: var(--font-size-sm); font-weight: var(--font-weight-semibold); }
 .project-teaser__arrow { margin-left: auto; color: var(--color-icon-secondary); }
