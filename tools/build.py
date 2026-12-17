@@ -1118,7 +1118,7 @@ def page_about(c: Ctx) -> str:
   <div class="container split">
     <aside class="profile">
       <figure class="portrait"><img src="{c.asset('img/bert.webp')}" alt="{t('Portret van Bert Pinoy', 'Portrait of Bert Pinoy')}" width="200" height="200"></figure>
-      <div><h2 style="font-size: var(--font-size-xl)">Bert Pinoy</h2><p class="text-secondary">{t("Zaakvoerder en consultant", "Managing director and consultant")}</p></div>
+      <div class="profile-id"><h2 style="font-size: var(--font-size-xl)">Bert Pinoy</h2><p class="text-secondary">{t("Zaakvoerder en consultant", "Managing director and consultant")}</p></div>
       <div class="cluster profile-actions" style="--cluster-gap: var(--spacing-2)">
         <a class="btn btn--primary btn--sm" href="{c.asset(t('docs/cv-bert-pinoy-nl.pdf', 'docs/cv-bert-pinoy.pdf'))}" download="CV Bert Pinoy.pdf" type="application/pdf" title="{t('CV als PDF', 'CV as PDF')}">{icon('download')} {t("Download CV", "Download CV")}</a>
         <a class="btn btn--secondary btn--sm" href="{COMPANY['linkedin']}" target="_blank" rel="noopener me" aria-label="{t('Mijn LinkedIn-profiel', 'My LinkedIn profile')}">{icon('linkedin')} LinkedIn</a>
