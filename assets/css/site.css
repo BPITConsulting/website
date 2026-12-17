@@ -541,9 +541,9 @@ input[type="file"].input::file-selector-button { margin-right: var(--spacing-3);
 .post-row:hover .post-row__arrow { transform: translateX(var(--spacing-1)); color: var(--color-text-accent); }
 
 .page-header .eyebrow a { color: inherit; }
-.post-layout { display: grid; gap: var(--spacing-12); }
+.post-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--spacing-12); }
 @media (min-width: 64rem) { .post-layout { grid-template-columns: minmax(0, 1fr) 18rem; gap: var(--spacing-16); } .post-aside { position: sticky; top: calc(4.5rem + var(--spacing-12)); align-self: start; } }
-.post-main { display: grid; gap: var(--spacing-4); min-width: 0; }
+.post-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--spacing-4); min-width: 0; }
 .post-main h1 { font-size: var(--font-size-3xl); line-height: var(--line-height-heading); max-width: 24ch; }
 .post-byline { margin-bottom: var(--spacing-6); }
 .post-body { font-size: 1.0625rem; }
