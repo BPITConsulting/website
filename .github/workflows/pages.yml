@@ -38,7 +38,7 @@ jobs:
       - name: Collect public files
         run: |
           rsync -a --exclude '.git' --exclude '.github' --exclude 'tools' --exclude 'azure' --exclude '_site' \
-            --exclude 'README.md' --exclude '.gitignore' ./ _site/
+            --exclude 'README.md' --exclude 'CLAUDE.md' --exclude '.gitignore' ./ _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

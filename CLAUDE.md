@@ -1,0 +1,20 @@
+# Werkafspraken voor www.bpitconsulting.be
+
+Antwoord in het Nederlands. De site spreekt bezoekers aan met "u", in de ik-vorm (Bert).
+
+## Werkwijze
+- Eerst een mockup (screenshots), pas online na goedkeuring ("zet het online").
+- Live zetten: push de werkbranch en daarna `git push origin <branch>:main`; controleer de deploy en de live site.
+- Verzin geen feiten, cijfers of resultaten; geef aan welke formulering afgeleid is.
+- Klantnamen weglaten uit tekst en screenshots (RealDolmen en Barco mogen wel).
+
+## Nieuwe blogposts
+- Posts staan in `tools/blog_posts.json` (dump met `indent=1, ensure_ascii=False`);
+  afbeeldingen in `assets/img/blog/<slug>/` via `@@IMG:blog/<slug>/<bestand>:b:h:alt@@`.
+- Eerst Nederlands, na goedkeuring de Engelse vertaling (`translations.en`).
+- **Controleer elke nieuwe post op mobiel (390 px breed):** `document.documentElement.scrollWidth`
+  moet gelijk zijn aan de schermbreedte, in NL en EN. Let vooral op tabellen, codeblokken,
+  lange URL's en brede afbeeldingen; niets mag de artikelkolom breder dan het scherm maken.
+  (Opgelost in de CSS met `grid-template-columns: minmax(0, 1fr)` op `.post-layout` en
+  `.post-main`; tabellen scrollen horizontaal binnen het artikel. Laat dat zo.)
+- Daarna `python3 tools/build.py` en `python3 tools/check_links.py` (0 broken links).
