@@ -247,6 +247,7 @@ p { text-wrap: pretty; }
 .board-row .app-icon { inline-size: var(--size-element-sm); block-size: var(--size-element-sm); }
 .board-row b { font-weight: var(--font-weight-semibold); }
 .board-row small { display: block; color: var(--color-text-secondary); font-size: 0.75rem; }
+.board-note { margin: 0; font-size: 0.75rem; color: var(--color-text-secondary); text-align: end; }
 .board-stats { display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-3); }
 .stat { background: var(--color-background-card); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-element); padding: var(--spacing-3) var(--spacing-4); }
 .stat b { display: block; font-size: var(--font-size-xl); font-weight: var(--font-weight-semibold); letter-spacing: -0.02em; line-height: 1.2; }

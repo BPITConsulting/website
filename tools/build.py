@@ -608,6 +608,7 @@ def page_home(c: Ctx) -> str:
           <div class="board-row"><span class="app-icon">{icon('monitor')}</span><span><b>{t("Software-updates", "Software updates")}</b><small>{t("SCCM · 1.850 toestellen", "SCCM · 1,850 devices")}</small></span><span class="status status--live">{t("Uitgerold", "Deployed")}</span></div>
           <div class="board-row"><span class="app-icon">{icon('cloud')}</span><span><b>VMware vSphere</b><small>3 vCenters</small></span><span class="status status--progress">{t("1 waarschuwing", "1 warning")}</span></div>
         </div>
+        <p class="board-note">{t("Voorbeeld met fictieve aantallen", "Example with fictitious figures")}</p>
       </div></div>
       <div class="board board--offset"><div class="board-inner">
         <div class="board-head"><strong>{t("Odoo-omgeving", "Odoo workspace")}</strong><span class="tag">{t("Kmo", "SME")}</span></div>
