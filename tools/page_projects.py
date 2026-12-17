@@ -10,7 +10,6 @@ GARMIN = "https://garmin.bpitconsulting.be/"
 CN_GH = "https://github.com/bertpinoy/"
 CN_HAMMERHEAD = "https://chromewebstore.google.com/detail/climbnamer-for-hammerhead/kjaaciimnhgoclngjofflbpaheanemjo"
 CN_GARMIN = "https://chromewebstore.google.com/detail/climbnamer-for-garmin-con/ejokejjhepoeeebomjahihncemjbmfda"
-CN_KAROO = "https://github.com/bertpinoy/ClimbNamer-Karoo/releases/latest"
 
 
 def checklist(items: list[str]) -> str:
@@ -128,10 +127,12 @@ def page_projects(c) -> str:
           <h3>Hammerhead Karoo</h3>
           <p>{t("Extensie op de fietscomputer zelf: de naam in een dataveld, een melding voor de klim en labels op de kaart. Werkt ook offline.",
                 "Extension on the bike computer itself: the name in a data field, an alert before the climb and labels on the map. Works offline too.")}</p>
+          <p class="cn-official"><img src="{img('hammerhead-logo.svg')}" width="2068" height="176" alt="Hammerhead">
+            <span>{t("Officieel te downloaden via de Extension Library op de Karoo, met automatische updates.",
+                     "Officially available from the Extension Library on the Karoo, with automatic updates.")}</span></p>
         </div>
         <div class="cluster">
-          <a class="btn btn--secondary" href="{CN_KAROO}" target="_blank" rel="noopener">{t("Download de APK", "Download the APK")} {icon('arrow-up-right', 'arrow')}</a>
-          <a class="cn-gh" href="{CN_GH}ClimbNamer-Karoo" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn btn--secondary" href="{CN_GH}ClimbNamer-Karoo" target="_blank" rel="noopener">{t("Bekijk op GitHub", "View on GitHub")} {icon('arrow-up-right', 'arrow')}</a>
         </div>
       </article>
       <article class="card cn-variant" data-reveal style="--reveal-delay: 160ms">
