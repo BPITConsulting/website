@@ -2,6 +2,13 @@
 
 Antwoord in het Nederlands. De site spreekt bezoekers aan met "u", in de ik-vorm (Bert).
 
+## Toon (baseline)
+De site klinkt als een ervaren consultant die rechtstreeks met een klant spreekt: deskundig, duidelijk
+en zonder onnodige verkooppraatjes. Concreet boven beloftes (geen "zonder kinderziektes", "snel resultaat").
+- Eigen expertise en aanpak: ik · samenwerking met de klant: we · het merk: BP IT Consulting ·
+  de bezoeker: u/uw (projectpagina's voor sporters: je).
+- "15 jaar ervaring" alleen in de hero en bij Over mij (en de dienstpagina's Monitoring en SCCM & Intune).
+
 ## Werkwijze
 - Eerst een mockup (screenshots), pas online na goedkeuring ("zet het online").
 - Live zetten: push de werkbranch en daarna `git push origin <branch>:main`; controleer de deploy en de live site.
