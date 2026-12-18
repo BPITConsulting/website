@@ -481,8 +481,8 @@ input[type="file"].input::file-selector-button { margin-right: var(--spacing-3);
 .site-footer { padding-block: var(--spacing-16) var(--spacing-8); border-top: var(--border-width) solid var(--color-border); background: var(--color-background-surface); font-size: var(--font-size-sm); }
 .footer-grid { display: grid; gap: var(--spacing-10); grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
 .footer-grid h2 { font-size: var(--font-size-sm); margin-bottom: var(--spacing-3); }
-.footer-grid ul { list-style: none; padding: 0; display: grid; gap: var(--spacing-2); }
-.footer-grid a { color: var(--color-text-secondary); text-decoration: none; }
+.footer-grid ul { list-style: none; padding: 0; display: grid; gap: 0; }
+.footer-grid a { display: inline-block; padding-block: var(--spacing-1); color: var(--color-text-secondary); text-decoration: none; } /* ≥ 24 px tall touch target, same rhythm as before */
 .footer-grid a:hover { color: var(--color-text-primary); text-decoration: underline; }
 .footer-grid p { color: var(--color-text-secondary); }
 .footer-about { display: grid; gap: var(--spacing-4); align-content: start; }
@@ -735,3 +735,11 @@ input[type="file"].input::file-selector-button { margin-right: var(--spacing-3);
 .mini-cta h3 { font-size: var(--font-size-lg); margin-bottom: var(--spacing-0-5); }
 .mini-cta .icon-tile { margin: 0; }
 @media (max-width: 47.99rem) { .mini-cta .icon-tile { display: none; } .mini-cta .btn { justify-self: start; } }
+
+/* ---- Touch screens: comfortable 44 px targets (WCAG 2.5.8 is met already; this is the practical target) */
+@media (pointer: coarse) {
+  .btn--sm { min-height: 2.75rem; }
+  .icon-btn { inline-size: 2.75rem; block-size: 2.75rem; }
+  .lang-switch { min-height: 2.75rem; }
+  .footer-bottom a { display: inline-block; padding-block: var(--spacing-1); }
+}
