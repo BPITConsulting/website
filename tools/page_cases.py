@@ -13,7 +13,7 @@ def cases(c) -> list[dict]:
             "key": "scom-migratie",
             "icon": "server",
             "sector": t("Internationale industriële groep", "International industrial group"),
-            "title": t("Van SCOM 2019 naar SCOM 2025, zonder blinde vlek", "From SCOM 2019 to SCOM 2025, without a blind spot"),
+            "title": t("Van SCOM 2019 naar SCOM 2025, zonder blinde vlekken", "From SCOM 2019 to SCOM 2025, without blind spots"),
             "challenge": t("De verouderde SCOM-omgeving moest vervangen worden, zonder dat de monitoring ook maar even wegviel.",
                            "The ageing SCOM environment had to be replaced without the monitoring dropping out even for a moment."),
             "approach": t("Ik bouwde een nieuwe omgeving naast de oude en zette de agents gefaseerd over. De voortgang volgde ik op met een tool die ik zelf schreef.",
@@ -32,8 +32,8 @@ def cases(c) -> list[dict]:
             "title": t("VMware vSphere in SCOM, zonder agents", "VMware vSphere in SCOM, without agents"),
             "challenge": t("Problemen in vCenter, de ESXi-hosts en de datastores bleven onzichtbaar in SCOM.",
                            "Problems in vCenter, the ESXi hosts and the datastores stayed invisible in SCOM."),
-            "approach": t("Ik ontwikkelde een eigen management pack dat vCenter elke 5 minuten uitleest, zonder agents en met alleen leesrechten.",
-                          "I developed my own management pack that reads vCenter every 5 minutes, without agents and with read-only rights."),
+            "approach": t("Ik ontwikkelde een eigen management pack dat vCenter elke vijf minuten uitleest. Daarvoor zijn geen agents nodig en volstaan leesrechten.",
+                          "I developed my own management pack that reads vCenter every five minutes. It needs no agents, and read-only rights are enough."),
             "tech": ["SCOM", t("vCenter-API's", "vCenter APIs")],
             "results": [
                 t("47 monitors en 35 prestatietellers voor de hele virtuele omgeving", "47 monitors and 35 performance counters for the whole virtual environment"),
@@ -107,7 +107,7 @@ def home_block(c, keys: list[str] | None = None, muted: bool = False) -> str:
     if len(items) > 2:  # on phones: show two cases, the rest behind a button (desktop shows all)
         more_cls = " cases--teaser"
         more_btn = (f'\n    <div class="cases-more"><button class="btn btn--secondary" type="button" data-cases-more aria-controls="cases-list" aria-expanded="false">'
-                    f'{t("Bekijk meer opdrachten", "See more assignments")} ({len(items) - 2})</button></div>')
+                    f'{t(f"Bekijk nog {len(items) - 2} opdrachten", f"See {len(items) - 2} more assignments")}</button></div>')
     return f"""
 <section class="{cls}" id="cases" aria-labelledby="cases-title">
   <div class="container stack" style="--stack-gap: var(--spacing-8)">

@@ -232,7 +232,7 @@ def footer(c: Ctx) -> str:
 CTA_TOPICS = {
     # topic: (title, text) for a page-specific closing call to action with a booking button
     "home": (("Een IT-uitdaging of Odoo-project?", "An IT challenge or an Odoo project?"),
-             ("Van een gerichte SCOM health check tot een volledige Odoo-implementatie. Vertel me waar u tegenaan loopt en we bekijken samen de mogelijkheden.",
+             ("Van een gerichte SCOM-healthcheck tot een volledige Odoo-implementatie. Vertel me waar u tegenaan loopt en we bekijken samen de mogelijkheden.",
               "From a focused SCOM health check to a full Odoo implementation. Tell me what you are running into and we will look at the options together.")),
     "monitoring": (("Hulp nodig met SCOM-monitoring?", "Need help with SCOM monitoring?"),
                    ("Te veel ruis, een migratie op de planning of een management pack op maat? Plan een vrijblijvende kennismaking van 30 minuten en vertel me waar het knelt.",
@@ -489,8 +489,8 @@ def why_cards() -> str:
          t("U spreekt rechtstreeks met mij, zonder accountmanager of doorschuiven. Dat betekent korte lijnen en duidelijke communicatie.",
            "You talk directly to me, with no account manager and no passing the buck. That means short lines and clear communication.")),
         ("layers", t("Software én infrastructuur", "Software and infrastructure"),
-         t("Ik kijk verder dan één toepassing. Van Windows-infrastructuur en monitoring tot bedrijfssoftware: oplossingen moeten niet alleen afzonderlijk goed werken, maar ook op elkaar aansluiten. Problemen los ik op waar ze ontstaan.",
-           "I look beyond a single application. From Windows infrastructure and monitoring to business software: solutions should not only work well on their own, but also fit together. I fix problems where they start.")),
+         t("Ik kijk verder dan één toepassing. Van Windows-infrastructuur en monitoring tot bedrijfssoftware: oplossingen moeten niet alleen afzonderlijk goed werken, maar ook op elkaar aansluiten. Ik pak problemen aan bij de oorzaak.",
+           "I look beyond a single application. From Windows infrastructure and monitoring to business software: solutions should not only work well on their own, but also fit together. I tackle problems at their root cause.")),
         ("target", t("Duidelijke afspraken, zonder verrassingen", "Clear agreements, no surprises"),
          t("Vooraf maken we heldere afspraken over de aanpak, planning en verwachtingen. Tijdens het project blijft u op de hoogte van de voortgang.",
            "Up front, we make clear agreements on the approach, planning and expectations. During the project, you stay informed of the progress.")),
@@ -524,7 +524,7 @@ def about_block(c: Ctx) -> str:
         t("15+ jaar System Center", "15+ years of System Center"),
         "MCSE Cloud Platform &amp; Infrastructure",
         "ITIL v3",
-        t("Officiële Odoo learning partner", "Official Odoo learning partner"),
+        t("Officiële Odoo Learning Partner", "Official Odoo Learning Partner"),
         t("Nederlands, Engels, Frans", "Dutch, English, French"),
     ]
     tags = "".join(f'<span class="tag">{x}</span>' for x in facts)
@@ -566,18 +566,18 @@ def page_home(c: Ctx) -> str:
         t("Eén platform voor uw verkoop, boekhouding, voorraad en projecten. Ingericht volgens uw bedrijfsprocessen, zonder onnodige complexiteit.",
           "One platform for your sales, accounting, inventory and projects. Set up around your business processes, without unnecessary complexity."),
         [t("Analyse en inrichting op maat", "Tailored analysis and set-up"),
-         t("Peppol e-facturatie, verplicht sinds 2026", "Peppol e-invoicing, mandatory since 2026"),
+         t("Peppol-e-facturatie, verplicht sinds 2026", "Peppol e-invoicing, mandatory since 2026"),
          t("Migratie vanuit Exact, Sage of SAP", "Migration from Exact, Sage or SAP"),
-         t("Opleiding en support met duidelijke SLA", "Training and support with a clear SLA")],
+         t("Opleiding en ondersteuning met duidelijke SLA-afspraken", "Training and support with clear SLA agreements")],
         "",
         f'<a class="btn btn--primary btn--sm" href="{c.url("odoo")}">{t("Odoo voor uw bedrijf", "Odoo for your business")} {icon("arrow-right", "arrow")}</a>',
         f'<a class="track-badge-link" href="https://www.odoo.com/" target="_blank" rel="noopener"><img class="track-badge" src="{c.asset("img/odoo-learning-partner.svg")}" alt="{t("Officiële Odoo Learning Partner, naar odoo.com", "Official Odoo Learning Partner, go to odoo.com")}" width="128" height="64"></a>')
     sc_track = track(
         "server", t("Voor IT-teams", "For IT teams"), t("Microsoft System Center", "Microsoft System Center"),
-        t("Monitoring, beheer en optimalisatie van Windows-omgevingen. Van een gerichte health check tot een volledige implementatie of migratie.",
+        t("Monitoring, beheer en optimalisatie van Windows-omgevingen. Van een gerichte healthcheck tot een volledige implementatie of migratie.",
           "Monitoring, management and optimisation of Windows environments. From a focused health check to a full implementation or migration."),
         [t("Monitoring met SCOM, van implementatie tot migratie", "Monitoring with SCOM, from implementation to migration"),
-         t("SCOM health check aan een vaste prijs van ", "SCOM health check at a fixed price of ") + page_monitoring.eur(1950),
+         t("SCOM-healthcheck aan een vaste prijs van ", "SCOM health check at a fixed price of ") + page_monitoring.eur(1950),
          t("Updates en toestellen beheren met SCCM en Intune", "Updates and devices managed with SCCM and Intune"),
          t("Dashboards in SquaredUp, op maat van uw team", "SquaredUp dashboards tailored to your team"),
          f'<a href="{c.url("vmware")}">' + t("Eigen VMware vSphere-management pack voor SCOM", "In-house VMware vSphere management pack for SCOM") + "</a>"],
@@ -637,7 +637,7 @@ def page_home(c: Ctx) -> str:
       </div>
       <div class="hero-meta">
         <span>{icon('check-circle')} {t("15+ jaar System Center", "15+ years of System Center")}</span>
-        <span>{icon('check-circle')} {t("Officiële Odoo learning partner", "Official Odoo learning partner")}</span>
+        <span>{icon('check-circle')} {t("Officiële Odoo Learning Partner", "Official Odoo Learning Partner")}</span>
         <span>{icon('check-circle')} {t("Op afstand of ter plaatse", "Remote or on site")}</span>
       </div>
     </div>
@@ -688,8 +688,8 @@ def page_home(c: Ctx) -> str:
 {page_projects.home_block(c)}
 {cta_band(c, "home")}"""
     return layout(c, t("BP IT Consulting · SCOM-, SCCM- en Odoo-consultant in Wevelgem", "BP IT Consulting · SCOM, SCCM and Odoo consultant, Belgium"),
-                  t("SCOM-, SCCM- en Intune-consultant met 15+ jaar ervaring in Microsoft-infrastructuur, in Wevelgem. Ook officiële Odoo learning partner voor kmo's.",
-                    "SCOM, SCCM and Intune consultant with 15+ years of experience in Microsoft infrastructure, in Belgium. Also an official Odoo learning partner for SMEs."),
+                  t("SCOM-, SCCM- en Intune-consultant met 15+ jaar ervaring in Microsoft-infrastructuur, in Wevelgem. Ook officiële Odoo Learning Partner voor kmo's.",
+                    "SCOM, SCCM and Intune consultant with 15+ years of experience in Microsoft infrastructure, in Belgium. Also an official Odoo Learning Partner for SMEs."),
                   body)
 
 
