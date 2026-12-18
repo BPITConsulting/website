@@ -743,3 +743,15 @@ input[type="file"].input::file-selector-button { margin-right: var(--spacing-3);
   .lang-switch { min-height: 2.75rem; }
   .footer-bottom a { display: inline-block; padding-block: var(--spacing-1); }
 }
+
+/* ---- VMware page: mockup screenshots ------------------------------------------ */
+.shots { display: grid; gap: var(--spacing-8) var(--spacing-6); }
+@media (min-width: 48rem) { .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.shot { margin: 0; display: grid; gap: var(--spacing-3); align-content: start; }
+.shot a { display: block; border-radius: var(--radius-element); overflow: hidden; border: var(--border-width) solid var(--color-border); box-shadow: var(--shadow-low); }
+.shot img { display: block; inline-size: 100%; block-size: auto; }
+.shot figcaption { display: grid; gap: var(--spacing-1); }
+.shot-label { justify-self: start; font-size: 0.75rem; font-weight: var(--font-weight-semibold); text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-text-accent); }
+.shot figcaption > span:last-child { color: var(--color-text-secondary); font-size: var(--font-size-sm); }
+.mockup-note .icon-tile { margin: 0; }
+@media (max-width: 47.99rem) { .mockup-note .icon-tile { display: none; } }

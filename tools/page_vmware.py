@@ -9,6 +9,25 @@ b = None  # set by build.py to the running build module (shared LANG state)
 
 def page_vmware(c: b.Ctx) -> str:
     t, e = b.t, b.e
+    shots = [
+        ("scom-active-alerts", t("Mockup in de stijl van de SCOM-console", "Mockup in the style of the SCOM console"), t("Actieve alerts", "Active alerts"),
+         t("Elke alertnaam begint met \u201cVMware -\u201d. De beschrijving zegt wat er mis is en waarom, bijvoorbeeld dat een cluster zijn grootste host niet kan verliezen.",
+           "Every alert name starts with \u201cVMware -\u201d. The description says what is wrong and why, for example that a cluster cannot lose its largest host.")),
+        ("scom-esxi-hosts", t("Mockup in de stijl van de SCOM-console", "Mockup in the style of the SCOM console"), t("ESXi-hosts", "ESXi hosts"),
+         t("De status van elke host, met cluster, ESXi-versie en build, hardwaremodel, CPU-cores en geheugen.",
+           "The state of every host, with its cluster, ESXi version and build, hardware model, CPU cores and memory.")),
+        ("dashboard-vsphere-overview", t("Mockup van een dashboard", "Mockup of a dashboard"), t("vSphere-overzicht", "vSphere overview"),
+         t("Gezondheid per objecttype, CPU en geheugen per cluster, failovercapaciteit, de datastores met de minste vrije ruimte en de actieve alerts.",
+           "Health per object type, CPU and memory per cluster, failover capacity, the datastores with the least free space and the active alerts.")),
+        ("dashboard-cluster", t("Mockup van een dashboard", "Mockup of a dashboard"), t("Eén cluster", "One cluster"),
+         t("De hosts van een cluster, de failovercapaciteit over 24 uur, geheugen en CPU per host, de virtuele machines en de alerts.",
+           "The hosts of a cluster, its failover capacity over 24 hours, memory and CPU per host, its virtual machines and its alerts.")),
+    ]
+    shots_html = "".join(
+        f'<figure class="shot" data-reveal><a href="{c.asset("img/vmware/" + k + ".webp")}" target="_blank" rel="noopener">'
+        f'<img src="{c.asset("img/vmware/" + k + ".webp")}" width="2400" height="1350" loading="lazy" alt="{e(lab + ": " + title)}"></a>'
+        f'<figcaption><span class="shot-label">{lab}</span><b>{title}</b><span>{txt}</span></figcaption></figure>'
+        for k, lab, title, txt in shots)
     features = [
         (t("Inventaris", "Inventory"),
          t("vCenter, datacenters, clusters, ESXi-hosts, datastores en virtuele machines, met hun onderlinge relaties, in SCOM-views en diagrammen.",
@@ -101,6 +120,21 @@ def page_vmware(c: b.Ctx) -> str:
                                   "The licence is checked locally: the management pack does not contact BP IT Consulting or the internet, and sends no data outside your network.")}</p>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="section" id="screenshots" aria-labelledby="shots-title">
+  <div class="container stack" style="--stack-gap: var(--spacing-8)">
+    <div class="section-head" style="margin-bottom: 0">
+      <h2 id="shots-title">{t("Zo ziet het eruit", "What it looks like")}</h2>
+    </div>
+    <div class="callout callout--accent mockup-note">
+      <span class="icon-tile">{icon('info')}</span>
+      <div><h3>{t("Mockups, geen echte schermafbeeldingen", "Mockups, not real screenshots")}</h3>
+        <p>{t("Deze afbeeldingen zijn nagemaakt met fictieve gegevens (contoso.local). Ze zijn geen echte weergave van de SCOM-console of van SquaredUp, en tonen enkel welke informatie het management pack aanlevert.",
+              "These images were recreated with fictitious data (contoso.local). They are not a real view of the SCOM console or of SquaredUp, and only show what information the management pack provides.")}</p></div>
+    </div>
+    <div class="shots">{shots_html}</div>
   </div>
 </section>
 
