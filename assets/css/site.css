@@ -729,3 +729,9 @@ input[type="file"].input::file-selector-button { margin-right: var(--spacing-3);
   .home-blog .post-row:nth-child(n+3) { display: none; }
   .home-projects .project-teaser:nth-child(n+3) { display: none; }
 }
+
+/* ---- Compact CTA after the cases --------------------------------------------- */
+.mini-cta { align-items: center; padding: var(--spacing-5) var(--spacing-6); }
+.mini-cta h3 { font-size: var(--font-size-lg); margin-bottom: var(--spacing-0-5); }
+.mini-cta .icon-tile { margin: 0; }
+@media (max-width: 47.99rem) { .mini-cta .icon-tile { display: none; } .mini-cta .btn { justify-self: start; } }

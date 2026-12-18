@@ -118,5 +118,10 @@ def home_block(c, keys: list[str] | None = None, muted: bool = False) -> str:
                          "A selection of recent assignments. I leave out client names, not the approach and the result.")}</p>
     </div>
     <div class="cases{more_cls}" id="cases-list">{cards}</div>{more_btn}
+    <div class="callout callout--accent mini-cta" data-reveal>
+      <span class="icon-tile">{icon('calendar')}</span>
+      <div><h3>{t("Een IT-uitdaging?", "An IT challenge?")}</h3><p>{t("Bespreek ze rechtstreeks met Bert.", "Discuss it directly with Bert.")}</p></div>
+      <a class="btn btn--primary" href="{b.e(b.BOOKINGS['intro'])}" target="_blank" rel="noopener">{t("Plan een kennismaking", "Book an introductory call")} {icon('arrow-right', 'arrow')}</a>
+    </div>
   </div>
 </section>"""
