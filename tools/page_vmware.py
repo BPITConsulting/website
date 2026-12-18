@@ -24,7 +24,7 @@ def page_vmware(c: b.Ctx) -> str:
            "The hosts of a cluster, its failover capacity over 24 hours, memory and CPU per host, its virtual machines and its alerts.")),
     ]
     shots_html = "".join(
-        f'<figure class="shot" data-reveal><a href="{c.asset("img/vmware/" + k + ".webp")}" target="_blank" rel="noopener">'
+        f'<figure class="shot" data-reveal><a href="{c.asset("img/vmware/" + k + ".webp")}" data-lightbox>'
         f'<img src="{c.asset("img/vmware/" + k + ".webp")}" width="2400" height="1350" loading="lazy" alt="{e(lab + ": " + title)}"></a>'
         f'<figcaption><span class="shot-label">{lab}</span><b>{title}</b><span>{txt}</span></figcaption></figure>'
         for k, lab, title, txt in shots)

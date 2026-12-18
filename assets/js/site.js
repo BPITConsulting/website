@@ -29,6 +29,29 @@
     btn.closest(".cases-more")?.remove();
   }));
 
+  // ---- Image viewer (lightbox) ---------------------------------------------
+  const lbLinks = document.querySelectorAll("a[data-lightbox]");
+  if (lbLinks.length && typeof HTMLDialogElement === "function") {
+    const en = root.lang.startsWith("en");
+    const dlg = document.createElement("dialog");
+    dlg.className = "lightbox";
+    dlg.innerHTML = '<button type="button" class="lightbox__close" aria-label="' + (en ? "Close" : "Sluiten") + '">\u00d7</button><img alt="">';
+    document.body.append(dlg);
+    const img = dlg.querySelector("img");
+    const close = () => dlg.close();
+    dlg.querySelector(".lightbox__close").addEventListener("click", close);
+    dlg.addEventListener("click", (ev) => { if (ev.target === dlg || ev.target === img) close(); });
+    dlg.addEventListener("close", () => { root.classList.remove("lightbox-open"); img.removeAttribute("src"); });
+    lbLinks.forEach((a) => a.addEventListener("click", (ev) => {
+      ev.preventDefault();
+      const src = a.querySelector("img");
+      img.src = a.href;
+      img.alt = src?.alt || "";
+      root.classList.add("lightbox-open");
+      dlg.showModal();
+    }));
+  }
+
   // ---- Mobile navigation -------------------------------------------------
   const menuBtn = document.querySelector("[data-menu-toggle]");
   const nav = document.getElementById("site-nav");

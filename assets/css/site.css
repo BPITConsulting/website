@@ -755,3 +755,13 @@ input[type="file"].input::file-selector-button { margin-right: var(--spacing-3);
 .shot figcaption > span:last-child { color: var(--color-text-secondary); font-size: var(--font-size-sm); }
 .mockup-note .icon-tile { margin: 0; }
 @media (max-width: 47.99rem) { .mockup-note .icon-tile { display: none; } }
+
+/* Image viewer (lightbox) */
+html.lightbox-open { overflow: hidden; }
+.lightbox { inline-size: 100vw; block-size: 100dvh; max-inline-size: none; max-block-size: none; margin: 0; padding: var(--spacing-4); border: 0; background: transparent; display: none; place-items: center; }
+.lightbox[open] { display: grid; }
+.lightbox::backdrop { background: rgb(0 0 0 / 0.85); }
+.lightbox img { cursor: zoom-out; max-inline-size: 100%; max-block-size: calc(100dvh - 2 * var(--spacing-4)); inline-size: auto; block-size: auto; border-radius: var(--radius-element); box-shadow: var(--shadow-high); }
+.lightbox__close { position: fixed; inset-block-start: var(--spacing-3); inset-inline-end: var(--spacing-3); inline-size: 2.75rem; block-size: 2.75rem; border-radius: 50%; border: 0; background: rgb(255 255 255 / 0.92); color: #111; font-size: 1.75rem; line-height: 1; cursor: pointer; display: grid; place-items: center; }
+.lightbox__close:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.shot a { cursor: zoom-in; }
