@@ -46,9 +46,9 @@ def page_projects(c) -> str:
       </div>
     </div>
     <div class="phones" data-reveal style="--reveal-delay: 80ms">
-      <figure class="phone"><img src="{img('matchpuls-trainer.webp')}" width="390" height="844" loading="lazy"
+      <figure class="phone"><img src="{img('matchpuls-trainer.webp')}" width="390" height="844" loading="lazy" data-lightbox
         alt="{e(t('Matchpuls voor de trainer: score, klok en actieknoppen tijdens de wedstrijd', 'Matchpuls for the coach: score, clock and action buttons during the match'))}"></figure>
-      <figure class="phone phone--offset"><img src="{img('matchpuls-ouders.webp')}" width="390" height="844" loading="lazy"
+      <figure class="phone phone--offset"><img src="{img('matchpuls-ouders.webp')}" width="390" height="844" loading="lazy" data-lightbox
         alt="{e(t('Matchpuls voor de ouders: verloop, doelpuntenmakers en tijdlijn', 'Matchpuls for parents: score progression, goal scorers and timeline'))}"></figure>
     </div>
   </div>
@@ -79,7 +79,7 @@ def page_projects(c) -> str:
     </div>
     <figure class="browser" data-reveal style="--reveal-delay: 80ms">
       <div class="browser-bar" aria-hidden="true"><span></span><span></span><span></span><b>garmin.bpitconsulting.be</b></div>
-      <img src="{img('garmin-demo.webp')}" width="1440" height="900" loading="lazy"
+      <img src="{img('garmin-demo.webp')}" width="1440" height="900" loading="lazy" data-lightbox
         alt="{e(t('Het trainingsoverzicht met demodata: readiness-score, gezondheidsstatus en slaap van de voorbije nacht', 'The training overview with demo data: readiness score, health status and last night\'s sleep'))}">
     </figure>
   </div>
@@ -106,13 +106,13 @@ def page_projects(c) -> str:
       </div>
       <figure class="browser" data-reveal style="--reveal-delay: 80ms">
         <div class="browser-bar" aria-hidden="true"><span></span><span></span><span></span><b>connect.garmin.com</b></div>
-        <img src="{img('climbnamer-garmin.webp')}" width="1280" height="800" loading="lazy"
+        <img src="{img('climbnamer-garmin.webp')}" width="1280" height="800" loading="lazy" data-lightbox
           alt="{e(t('ClimbNamer in Garmin Connect: vijf benoemde hellingen in een lijst, op de kaart en op het hoogteprofiel', 'ClimbNamer in Garmin Connect: five named climbs in a list, on the map and on the elevation chart'))}">
       </figure>
     </div>
     <div class="cn-variants" style="margin-top: var(--spacing-12)">
       <article class="card cn-variant" data-reveal>
-        <img src="{img('climbnamer-hammerhead.webp')}" width="1280" height="800" loading="lazy"
+        <img src="{img('climbnamer-hammerhead.webp')}" width="1280" height="800" loading="lazy" data-lightbox
           alt="{e(t('ClimbNamer op het Hammerhead Dashboard: drie benoemde hellingen naast de route', 'ClimbNamer on the Hammerhead Dashboard: three named climbs next to the route'))}">
         <div class="stack" style="--stack-gap: var(--spacing-2)">
           <h3>Hammerhead Dashboard</h3>
@@ -125,7 +125,7 @@ def page_projects(c) -> str:
         </div>
       </article>
       <article class="card cn-variant" data-reveal style="--reveal-delay: 80ms">
-        <img src="{img('climbnamer-karoo.webp')}" width="1280" height="791" loading="lazy"
+        <img src="{img('climbnamer-karoo.webp')}" width="1280" height="791" loading="lazy" data-lightbox
           alt="{e(t('ClimbNamer op de Hammerhead Karoo: de volgende klim in een dataveld, een melding voor de klim en de klim zelf', 'ClimbNamer on the Hammerhead Karoo: the next climb in a data field, an alert before the climb and the climb itself'))}">
         <div class="stack" style="--stack-gap: var(--spacing-2)">
           <h3>Hammerhead Karoo</h3>
@@ -140,7 +140,7 @@ def page_projects(c) -> str:
         </div>
       </article>
       <article class="card cn-variant" data-reveal style="--reveal-delay: 160ms">
-        <img src="{img('climbnamer-garmin-course.webp')}" width="1280" height="800" loading="lazy"
+        <img src="{img('climbnamer-garmin-course.webp')}" width="1280" height="800" loading="lazy" data-lightbox
           alt="{e(t('ClimbNamer in Garmin Connect met benoemde hellingen op kaart en hoogteprofiel', 'ClimbNamer in Garmin Connect with named climbs on the map and the elevation chart'))}">
         <div class="stack" style="--stack-gap: var(--spacing-2)">
           <h3>Garmin Connect &amp; Strava</h3>

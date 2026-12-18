@@ -18,3 +18,9 @@ Antwoord in het Nederlands. De site spreekt bezoekers aan met "u", in de ik-vorm
   (Opgelost in de CSS met `grid-template-columns: minmax(0, 1fr)` op `.post-layout` en
   `.post-main`; tabellen scrollen horizontaal binnen het artikel. Laat dat zo.)
 - Daarna `python3 tools/build.py` en `python3 tools/check_links.py` (0 broken links).
+
+## Afbeeldingen
+- Elke inhoudelijke afbeelding opent in de beeldviewer (lightbox in `assets/js/site.js`), nooit als download of nieuw tabblad:
+  `<a href="groot.webp" data-lightbox><img …></a>` of `<img … data-lightbox>`. Blogafbeeldingen (`@@IMG@@`) krijgen dit automatisch.
+- Uitgezonderd: logo's, iconen, afbeeldingen die naar een andere pagina of site linken (klantlogo's, Odoo-badge, teaserkaarten).
+- Sluiten: knop (op smartphone onderaan in het midden), Esc, of tik op afbeelding of achtergrond.

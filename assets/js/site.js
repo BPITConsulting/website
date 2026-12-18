@@ -30,7 +30,8 @@
   }));
 
   // ---- Image viewer (lightbox) ---------------------------------------------
-  const lbLinks = document.querySelectorAll("a[data-lightbox]");
+  // Links (<a data-lightbox href=full>) and bare images (<img data-lightbox>).
+  const lbLinks = document.querySelectorAll("a[data-lightbox], img[data-lightbox]");
   if (lbLinks.length && typeof HTMLDialogElement === "function") {
     const en = root.lang.startsWith("en");
     const dlg = document.createElement("dialog");
@@ -42,14 +43,25 @@
     dlg.querySelector(".lightbox__close").addEventListener("click", close);
     dlg.addEventListener("click", (ev) => { if (ev.target === dlg || ev.target === img) close(); });
     dlg.addEventListener("close", () => { root.classList.remove("lightbox-open"); img.removeAttribute("src"); });
-    lbLinks.forEach((a) => a.addEventListener("click", (ev) => {
-      ev.preventDefault();
-      const src = a.querySelector("img");
-      img.src = a.href;
-      img.alt = src?.alt || "";
+    const open = (src, alt) => {
+      img.src = src;
+      img.alt = alt || "";
       root.classList.add("lightbox-open");
       dlg.showModal();
-    }));
+    };
+    lbLinks.forEach((el) => {
+      if (el.tagName === "A") {
+        el.addEventListener("click", (ev) => { ev.preventDefault(); open(el.href, el.querySelector("img")?.alt); });
+        return;
+      }
+      el.tabIndex = 0;
+      el.setAttribute("role", "button");
+      el.setAttribute("aria-label", (en ? "Enlarge image: " : "Afbeelding vergroten: ") + el.alt);
+      el.addEventListener("click", () => open(el.currentSrc || el.src, el.alt));
+      el.addEventListener("keydown", (ev) => {
+        if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); open(el.currentSrc || el.src, el.alt); }
+      });
+    });
   }
 
   // ---- Mobile navigation -------------------------------------------------

@@ -531,7 +531,7 @@ def about_block(c: Ctx) -> str:
     return f"""
 <section class="section section--muted" id="about" aria-labelledby="about-title">
   <div class="container about-home" data-reveal>
-    <figure class="portrait about-home-photo"><img src="{c.asset('img/bert.webp')}" alt="{t('Portret van Bert Pinoy', 'Portrait of Bert Pinoy')}" width="200" height="200" loading="lazy"></figure>
+    <figure class="portrait about-home-photo"><img src="{c.asset('img/bert.webp')}" alt="{t('Portret van Bert Pinoy', 'Portrait of Bert Pinoy')}" width="200" height="200" loading="lazy" data-lightbox></figure>
     <div class="stack" style="--stack-gap: var(--spacing-4)">
       <span class="eyebrow">{t("Over mij", "About me")}</span>
       <h2 id="about-title">{t("U werkt rechtstreeks met mij", "You work directly with me")}</h2>
@@ -1117,7 +1117,7 @@ def page_about(c: Ctx) -> str:
 <section class="section" style="padding-top: 0">
   <div class="container split">
     <aside class="profile">
-      <figure class="portrait"><img src="{c.asset('img/bert.webp')}" alt="{t('Portret van Bert Pinoy', 'Portrait of Bert Pinoy')}" width="200" height="200"></figure>
+      <figure class="portrait"><img src="{c.asset('img/bert.webp')}" alt="{t('Portret van Bert Pinoy', 'Portrait of Bert Pinoy')}" width="200" height="200" data-lightbox></figure>
       <div class="profile-id"><h2 style="font-size: var(--font-size-xl)">Bert Pinoy</h2><p class="text-secondary">{t("Zaakvoerder en consultant", "Managing director and consultant")}</p></div>
       <div class="cluster profile-actions" style="--cluster-gap: var(--spacing-2)">
         <a class="btn btn--primary btn--sm" href="{c.asset(t('docs/cv-bert-pinoy-nl.pdf', 'docs/cv-bert-pinoy.pdf'))}" download="CV Bert Pinoy.pdf" type="application/pdf" title="{t('CV als PDF', 'CV as PDF')}">{icon('download')} {t("Download CV", "Download CV")}</a>
