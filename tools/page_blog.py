@@ -58,6 +58,8 @@ def loc(p: dict) -> dict:
 
 
 def excerpt(p: dict, n: int = 170) -> str:
+    if p.get("summary"):  # optional hand-written summary (cards and meta description)
+        return p["summary"]
     text = html.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"<pre>.*?</pre>", " ", p["body"], flags=re.S)))
     text = re.sub(r"https?://\S+", "", text)
     text = re.sub(r"\s+([:,.])", r"\1", re.sub(r"\s+", " ", text)).strip()
