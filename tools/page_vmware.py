@@ -202,14 +202,14 @@ def page_vmware(c: b.Ctx) -> str:
       <span class="icon-tile">{icon('server')}</span>
       <div>
         <h2 id="help-title" style="font-size: var(--font-size-lg)">{t("Meer nodig dan VMware?", "Need more than VMware?")}</h2>
-        <p>{t("Ik bouw ook management packs op maat, kijk bestaande SCOM-omgevingen na met een health check en migreer naar SCOM 2022 of 2025.",
+        <p>{t("Ik bouw ook management packs op maat, kijk bestaande SCOM-omgevingen na met een healthcheck en migreer naar SCOM 2022 of 2025.",
               "I also build custom management packs, review existing SCOM environments with a health check and migrate to SCOM 2022 or 2025.")}</p>
       </div>
       <a class="btn btn--secondary" href="{c.url('monitoring')}">{t("Monitoring met SCOM", "Monitoring with SCOM")}</a>
     </div>
   </div>
 </section>
-{b.cta_band(c)}"""
+{b.cta_band(c, "vmware")}"""
     url = c.abs_url(c.key, c.lang)
     c.crumbs = [(t("Monitoring", "Monitoring"), c.abs_url("monitoring", c.lang))]
     c.crumb_name = t("VMware-management pack", "VMware management pack")

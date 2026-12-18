@@ -24,8 +24,8 @@ def page_monitoring(c: b.Ctx) -> str:
         ("server", t("SCOM-implementatie & migratie", "SCOM implementation & migration"),
          t("Nieuwe SCOM-omgevingen opzetten, of bestaande migreren naar SCOM 2022 of 2025, zonder blinde vlekken tijdens de overstap.",
            "Setting up new SCOM environments, or migrating existing ones to SCOM 2022 or 2025, without blind spots during the switch.")),
-        ("shield", t("Health check & optimalisatie", "Health check & optimisation"),
-         t("Best practices toepassen, alerting verbeteren en ruis wegwerken, zodat elke melding er echt toe doet.",
+        ("shield", t("Healthcheck & optimalisatie", "Health check & optimisation"),
+         t("Best practices toepassen, alerting verbeteren en ruis wegwerken, zodat een melding betekent dat er iets moet gebeuren.",
            "Applying best practices, improving alerting and removing noise, so every alert actually matters.")),
         ("box", t("Maatwerk management packs", "Custom management packs"),
          t("Eigen management packs, gebouwd in Visual Studio, voor componenten waarvoor geen management pack bestaat.",
@@ -99,7 +99,7 @@ def page_monitoring(c: b.Ctx) -> str:
       <p class="lead">{t("Al meer dan 15 jaar bouw, optimaliseer en migreer ik SCOM-omgevingen, van kmo tot enterprise. Met maatwerk management packs en heldere dashboards wordt monitoring een hulpmiddel in plaats van een stroom ruis.",
                          "For more than 15 years I have been building, optimising and migrating SCOM environments, from SMEs to enterprises. With custom management packs and clear dashboards, monitoring becomes a tool instead of a stream of noise.")}</p>
       <div class="cluster">
-        <a class="btn btn--primary" href="#health-check">{t("Plan een health check", "Book a health check")} {icon('arrow-right', 'arrow')}</a>
+        <a class="btn btn--primary" href="#health-check">{t("Plan een healthcheck", "Book a health check")} {icon('arrow-right', 'arrow')}</a>
         <a class="btn btn--secondary" href="{c.url('vmware')}">{t("VMware-management pack", "VMware management pack")}</a>
       </div>
     </div>
@@ -159,14 +159,14 @@ def page_monitoring(c: b.Ctx) -> str:
   <div class="container stack" style="--stack-gap: var(--spacing-8)">
     <div class="section-head" style="margin-bottom: 0">
       <span class="eyebrow">{t("Aanbod", "Offers")}</span>
-      <h2 id="offers-title">{t("Health check of migratie: een duidelijk afgebakende opdracht", "Health check or migration: a clearly scoped assignment")}</h2>
-      <p class="lead">{t("De twee vragen die ik het vaakst krijg, allebei volledig op afstand. De health check heeft een vaste prijs; voor een migratie krijgt u na een kort intakegesprek een voorstel.",
+      <h2 id="offers-title">{t("Healthcheck of migratie: een duidelijk afgebakende opdracht", "Health check or migration: a clearly scoped assignment")}</h2>
+      <p class="lead">{t("De twee vragen die ik het vaakst krijg, allebei volledig op afstand. De healthcheck heeft een vaste prijs; voor een migratie krijgt u na een kort intakegesprek een voorstel.",
                          "The two questions I get most often, both fully remote. The health check has a fixed price; for a migration you get a proposal after a short intake call.")}</p>
     </div>
     <div class="grid" style="--min-child: 22rem">
       <article class="card offer" id="health-check" data-reveal>
         <span class="icon-tile">{icon('shield')}</span>
-        <h3>{t("SCOM health check", "SCOM health check")}</h3>
+        <h3>{t("SCOM-healthcheck", "SCOM health check")}</h3>
         <p class="price-amount"><b>{eur(1950)}</b> <span>{t("vaste prijs, excl. btw", "fixed price, excl. VAT")}</span></p>
         <div class="cluster" style="--cluster-gap: var(--spacing-2)"><span class="tag">{t("1 management group", "1 management group")}</span><span class="tag">{t("tot 500 agents", "up to 500 agents")}</span><span class="tag">{t("volledig op afstand", "fully remote")}</span></div>
         <p>{t("Een grondige doorlichting van uw bestaande omgeving, met een rapport dat zegt wat goed zit, wat beter kan en waar u eerst aan begint.",
@@ -181,7 +181,7 @@ def page_monitoring(c: b.Ctx) -> str:
              "I carry those out on a time-and-materials basis. If improvements are needed, I'll give you the rate when we go through the report.")}</p>
           <p>{t("Grotere omgevingen (meerdere management groups, gateways of meer dan 500 agents): vanaf", "Larger environments (several management groups, gateways or more than 500 agents): from")} {eur(2950)}, {t("vaste prijs na een kort intakegesprek.", "fixed price after a short intake call.")}</p>
         </div>
-        <div>{b.book_button("health", t("Plan een gesprek over de health check", "Book a call about the health check"), "btn--primary")}</div>
+        <div>{b.book_button("health", t("Plan een gesprek over de healthcheck", "Book a call about the health check"), "btn--primary")}</div>
       </article>
       <article class="card" id="migratie" data-reveal style="--reveal-delay: 80ms">
         <span class="icon-tile">{icon('layers')}</span>
@@ -217,13 +217,13 @@ def page_monitoring(c: b.Ctx) -> str:
     url = c.abs_url(c.key, c.lang)
     c.ld.append(b.service_node(
         c, t("Monitoring met SCOM", "Monitoring with SCOM"), "System Center Operations Manager consultancy",
-        t("SCOM-implementatie, migratie naar SCOM 2022 en 2025, health checks, maatwerk management packs en SquaredUp-dashboards.",
+        t("SCOM-implementatie, migratie naar SCOM 2022 en 2025, healthchecks, maatwerk management packs en SquaredUp-dashboards.",
           "SCOM implementation, migration to SCOM 2022 and 2025, health checks, custom management packs and SquaredUp dashboards."),
-        offers={"@type": "Offer", "name": t("SCOM health check", "SCOM health check"), "price": "1950", "priceCurrency": "EUR",
+        offers={"@type": "Offer", "name": t("SCOM-healthcheck", "SCOM health check"), "price": "1950", "priceCurrency": "EUR",
                 "url": f"{url}#health-check", "valueAddedTaxIncluded": False,
                 "description": t("Vaste prijs voor één management group tot 500 agents, volledig op afstand.",
                                  "Fixed price for one management group up to 500 agents, fully remote.")}))
     return b.layout(c, t("SCOM-consultant: monitoring met SCOM", "SCOM consultant: monitoring with SCOM"),
-                    t("SCOM-consultant voor implementatie, migratie naar 2022 en 2025, health checks met vaste prijs, maatwerk management packs en SquaredUp-dashboards.",
+                    t("SCOM-consultant voor implementatie, migratie naar 2022 en 2025, healthchecks met vaste prijs, maatwerk management packs en SquaredUp-dashboards.",
                       "SCOM consultant for implementation, migration to 2022 and 2025, fixed-price health checks, custom management packs and SquaredUp dashboards."),
                     body)

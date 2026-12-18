@@ -192,7 +192,7 @@ def page_post(c) -> str:
                        "With SCOM for Windows, or with Zabbix for Linux, Odoo and web applications.")
     elif related == "monitoring":
         aside_title = t("Hulp nodig met SCOM?", "Need help with SCOM?")
-        aside_text = t("Van health check tot maatwerk management packs en SquaredUp-dashboards.",
+        aside_text = t("Van healthcheck tot maatwerk management packs en SquaredUp-dashboards.",
                        "From health checks to custom management packs and SquaredUp dashboards.")
     else:
         aside_title = t("Odoo voor uw bedrijf?", "Odoo for your business?")

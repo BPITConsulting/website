@@ -78,7 +78,7 @@ def page_sccm(c: b.Ctx) -> str:
          t("Ondersteuning van het interne team rond SCCM, naast SCOM en SquaredUp.",
            "Supporting the internal team on SCCM, alongside SCOM and SquaredUp.")),
         (t("Diverse klanten", "Various clients"), t("Sinds 2019", "Since 2019"),
-         t("Consultancy rond SCCM: health checks, verbetering van bestaande omgevingen en opzet van nieuwe.",
+         t("Consultancy rond SCCM: healthchecks, verbetering van bestaande omgevingen en opzet van nieuwe.",
            "SCCM consultancy: health checks, improving existing environments and setting up new ones.")),
         ("RealDolmen", "2010 – 2019",
          t("SCCM-implementaties met nazorg en 3e-lijnsupport voor omgevingen tot 2.000+ endpoints, uitrol van Windows 7 en Office 2010, en de aanpak, presales en workshops voor Windows 10-migraties.",
@@ -154,7 +154,7 @@ def page_sccm(c: b.Ctx) -> str:
     <div class="section-head">
       <span class="eyebrow">{t("Aanpak", "Approach")}</span>
       <h2 id="approach-title">{t("Van analyse tot nazorg", "From analysis to aftercare")}</h2>
-      <p class="lead">{t("Voor een nieuwe omgeving, een migratie of een health check van wat er al staat.",
+      <p class="lead">{t("Voor een nieuwe omgeving, een migratie of een healthcheck van wat er al staat.",
                          "For a new environment, a migration or a health check of what you already have.")}</p>
     </div>
     <div class="steps">{step_html}</div>
