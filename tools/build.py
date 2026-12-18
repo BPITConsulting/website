@@ -489,8 +489,8 @@ def clients_grid(c: Ctx) -> str:
 def why_cards() -> str:
     items = [
         ("users", t("Eén aanspreekpunt", "One point of contact"),
-         t("U spreekt rechtstreeks met mij, zonder accountmanager of doorschuiven. Dat betekent korte lijnen en duidelijke communicatie.",
-           "You talk directly to me, with no account manager and no passing the buck. That means short lines and clear communication.")),
+         t("U spreekt rechtstreeks met mij. Geen tussenpersonen, wel korte lijnen en duidelijke communicatie.",
+           "You talk directly to me. No intermediaries, just short lines and clear communication.")),
         ("layers", t("Software én infrastructuur", "Software and infrastructure"),
          t("Ik kijk verder dan één toepassing. Van Windows-infrastructuur en monitoring tot bedrijfssoftware: oplossingen moeten niet alleen afzonderlijk goed werken, maar ook op elkaar aansluiten. Ik pak problemen aan bij de oorzaak.",
            "I look beyond a single application. From Windows infrastructure and monitoring to business software: solutions should not only work well on their own, but also fit together. I tackle problems at their root cause.")),

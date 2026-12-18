@@ -20,7 +20,7 @@ def cases(c) -> list[dict]:
                           "I built a new environment next to the old one and moved the agents over in phases, tracking progress with a tool I wrote myself."),
             "tech": ["SCOM 2025", "SQL Server 2019", "SquaredUp"],
             "results": [
-                t("Minder alerts, en de alerts die overblijven vragen actie", "Fewer alerts, and the ones that remain need action"),
+                t("Minder onnodige alerts. Wat overblijft, vraagt om actie.", "Fewer unnecessary alerts. What remains needs action."),
                 t("Betere opvolging van de gezondheid van de omgeving", "Better follow-up of the environment's health"),
             ],
             "link": (c.url("blog:scom-2019-naar-scom-2025-migratie-10"), t("Lees hoe de migratie verliep", "Read how the migration went")),
@@ -114,8 +114,8 @@ def home_block(c, keys: list[str] | None = None, muted: bool = False) -> str:
     <div class="section-head">
       <span class="eyebrow">{t("Praktijkcases", "Case studies")}</span>
       <h2 id="cases-title">{t("Recente opdrachten", "Recent assignments")}</h2>
-      <p class="lead">{t("Een selectie van recente opdrachten, van complexe migraties tot gerichte verbeteringen. Klantnamen laat ik weg, de aanpak en het resultaat niet.",
-                         "A selection of recent assignments, from complex migrations to targeted improvements. I leave out client names, not the approach and the result.")}</p>
+      <p class="lead">{t("Een selectie van mijn recente opdrachten: van complexe migraties tot gerichte verbeteringen. Klantnamen laat ik weg, de aanpak en het resultaat niet.",
+                         "A selection of my recent assignments: from complex migrations to targeted improvements. I leave out client names, not the approach and the result.")}</p>
     </div>
     <div class="cases{more_cls}" id="cases-list">{cards}</div>{more_btn}
     <div class="callout callout--accent mini-cta" data-reveal>
