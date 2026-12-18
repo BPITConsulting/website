@@ -569,7 +569,7 @@ def page_home(c: Ctx) -> str:
          t("Opleiding en support met duidelijke SLA", "Training and support with a clear SLA")],
         "",
         f'<a class="btn btn--primary btn--sm" href="{c.url("odoo")}">{t("Odoo voor uw bedrijf", "Odoo for your business")} {icon("arrow-right", "arrow")}</a>',
-        f'<img class="track-badge" src="{c.asset("img/odoo-learning-partner.svg")}" alt="{t("Officiële Odoo Learning Partner", "Official Odoo Learning Partner")}" width="128" height="64">')
+        f'<a class="track-badge-link" href="https://www.odoo.com/" target="_blank" rel="noopener"><img class="track-badge" src="{c.asset("img/odoo-learning-partner.svg")}" alt="{t("Officiële Odoo Learning Partner, naar odoo.com", "Official Odoo Learning Partner, go to odoo.com")}" width="128" height="64"></a>')
     sc_track = track(
         "server", t("Voor IT-teams", "For IT teams"), t("Microsoft System Center", "Microsoft System Center"),
         t("Monitoring, beheer en updates van uw Windows-omgeving, met meer dan 15 jaar ervaring.",
@@ -1124,7 +1124,7 @@ def page_about(c: Ctx) -> str:
         <a class="btn btn--secondary btn--sm" href="{COMPANY['linkedin']}" target="_blank" rel="noopener me" aria-label="{t('Mijn LinkedIn-profiel', 'My LinkedIn profile')}">{icon('linkedin')} LinkedIn</a>
       </div>
       <dl class="facts">{facts_html}</dl>
-      <img class="partner-badge" src="{c.asset('img/odoo-learning-partner.svg')}" alt="Odoo Learning Partner" width="176" height="88">
+      <a class="partner-badge-link" href="https://www.odoo.com/" target="_blank" rel="noopener"><img class="partner-badge" src="{c.asset('img/odoo-learning-partner.svg')}" alt="{t('Odoo Learning Partner, naar odoo.com', 'Odoo Learning Partner, go to odoo.com')}" width="176" height="88"></a>
     </aside>
     <div class="stack" style="--stack-gap: var(--spacing-12)">
       <div class="prose">

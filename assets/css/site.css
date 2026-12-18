@@ -410,7 +410,8 @@ p { text-wrap: pretty; }
 .facts dt { color: var(--color-text-secondary); }
 .facts dd { font-weight: var(--font-weight-semibold); text-align: right; }
 .partner-badge { max-width: 11rem; }
-.profile .partner-badge { justify-self: center; }
+.partner-badge-link { justify-self: center; display: block; line-height: 0; }
+.partner-badge { display: block; }
 
 /* ---- Swatches ---------------------------------------------------------- */
 .swatches { display: flex; flex-wrap: wrap; gap: var(--spacing-3); list-style: none; padding: 0; }
@@ -602,7 +603,8 @@ input[type="file"].input::file-selector-button { margin-right: var(--spacing-3);
 .track-head { flex-wrap: wrap; }
 .track-head h3 { white-space: nowrap; }
 .track-head .icon-tile { flex-shrink: 0; }
-.track-badge { margin-left: auto; align-self: center; block-size: 2.5rem; inline-size: auto; }
+.track-badge-link { margin-left: auto; align-self: center; display: block; line-height: 0; }
+.track-badge { display: block; block-size: 2.5rem; inline-size: auto; }
 @media (min-width: 80rem) { .track-badge { block-size: 3rem; } }
 @media (max-width: 29.99rem) { .track-head .icon-tile { display: none; } }
 
