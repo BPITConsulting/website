@@ -14,10 +14,10 @@ def cases(c) -> list[dict]:
             "icon": "server",
             "sector": t("Internationale industriële groep", "International industrial group"),
             "title": t("Van SCOM 2019 naar SCOM 2025, zonder blinde vlek", "From SCOM 2019 to SCOM 2025, without a blind spot"),
-            "challenge": t("Een verouderde SCOM-omgeving vervangen, zonder dat de monitoring ook maar even wegviel.",
-                           "Replace an ageing SCOM environment without the monitoring dropping out even for a moment."),
-            "approach": t("Een nieuwe omgeving naast de oude gebouwd en de agents gefaseerd overgezet, met een eigen tool om de voortgang op te volgen.",
-                          "Built a new environment next to the old one and moved the agents over in phases, with a tool of my own to track progress."),
+            "challenge": t("De verouderde SCOM-omgeving moest vervangen worden, zonder dat de monitoring ook maar even wegviel.",
+                           "The ageing SCOM environment had to be replaced without the monitoring dropping out even for a moment."),
+            "approach": t("Ik bouwde een nieuwe omgeving naast de oude en zette de agents gefaseerd over. De voortgang volgde ik op met een tool die ik zelf schreef.",
+                          "I built a new environment next to the old one and moved the agents over in phases, tracking progress with a tool I wrote myself."),
             "tech": ["SCOM 2025", "SQL Server 2019", "SquaredUp"],
             "results": [
                 t("Minder alerts, en de alerts die overblijven vragen actie", "Fewer alerts, and the ones that remain need action"),
@@ -32,8 +32,8 @@ def cases(c) -> list[dict]:
             "title": t("VMware vSphere in SCOM, zonder agents", "VMware vSphere in SCOM, without agents"),
             "challenge": t("Problemen in vCenter, de ESXi-hosts en de datastores bleven onzichtbaar in SCOM.",
                            "Problems in vCenter, the ESXi hosts and the datastores stayed invisible in SCOM."),
-            "approach": t("Een eigen management pack dat vCenter elke 5 minuten uitleest, zonder agents en met alleen leesrechten.",
-                          "A management pack of my own that reads vCenter every 5 minutes, without agents and with read-only rights."),
+            "approach": t("Ik ontwikkelde een eigen management pack dat vCenter elke 5 minuten uitleest, zonder agents en met alleen leesrechten.",
+                          "I developed my own management pack that reads vCenter every 5 minutes, without agents and with read-only rights."),
             "tech": ["SCOM", t("vCenter-API's", "vCenter APIs")],
             "results": [
                 t("47 monitors en 35 prestatietellers voor de hele virtuele omgeving", "47 monitors and 35 performance counters for the whole virtual environment"),
@@ -48,8 +48,8 @@ def cases(c) -> list[dict]:
             "title": t("Eén overzicht van alle SCCM-distributiepunten", "One overview of all SCCM distribution points"),
             "challenge": t("Om een probleem met een distributiepunt te vinden, moest het IT-team door duizenden statusberichten zoeken.",
                            "To find a problem with a distribution point, the IT team had to dig through thousands of status messages."),
-            "approach": t("Een PowerShell-toepassing die per distributiepunt toont wat mislukt is en wat hersteld moet worden.",
-                          "A PowerShell application that shows per distribution point what failed and what needs fixing."),
+            "approach": t("Ik schreef een PowerShell-toepassing die per distributiepunt toont wat mislukt is en wat hersteld moet worden.",
+                          "I wrote a PowerShell application that shows per distribution point what failed and what needs fixing."),
             "tech": ["SCCM", "PowerShell"],
             "results": [
                 t("Problemen per distributiepunt in één oogopslag", "Problems per distribution point at a glance"),
@@ -64,8 +64,8 @@ def cases(c) -> list[dict]:
             "title": t("Patch-compliance in één oogopslag", "Patch compliance at a glance"),
             "challenge": t("Na een kritieke update meteen weten welke servers al gepatcht zijn, en welke nog niet.",
                            "Know right after a critical update which servers are already patched, and which are not."),
-            "approach": t("SquaredUp-dashboards op de SCCM-database, met per groep servers een donut en de niet-compliant servers bovenaan. Zonder SquaredUp: SSRS-rapporten.",
-                          "SquaredUp dashboards on the SCCM database, with a donut per group of servers and the non-compliant servers at the top. Without SquaredUp: SSRS reports."),
+            "approach": t("Ik bouwde SquaredUp-dashboards op de SCCM-database, met per groep servers een donut en de niet-compliant servers bovenaan. Waar geen SquaredUp is, maak ik SSRS-rapporten.",
+                          "I built SquaredUp dashboards on the SCCM database, with a donut per group of servers and the non-compliant servers at the top. Where there is no SquaredUp, I build SSRS reports."),
             "tech": ["SCCM", "SquaredUp", "SSRS"],
             "results": [
                 t("Servers die nog updates missen of op een herstart wachten, springen er meteen uit", "Servers still missing updates or waiting for a restart stand out immediately"),
@@ -112,15 +112,15 @@ def home_block(c, keys: list[str] | None = None, muted: bool = False) -> str:
 <section class="{cls}" id="cases" aria-labelledby="cases-title">
   <div class="container stack" style="--stack-gap: var(--spacing-8)">
     <div class="section-head">
-      <span class="eyebrow">{t("Uit de praktijk", "From practice")}</span>
+      <span class="eyebrow">{t("Praktijkcases", "Case studies")}</span>
       <h2 id="cases-title">{t("Recente opdrachten", "Recent assignments")}</h2>
-      <p class="lead">{t("Een greep uit recente opdrachten. Klantnamen laat ik weg, de aanpak en het resultaat niet.",
-                         "A selection of recent assignments. I leave out client names, not the approach and the result.")}</p>
+      <p class="lead">{t("Een selectie van recente opdrachten, van complexe migraties tot gerichte verbeteringen. Klantnamen laat ik weg, de aanpak en het resultaat niet.",
+                         "A selection of recent assignments, from complex migrations to targeted improvements. I leave out client names, not the approach and the result.")}</p>
     </div>
     <div class="cases{more_cls}" id="cases-list">{cards}</div>{more_btn}
     <div class="callout callout--accent mini-cta" data-reveal>
       <span class="icon-tile">{icon('calendar')}</span>
-      <div><h3>{t("Een IT-uitdaging?", "An IT challenge?")}</h3><p>{t("Bespreek ze rechtstreeks met Bert.", "Discuss it directly with Bert.")}</p></div>
+      <div><h3>{t("Een IT-uitdaging?", "An IT challenge?")}</h3><p>{t("Bespreek ze rechtstreeks met mij.", "Discuss it directly with me.")}</p></div>
       <a class="btn btn--primary" href="{b.e(b.BOOKINGS['intro'])}" target="_blank" rel="noopener">{t("Plan een kennismaking", "Book an introductory call")} {icon('arrow-right', 'arrow')}</a>
     </div>
   </div>

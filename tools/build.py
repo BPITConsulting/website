@@ -232,8 +232,8 @@ def footer(c: Ctx) -> str:
 CTA_TOPICS = {
     # topic: (title, text) for a page-specific closing call to action with a booking button
     "home": (("Een IT-uitdaging of Odoo-project?", "An IT challenge or an Odoo project?"),
-             ("Van een gerichte SCOM health check tot een volledige implementatie. Vertel me waar u tegenaan loopt en we bekijken samen de mogelijkheden.",
-              "From a focused SCOM health check to a full implementation. Tell me what you are running into and we will look at the options together.")),
+             ("Van een gerichte SCOM health check tot een volledige Odoo-implementatie. Vertel me waar u tegenaan loopt en we bekijken samen de mogelijkheden.",
+              "From a focused SCOM health check to a full Odoo implementation. Tell me what you are running into and we will look at the options together.")),
     "monitoring": (("Hulp nodig met SCOM-monitoring?", "Need help with SCOM monitoring?"),
                    ("Te veel ruis, een migratie op de planning of een management pack op maat? Plan een vrijblijvende kennismaking van 30 minuten en vertel me waar het knelt.",
                     "Too much noise, a migration on the horizon or a custom management pack? Book a free 30-minute introductory call and tell me where things get stuck.")),
@@ -257,7 +257,7 @@ def cta_band(c: Ctx, topic: str | None = None) -> str:
                    f'<a class="btn btn--secondary" href="mailto:{COMPANY["email"]}">{icon("mail")} {COMPANY["email"]}</a>')
     note = ""
     if topic == "home":
-        note = f'\n      <p class="cta-note">{t("Vrijblijvend kennismakingsgesprek · Rechtstreeks met Bert", "No-obligation introductory call · Directly with Bert")}</p>'
+        note = f'\n      <p class="cta-note">{t("Vrijblijvend kennismakingsgesprek · Rechtstreeks met mij", "No-obligation introductory call · Directly with me")}</p>'
     return f"""
 <section class="section" aria-labelledby="cta-title">
   <div class="container">
@@ -486,14 +486,14 @@ def clients_grid(c: Ctx) -> str:
 def why_cards() -> str:
     items = [
         ("users", t("Eén aanspreekpunt", "One point of contact"),
-         t("U spreekt altijd met mij: van het eerste gesprek tot de support achteraf. Geen accountmanager, geen doorschuiven.",
-           "You always deal with me: from the first conversation to support afterwards. No account manager, no passing the buck.")),
+         t("U spreekt rechtstreeks met mij, zonder accountmanager of doorschuiven. Dat betekent korte lijnen en duidelijke communicatie.",
+           "You talk directly to me, with no account manager and no passing the buck. That means short lines and clear communication.")),
         ("layers", t("Software én infrastructuur", "Software and infrastructure"),
-         t("Ik ken zowel de bedrijfssoftware als de servers, netwerken en monitoring eronder. Problemen los ik op waar ze ontstaan.",
-           "I know both the business software and the servers, networks and monitoring underneath. I fix problems where they start.")),
+         t("Ik kijk verder dan één toepassing. Van Windows-infrastructuur en monitoring tot bedrijfssoftware: oplossingen moeten niet alleen afzonderlijk goed werken, maar ook op elkaar aansluiten. Problemen los ik op waar ze ontstaan.",
+           "I look beyond a single application. From Windows infrastructure and monitoring to business software: solutions should not only work well on their own, but also fit together. I fix problems where they start.")),
         ("target", t("Duidelijke afspraken, zonder verrassingen", "Clear agreements, no surprises"),
-         t("Vooraf een heldere scope, transparante communicatie en regelmatige opvolging. U weet wat er gebeurt, wanneer en waarom.",
-           "A clear scope up front, transparent communication and regular follow-up. You know what is happening, when and why.")),
+         t("Vooraf maken we heldere afspraken over de aanpak, planning en verwachtingen. Tijdens het project blijft u op de hoogte van de voortgang.",
+           "Up front, we make clear agreements on the approach, planning and expectations. During the project, you stay informed of the progress.")),
     ]
     return "".join(
         f'<article class="card" data-reveal style="--reveal-delay:{i * 80}ms"><span class="icon-tile">{icon(ic)}</span>'
@@ -535,10 +535,12 @@ def about_block(c: Ctx) -> str:
     <div class="stack" style="--stack-gap: var(--spacing-4)">
       <span class="eyebrow">{t("Over mij", "About me")}</span>
       <h2 id="about-title">{t("U werkt rechtstreeks met mij", "You work directly with me")}</h2>
-      <p class="lead">{t("Ik ben Bert Pinoy, zaakvoerder en enige consultant van BP IT Consulting in Wevelgem. Bij RealDolmen bouwde ik van 2010 tot 2019 SCCM- en SCOM-omgevingen; sindsdien doe ik dat als zelfstandige, naast Odoo-projecten voor kmo's.",
-                         "I'm Bert Pinoy, managing director and sole consultant of BP IT Consulting in Wevelgem, Belgium. At RealDolmen I built SCCM and SCOM environments from 2010 to 2019; since then I've done so as an independent consultant, alongside Odoo projects for SMEs.")}</p>
-      <p class="text-secondary">{t("Geen wisselende consultants of onnodige tussenpersonen. U werkt rechtstreeks met de specialist die uw omgeving kent en beheert.",
-                                  "No rotating consultants or unnecessary intermediaries. You work directly with the specialist who knows and manages your environment.")}</p>
+      <p class="lead">{t("Ik ben Bert Pinoy, zaakvoerder en zelfstandig IT-consultant bij BP IT Consulting in Wevelgem.",
+                         "I'm Bert Pinoy, managing director and independent IT consultant at BP IT Consulting in Wevelgem, Belgium.")}</p>
+      <p class="text-secondary">{t("Al meer dan 15 jaar ondersteun ik organisaties bij het beheer en de optimalisatie van hun Microsoft-omgeving, met een sterke focus op SCOM, SCCM en Intune: tot 2019 bij RealDolmen, sindsdien als zelfstandige.",
+                                  "For more than 15 years I've been supporting organisations in managing and optimising their Microsoft environment, with a strong focus on SCOM, SCCM and Intune: at RealDolmen until 2019, independently since then.")}</p>
+      <p class="text-secondary">{t("Geen wisselende consultants of onnodige tussenpersonen. U werkt rechtstreeks met mij, van de eerste analyse tot de uitvoering en ondersteuning.",
+                                  "No rotating consultants or unnecessary intermediaries. You work directly with me, from the first analysis to delivery and support.")}</p>
       <p class="text-secondary">{t("Beschikbaar voor projectmatige opdrachten, technische ondersteuning en langdurige consultancy, zowel op afstand als ter plaatse.",
                                   "Available for project-based assignments, technical support and long-term consultancy, both remotely and on site.")}</p>
       <div class="cluster" style="--cluster-gap: var(--spacing-2)">{tags}</div>
@@ -561,8 +563,8 @@ def page_home(c: Ctx) -> str:
 
     odoo_track = track(
         "layers", t("Voor kmo's", "For SMEs"), t("Odoo-implementatie", "Odoo implementation"),
-        t("Eén platform voor verkoop, boekhouding, voorraad en projecten, ingericht zoals uw bedrijf werkt.",
-          "One platform for sales, accounting, inventory and projects, set up the way your business works."),
+        t("Eén platform voor uw verkoop, boekhouding, voorraad en projecten. Ingericht volgens uw bedrijfsprocessen, zonder onnodige complexiteit.",
+          "One platform for your sales, accounting, inventory and projects. Set up around your business processes, without unnecessary complexity."),
         [t("Analyse en inrichting op maat", "Tailored analysis and set-up"),
          t("Peppol e-facturatie, verplicht sinds 2026", "Peppol e-invoicing, mandatory since 2026"),
          t("Migratie vanuit Exact, Sage of SAP", "Migration from Exact, Sage or SAP"),
@@ -572,8 +574,8 @@ def page_home(c: Ctx) -> str:
         f'<a class="track-badge-link" href="https://www.odoo.com/" target="_blank" rel="noopener"><img class="track-badge" src="{c.asset("img/odoo-learning-partner.svg")}" alt="{t("Officiële Odoo Learning Partner, naar odoo.com", "Official Odoo Learning Partner, go to odoo.com")}" width="128" height="64"></a>')
     sc_track = track(
         "server", t("Voor IT-teams", "For IT teams"), t("Microsoft System Center", "Microsoft System Center"),
-        t("Monitoring, beheer en updates van uw Windows-omgeving, met meer dan 15 jaar ervaring.",
-          "Monitoring, management and updates for your Windows environment, with more than 15 years of experience."),
+        t("Monitoring, beheer en optimalisatie van Windows-omgevingen. Van een gerichte health check tot een volledige implementatie of migratie.",
+          "Monitoring, management and optimisation of Windows environments. From a focused health check to a full implementation or migration."),
         [t("Monitoring met SCOM, van implementatie tot migratie", "Monitoring with SCOM, from implementation to migration"),
          t("SCOM health check aan een vaste prijs van ", "SCOM health check at a fixed price of ") + page_monitoring.eur(1950),
          t("Updates en toestellen beheren met SCCM en Intune", "Updates and devices managed with SCCM and Intune"),
@@ -668,7 +670,7 @@ def page_home(c: Ctx) -> str:
   <div class="container stack" style="--stack-gap: var(--spacing-12)">
     <div class="section-head">
       <span class="eyebrow">{t("Klanten", "Clients")}</span>
-      <h2 id="clients-title">{t("Zij gingen u reeds voor", "They went before you")}</h2>
+      <h2 id="clients-title">{t("Vertrouwd door organisaties, groot en klein", "Trusted by organisations, large and small")}</h2>
     </div>
     <div class="stack" style="--stack-gap: var(--spacing-5)">
       <h3>{t("System Center-opdrachten", "System Center assignments")}</h3>

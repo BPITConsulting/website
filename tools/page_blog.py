@@ -240,7 +240,7 @@ def latest_block(c, category_keys: tuple[str, ...], n: int = 3, extra_class: str
   <div class="container stack" style="--stack-gap: var(--spacing-6)">
     <div class="section-head" style="margin-bottom: 0">
       <span class="eyebrow">Blog</span>
-      <h2 id="blog-title">{t("Van de blog", "From the blog")}</h2>
+      <h2 id="blog-title">{t("Inzichten uit de praktijk", "Insights from the field")}</h2>
     </div>
     {post_rows(c, posts)}
     <div><a class="btn btn--secondary" href="{c.url('blog')}">{t("Alle artikels", "All articles")} {icon('arrow-right', 'arrow')}</a></div>
