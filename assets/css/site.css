@@ -410,6 +410,7 @@ p { text-wrap: pretty; }
 .facts dt { color: var(--color-text-secondary); }
 .facts dd { font-weight: var(--font-weight-semibold); text-align: right; }
 .partner-badge { max-width: 11rem; }
+.profile .partner-badge { justify-self: center; }
 
 /* ---- Swatches ---------------------------------------------------------- */
 .swatches { display: flex; flex-wrap: wrap; gap: var(--spacing-3); list-style: none; padding: 0; }
