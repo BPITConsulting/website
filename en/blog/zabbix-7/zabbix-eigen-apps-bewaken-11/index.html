@@ -25,7 +25,7 @@
 <link rel="apple-touch-icon" href="../../../../assets/img/apple-touch-icon.png?v=efde02ba84">
 <link rel="preload" href="../../../../assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../assets/css/tokens.css?v=36dbb2f238">
-<link rel="stylesheet" href="../../../../assets/css/site.css?v=ed0c4ecc22">
+<link rel="stylesheet" href="../../../../assets/css/site.css?v=5c3c0dd209">
 <script>try{var m=localStorage.getItem("bpit-theme");if(m)document.documentElement.dataset.theme=m}catch(_){}</script>
 <script src="../../../../assets/js/site.js?v=54b9de5068" defer></script>
 <script async src="https://plausible.io/js/pa-h3RH0-Z1JlqJ1YJIdvRC6.js"></script>
@@ -85,8 +85,8 @@
 </tbody>
 </table>
 <p>The app also reports its own counters, such as failed calls to the Garmin API and errors in the browser. The agent reads them locally; that address cannot be reached from outside.</p>
-</p><figure class="post-figure"><a href="../../../../assets/img/blog/zabbix-eigen-apps-bewaken-11/web-dashboard.webp?v=5860e9758c" target="_blank" rel="noopener"><img src="../../../../assets/img/blog/zabbix-eigen-apps-bewaken-11/web-dashboard.webp?v=5860e9758c" alt="Zabbix dashboard for the web app: status tiles, site response time, new accounts, sign-ins and failed checks (axis values removed)" width="1212" height="936" loading="lazy"></a></figure><p>
-<figure class="post-figure"><a href="../../../../assets/img/blog/zabbix-eigen-apps-bewaken-11/api-dashboard.webp?v=7b9c867786" target="_blank" rel="noopener"><img src="../../../../assets/img/blog/zabbix-eigen-apps-bewaken-11/api-dashboard.webp?v=7b9c867786" alt="Zabbix dashboard for the calls to the Garmin API: number of calls, failures and response time per hour and per day (axis values removed)" width="1224" height="778" loading="lazy"></a></figure>
+</p><figure class="post-figure"><a href="../../../../assets/img/blog/zabbix-eigen-apps-bewaken-11/web-dashboard.webp?v=5860e9758c" data-lightbox><img src="../../../../assets/img/blog/zabbix-eigen-apps-bewaken-11/web-dashboard.webp?v=5860e9758c" alt="Zabbix dashboard for the web app: status tiles, site response time, new accounts, sign-ins and failed checks (axis values removed)" width="1212" height="936" loading="lazy"></a></figure><p>
+<figure class="post-figure"><a href="../../../../assets/img/blog/zabbix-eigen-apps-bewaken-11/api-dashboard.webp?v=7b9c867786" data-lightbox><img src="../../../../assets/img/blog/zabbix-eigen-apps-bewaken-11/api-dashboard.webp?v=7b9c867786" alt="Zabbix dashboard for the calls to the Garmin API: number of calls, failures and response time per hour and per day (axis values removed)" width="1224" height="778" loading="lazy"></a></figure>
 <p>Every alert states straight away what to check. Recently I received this one:</p>
 <pre>Problem: Garmin Overview: nginx is deactivating
 Severity: High
@@ -103,10 +103,10 @@ SERVER
   Restarts for updates: 1
   Certificate valid until: 25 Jan 2027 (42 days)</pre>
 <p>And of course the server itself: processor, memory, disk and network.</p>
-</p><figure class="post-figure"><a href="../../../../assets/img/blog/zabbix-eigen-apps-bewaken-11/server-dashboard.webp?v=ba1467e21a" target="_blank" rel="noopener"><img src="../../../../assets/img/blog/zabbix-eigen-apps-bewaken-11/server-dashboard.webp?v=ba1467e21a" alt="Zabbix dashboard for the server: gauges for processor and memory, status tiles and graphs of processor usage and load (axis values removed)" width="1208" height="708" loading="lazy"></a></figure><p>
+</p><figure class="post-figure"><a href="../../../../assets/img/blog/zabbix-eigen-apps-bewaken-11/server-dashboard.webp?v=ba1467e21a" data-lightbox><img src="../../../../assets/img/blog/zabbix-eigen-apps-bewaken-11/server-dashboard.webp?v=ba1467e21a" alt="Zabbix dashboard for the server: gauges for processor and memory, status tiles and graphs of processor usage and load (axis values removed)" width="1208" height="708" loading="lazy"></a></figure><p>
 <h2>An app without a server of its own: Matchpuls</h2>
 <p>Matchpuls has no server for an agent to run on: the app uses Firebase, and the nightly tasks (backup, clean-up, reminders) are Azure Functions. So every task writes a short report to the database when it finishes: the time, whether it succeeded, and how long it took. Zabbix reads those reports with a read-only account, and raises a problem when a backup is older than 26 hours or a task fails. That is how you monitor serverless applications too.</p>
-<figure class="post-figure"><a href="../../../../assets/img/blog/zabbix-eigen-apps-bewaken-11/matchpuls-dashboard.webp?v=7d1c25e85a" target="_blank" rel="noopener"><img src="../../../../assets/img/blog/zabbix-eigen-apps-bewaken-11/matchpuls-dashboard.webp?v=7d1c25e85a" alt="Zabbix dashboard for the Matchpuls admin site: status tiles for the site, the external services, backups and usage, and an overview of open problems by severity" width="1217" height="699" loading="lazy"></a></figure>
+<figure class="post-figure"><a href="../../../../assets/img/blog/zabbix-eigen-apps-bewaken-11/matchpuls-dashboard.webp?v=7d1c25e85a" data-lightbox><img src="../../../../assets/img/blog/zabbix-eigen-apps-bewaken-11/matchpuls-dashboard.webp?v=7d1c25e85a" alt="Zabbix dashboard for the Matchpuls admin site: status tiles for the site, the external services, backups and usage, and an overview of open problems by severity" width="1217" height="699" loading="lazy"></a></figure>
 <h2>Odoo servers</h2>
 <p>For Odoo 19 and 20 I wrote an installation script that puts a server into Zabbix from start to finish, including the Zabbix side through the API. It monitors the server, Odoo, PostgreSQL (connections, locks, slow queries and database size) and the public site. Problems with severity <em>Average</em> or higher automatically become a ticket in the Odoo Helpdesk, so they do not sit unnoticed in a mailbox.</p>
 <h2>What I learned along the way</h2>

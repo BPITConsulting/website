@@ -25,7 +25,7 @@
 <link rel="apple-touch-icon" href="../../../../assets/img/apple-touch-icon.png?v=efde02ba84">
 <link rel="preload" href="../../../../assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../assets/css/tokens.css?v=36dbb2f238">
-<link rel="stylesheet" href="../../../../assets/css/site.css?v=ed0c4ecc22">
+<link rel="stylesheet" href="../../../../assets/css/site.css?v=5c3c0dd209">
 <script>try{var m=localStorage.getItem("bpit-theme");if(m)document.documentElement.dataset.theme=m}catch(_){}</script>
 <script src="../../../../assets/js/site.js?v=54b9de5068" defer></script>
 <script async src="https://plausible.io/js/pa-h3RH0-Z1JlqJ1YJIdvRC6.js"></script>
@@ -71,10 +71,10 @@
 <p>Today I want to give an answer to the question I often get at customers: “We want an overview of all certificates in our environment (on Windows Servers) that are expiring within X amount of days”.</p>
 <p>This approach is based on this management pack: <a href="http://www.systemcentercentral.com/pack-catalog/pki-certificate-verification-mp/" target="_blank" rel="noopener">http://www.systemcentercentral.com/pack-catalog/pki-certificate-verification-mp/</a> </p>
 <p>The management pack discovers certificates on all servers (in specific stores if you will) and adds monitors to detect expiration, validity, etc. It also adds some views in the Monitoring pane of the SCOM console.</p>
-</p><figure class="post-figure"><a href="../../../../assets/img/blog/html-report-certificate-expiration/1.webp?v=462291d377" target="_blank" rel="noopener"><img src="../../../../assets/img/blog/html-report-certificate-expiration/1.webp?v=462291d377" alt="HTML Report: Certificate Expiration (1)" width="306" height="290" loading="lazy"></a></figure><p>
+</p><figure class="post-figure"><a href="../../../../assets/img/blog/html-report-certificate-expiration/1.webp?v=462291d377" data-lightbox><img src="../../../../assets/img/blog/html-report-certificate-expiration/1.webp?v=462291d377" alt="HTML Report: Certificate Expiration (1)" width="306" height="290" loading="lazy"></a></figure><p>
 <p>I wanted to provide a (daily) report to the customer to show them the list of certificates expiring within X amount of days. Therefore I created a custom group in SCOM where I put in all “critical” certificates with for example a specific CA. Afterwards I created a powershell script which uses the members of the group to create a report and mail it to the different stakeholders.</p>
 <p>The report looks like this:</p>
-</p><figure class="post-figure"><a href="../../../../assets/img/blog/html-report-certificate-expiration/2.webp?v=40970bbde2" target="_blank" rel="noopener"><img src="../../../../assets/img/blog/html-report-certificate-expiration/2.webp?v=40970bbde2" alt="HTML Report: Certificate Expiration (2)" width="768" height="560" loading="lazy"></a></figure><p>
+</p><figure class="post-figure"><a href="../../../../assets/img/blog/html-report-certificate-expiration/2.webp?v=40970bbde2" data-lightbox><img src="../../../../assets/img/blog/html-report-certificate-expiration/2.webp?v=40970bbde2" alt="HTML Report: Certificate Expiration (2)" width="768" height="560" loading="lazy"></a></figure><p>
 <p>As you can see the report shows in a glance when certificates will expire and on what server they are located. As this is fully custom all layout, colours etc. can be set at will.</p>
 <p>Mostly I choose to use red, orange and yellow to highlight the urgency in which the certificates need to be replaced.</p>
 <p>Also keep in mind that after replacing the certificates in eg. IIS, they need to be deleted from the server(s) as well because they will keep on being discovered by SCOM if they stay on the server(s).</p>

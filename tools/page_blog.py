@@ -69,7 +69,7 @@ def render_body(c, p: dict) -> str:
     def img(m: re.Match) -> str:
         path, w, h, alt = m.group(1), m.group(2), m.group(3), m.group(4)
         src = c.asset("img/" + path)
-        return (f'<figure class="post-figure"><a href="{src}" target="_blank" rel="noopener">'
+        return (f'<figure class="post-figure"><a href="{src}" data-lightbox>'
                 f'<img src="{src}" alt="{alt}" width="{w}" height="{h}" loading="lazy"></a></figure>')
     body = re.sub(r"@@IMG:([^:]+):(\d+):(\d+):(.*?)@@", img, p["body"])
     body = body.replace("​", "")

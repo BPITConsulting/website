@@ -25,7 +25,7 @@
 <link rel="apple-touch-icon" href="../../../assets/img/apple-touch-icon.png?v=efde02ba84">
 <link rel="preload" href="../../../assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../assets/css/tokens.css?v=36dbb2f238">
-<link rel="stylesheet" href="../../../assets/css/site.css?v=ed0c4ecc22">
+<link rel="stylesheet" href="../../../assets/css/site.css?v=5c3c0dd209">
 <script>try{var m=localStorage.getItem("bpit-theme");if(m)document.documentElement.dataset.theme=m}catch(_){}</script>
 <script src="../../../assets/js/site.js?v=54b9de5068" defer></script>
 <script async src="https://plausible.io/js/pa-h3RH0-Z1JlqJ1YJIdvRC6.js"></script>
@@ -76,20 +76,20 @@
 <p>There is also the ability to add a specific age zo the given scenario is possible: Count if there are more then 20 files in a share (subfolders included) that are older then 10 minutes.</p>
 <p>First of all we need a seed discovery which is targeted to a registry key located on a SCOM agent monitored Windows Server.</p>
 <p>The value in the registry is located under SOFTWARE\Filecount. The value is “CSV” and it should contain the path to a CSV file. The server will be discovered as a “File Count Watcher Node”</p>
-</p><figure class="post-figure"><a href="../../../assets/img/blog/file-count-management-pack/1.webp?v=670e3096d9" target="_blank" rel="noopener"><img src="../../../assets/img/blog/file-count-management-pack/1.webp?v=670e3096d9" alt="File Count Management Pack (1)" width="768" height="298" loading="lazy"></a></figure><p>
+</p><figure class="post-figure"><a href="../../../assets/img/blog/file-count-management-pack/1.webp?v=670e3096d9" data-lightbox><img src="../../../assets/img/blog/file-count-management-pack/1.webp?v=670e3096d9" alt="File Count Management Pack (1)" width="768" height="298" loading="lazy"></a></figure><p>
 <p>Next stop is the csv file itself, for every share to be monitored it should contain a line with a specific syntax shown in the screenshot below</p>
-<figure class="post-figure"><a href="../../../assets/img/blog/file-count-management-pack/2.webp?v=71b2a58b7f" target="_blank" rel="noopener"><img src="../../../assets/img/blog/file-count-management-pack/2.webp?v=71b2a58b7f" alt="File Count Management Pack (2)" width="566" height="174" loading="lazy"></a></figure>
+<figure class="post-figure"><a href="../../../assets/img/blog/file-count-management-pack/2.webp?v=71b2a58b7f" data-lightbox><img src="../../../assets/img/blog/file-count-management-pack/2.webp?v=71b2a58b7f" alt="File Count Management Pack (2)" width="566" height="174" loading="lazy"></a></figure>
 <p>Different parameters are added:</p>
 <ul><li><p>ID</p><ul><li>Must be unique per share</li></ul></li><li><p>Share</p><ul><li>UNC path of the share</li></ul></li><li><p>Extension</p><ul><li>The extension of the files that needs to be counted, leave empty to count all files in the share</li></ul></li><li><p>Count</p><ul><li>How many files must be present for a critical state</li></ul></li><li><p>Time</p><ul><li>This is the time in minutes of the maximum file age of file count</li></ul></li><li><p>Recurse</p><ul><li>0 = No need to count files in subfolders</li><li>1 = Count also files in subfolders</li></ul></li></ul>
 <p>When the info is filled in, SCOM will discover every line as a “File Count Share”. The properties are used to configure the monitoring.</p>
-</p><figure class="post-figure"><a href="../../../assets/img/blog/file-count-management-pack/3.webp?v=185d045a63" target="_blank" rel="noopener"><img src="../../../assets/img/blog/file-count-management-pack/3.webp?v=185d045a63" alt="File Count Management Pack (3)" width="749" height="636" loading="lazy"></a></figure><p>
+</p><figure class="post-figure"><a href="../../../assets/img/blog/file-count-management-pack/3.webp?v=185d045a63" data-lightbox><img src="../../../assets/img/blog/file-count-management-pack/3.webp?v=185d045a63" alt="File Count Management Pack (3)" width="749" height="636" loading="lazy"></a></figure><p>
 <p>A monitor is also defined based on the properties filled in the csv file, but it’s basically a powershell script with necessary parameters.</p>
 <p>The core of the script is this command:</p>
 <p><em>$count  = Get-ChildItem -Recurse $strShare\$strExtension | where{$_.LastWriteTime -le (Get-Date).AddMinutes($strAge)}|Measure-Object |%{$_.Count}</em></p>
 <p>The file count is also gathered as a performance counter so it can be included in reporting or in a Squared Up dashboard for example.</p>
-</p><figure class="post-figure"><a href="../../../assets/img/blog/file-count-management-pack/4.webp?v=da97b00fce" target="_blank" rel="noopener"><img src="../../../assets/img/blog/file-count-management-pack/4.webp?v=da97b00fce" alt="File Count Management Pack (4)" width="768" height="385" loading="lazy"></a></figure><p>
+</p><figure class="post-figure"><a href="../../../assets/img/blog/file-count-management-pack/4.webp?v=da97b00fce" data-lightbox><img src="../../../assets/img/blog/file-count-management-pack/4.webp?v=da97b00fce" alt="File Count Management Pack (4)" width="768" height="385" loading="lazy"></a></figure><p>
 <p>The management pack is also configured to use a specific Run As account. This account needs rights on the shares: at least Read-only Share rights and Read-Only NTFS rights.</p>
-<figure class="post-figure"><a href="../../../assets/img/blog/file-count-management-pack/5.webp?v=efe19c6665" target="_blank" rel="noopener"><img src="../../../assets/img/blog/file-count-management-pack/5.webp?v=efe19c6665" alt="File Count Management Pack (5)" width="509" height="120" loading="lazy"></a></figure>
+<figure class="post-figure"><a href="../../../assets/img/blog/file-count-management-pack/5.webp?v=efe19c6665" data-lightbox><img src="../../../assets/img/blog/file-count-management-pack/5.webp?v=efe19c6665" alt="File Count Management Pack (5)" width="509" height="120" loading="lazy"></a></figure>
 <p>I’ve been able to help some customers already by using this management pack.</p>
 <p>The first customer where I set this up is a big hospital in Belgium where they use this management pack to monitor shares which are used to store (and process) images and movies made during surgery.</p>
 <p>The content should be processed from the network share and transferred somewhere else but sometimes the processing hangs and the share is getting full without anyone knowing. Since they have the management pack in place this hasn’t happened anymore.</p>

@@ -764,7 +764,7 @@ html.lightbox-open { overflow: hidden; }
 .lightbox img { cursor: zoom-out; max-inline-size: 100%; max-block-size: calc(100dvh - 2 * var(--spacing-4)); inline-size: auto; block-size: auto; border-radius: var(--radius-element); box-shadow: var(--shadow-high); }
 .lightbox__close { position: fixed; inset-block-start: var(--spacing-3); inset-inline-end: var(--spacing-3); inline-size: 2.75rem; block-size: 2.75rem; border-radius: 50%; border: 0; background: rgb(255 255 255 / 0.92); color: #111; font-size: 1.75rem; line-height: 1; cursor: pointer; display: grid; place-items: center; }
 .lightbox__close:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-.shot a { cursor: zoom-in; }
+.shot a, .post-figure a { cursor: zoom-in; }
 @media (max-width: 47.99rem) {
   .lightbox__close { inset-block-start: auto; inset-inline-end: auto; inset-block-end: calc(var(--spacing-6) + env(safe-area-inset-bottom)); inset-inline-start: 50%; translate: -50% 0; inline-size: 3.5rem; block-size: 3.5rem; }
   .lightbox img { max-block-size: calc(100dvh - 10rem); }

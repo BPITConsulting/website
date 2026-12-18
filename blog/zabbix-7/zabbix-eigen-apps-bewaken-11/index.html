@@ -25,7 +25,7 @@
 <link rel="apple-touch-icon" href="../../../assets/img/apple-touch-icon.png?v=efde02ba84">
 <link rel="preload" href="../../../assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../assets/css/tokens.css?v=36dbb2f238">
-<link rel="stylesheet" href="../../../assets/css/site.css?v=ed0c4ecc22">
+<link rel="stylesheet" href="../../../assets/css/site.css?v=5c3c0dd209">
 <script>try{var m=localStorage.getItem("bpit-theme");if(m)document.documentElement.dataset.theme=m}catch(_){}</script>
 <script src="../../../assets/js/site.js?v=54b9de5068" defer></script>
 <script async src="https://plausible.io/js/pa-h3RH0-Z1JlqJ1YJIdvRC6.js"></script>
@@ -85,8 +85,8 @@
 </tbody>
 </table>
 <p>De app geeft daarnaast eigen tellers door, zoals mislukte oproepen naar de Garmin-API en fouten in de browser. Die leest de agent lokaal uit; van buitenaf is dat adres niet bereikbaar.</p>
-</p><figure class="post-figure"><a href="../../../assets/img/blog/zabbix-eigen-apps-bewaken-11/web-dashboard.webp?v=5860e9758c" target="_blank" rel="noopener"><img src="../../../assets/img/blog/zabbix-eigen-apps-bewaken-11/web-dashboard.webp?v=5860e9758c" alt="Zabbix-dashboard van de webapp: statustegels, responstijd van de site, nieuwe accounts, aanmeldingen en mislukte checks (waarden op de assen weggelaten)" width="1212" height="936" loading="lazy"></a></figure><p>
-<figure class="post-figure"><a href="../../../assets/img/blog/zabbix-eigen-apps-bewaken-11/api-dashboard.webp?v=7b9c867786" target="_blank" rel="noopener"><img src="../../../assets/img/blog/zabbix-eigen-apps-bewaken-11/api-dashboard.webp?v=7b9c867786" alt="Zabbix-dashboard van de oproepen naar de Garmin-API: aantal oproepen, fouten en responstijd per uur en per dag (waarden op de assen weggelaten)" width="1224" height="778" loading="lazy"></a></figure>
+</p><figure class="post-figure"><a href="../../../assets/img/blog/zabbix-eigen-apps-bewaken-11/web-dashboard.webp?v=5860e9758c" data-lightbox><img src="../../../assets/img/blog/zabbix-eigen-apps-bewaken-11/web-dashboard.webp?v=5860e9758c" alt="Zabbix-dashboard van de webapp: statustegels, responstijd van de site, nieuwe accounts, aanmeldingen en mislukte checks (waarden op de assen weggelaten)" width="1212" height="936" loading="lazy"></a></figure><p>
+<figure class="post-figure"><a href="../../../assets/img/blog/zabbix-eigen-apps-bewaken-11/api-dashboard.webp?v=7b9c867786" data-lightbox><img src="../../../assets/img/blog/zabbix-eigen-apps-bewaken-11/api-dashboard.webp?v=7b9c867786" alt="Zabbix-dashboard van de oproepen naar de Garmin-API: aantal oproepen, fouten en responstijd per uur en per dag (waarden op de assen weggelaten)" width="1224" height="778" loading="lazy"></a></figure>
 <p>Elke alert vermeldt meteen wat je moet nakijken. Onlangs kreeg ik deze:</p>
 <pre>Problem: Garmin Overview: nginx is deactivating
 Severity: High
@@ -103,10 +103,10 @@ SERVER
   Restarts for updates: 1
   Certificate valid until: 25 Jan 2027 (42 days)</pre>
 <p>En natuurlijk de server zelf: processor, geheugen, schijf en netwerk.</p>
-</p><figure class="post-figure"><a href="../../../assets/img/blog/zabbix-eigen-apps-bewaken-11/server-dashboard.webp?v=ba1467e21a" target="_blank" rel="noopener"><img src="../../../assets/img/blog/zabbix-eigen-apps-bewaken-11/server-dashboard.webp?v=ba1467e21a" alt="Zabbix-dashboard van de server: meters voor processor en geheugen, statustegels en grafieken van processorgebruik en belasting (waarden op de assen weggelaten)" width="1208" height="708" loading="lazy"></a></figure><p>
+</p><figure class="post-figure"><a href="../../../assets/img/blog/zabbix-eigen-apps-bewaken-11/server-dashboard.webp?v=ba1467e21a" data-lightbox><img src="../../../assets/img/blog/zabbix-eigen-apps-bewaken-11/server-dashboard.webp?v=ba1467e21a" alt="Zabbix-dashboard van de server: meters voor processor en geheugen, statustegels en grafieken van processorgebruik en belasting (waarden op de assen weggelaten)" width="1208" height="708" loading="lazy"></a></figure><p>
 <h2>Een app zonder eigen server: Matchpuls</h2>
 <p>Matchpuls heeft geen server waar een agent op kan draaien: de app gebruikt Firebase, en de nachtelijke taken (back-up, opkuis, herinneringen) zijn Azure Functions. Daarom schrijft elke taak na afloop een kort verslag in de database: tijdstip, gelukt of niet, en de duur. Zabbix leest die verslagen met een account dat alleen mag lezen, en meldt het als een back-up ouder is dan 26 uur of als een taak mislukt. Zo bewaak je ook serverless toepassingen.</p>
-<figure class="post-figure"><a href="../../../assets/img/blog/zabbix-eigen-apps-bewaken-11/matchpuls-dashboard.webp?v=7d1c25e85a" target="_blank" rel="noopener"><img src="../../../assets/img/blog/zabbix-eigen-apps-bewaken-11/matchpuls-dashboard.webp?v=7d1c25e85a" alt="Zabbix-dashboard van de beheersite van Matchpuls: statustegels voor de site, de externe diensten, back-ups en gebruik, en een overzicht van de openstaande problemen per ernst" width="1217" height="699" loading="lazy"></a></figure>
+<figure class="post-figure"><a href="../../../assets/img/blog/zabbix-eigen-apps-bewaken-11/matchpuls-dashboard.webp?v=7d1c25e85a" data-lightbox><img src="../../../assets/img/blog/zabbix-eigen-apps-bewaken-11/matchpuls-dashboard.webp?v=7d1c25e85a" alt="Zabbix-dashboard van de beheersite van Matchpuls: statustegels voor de site, de externe diensten, back-ups en gebruik, en een overzicht van de openstaande problemen per ernst" width="1217" height="699" loading="lazy"></a></figure>
 <h2>Odoo-servers</h2>
 <p>Voor Odoo 19 en 20 schreef ik een installatiescript dat een server van begin tot einde in Zabbix zet, ook aan de kant van Zabbix zelf via de API. Het bewaakt de server, Odoo, PostgreSQL (verbindingen, locks, trage queries en de grootte van de database) en de publieke site. Problemen van niveau <em>Average</em> of hoger worden automatisch een ticket in de Odoo Helpdesk, zodat ze niet in een mailbox blijven liggen.</p>
 <h2>Wat ik onderweg leerde</h2>

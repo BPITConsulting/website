@@ -25,7 +25,7 @@
 <link rel="apple-touch-icon" href="../../../../assets/img/apple-touch-icon.png?v=efde02ba84">
 <link rel="preload" href="../../../../assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../assets/css/tokens.css?v=36dbb2f238">
-<link rel="stylesheet" href="../../../../assets/css/site.css?v=ed0c4ecc22">
+<link rel="stylesheet" href="../../../../assets/css/site.css?v=5c3c0dd209">
 <script>try{var m=localStorage.getItem("bpit-theme");if(m)document.documentElement.dataset.theme=m}catch(_){}</script>
 <script src="../../../../assets/js/site.js?v=54b9de5068" defer></script>
 <script async src="https://plausible.io/js/pa-h3RH0-Z1JlqJ1YJIdvRC6.js"></script>
@@ -82,7 +82,7 @@
 <p>Watch the supported operating systems. SCOM 2025 monitors servers from Windows Server 2016 onwards. Servers running Windows Server 2012 R2 or older are not migrated: they stay on the old environment until they are decommissioned. Discuss that list early in the project, as it is often a good reason to finally clean up old servers.</p>
 <h2>Step 4: track the progress</h2>
 <p>With a few hundred agents it's easy to lose track. So I wrote a small application that queries both management groups and shows, per agent, whether it has been migrated, grouped by operating system and with its health in the old and the new environment. Servers on an unsupported operating system are shown separately and don't count towards what still needs migrating. A CSV export makes it easy to share the list with the team.</p>
-</p><figure class="post-figure"><a href="../../../../assets/img/blog/scom-2019-naar-scom-2025-migratie-10/1.webp?v=1ab23ea0cb" target="_blank" rel="noopener"><img src="../../../../assets/img/blog/scom-2019-naar-scom-2025-migratie-10/1.webp?v=1ab23ea0cb" alt="Migration dashboard showing, per operating system, how many agents moved from SCOM 2019 to SCOM 2025 (server names anonymised)" width="1861" height="1152" loading="lazy"></a></figure><p>
+</p><figure class="post-figure"><a href="../../../../assets/img/blog/scom-2019-naar-scom-2025-migratie-10/1.webp?v=1ab23ea0cb" data-lightbox><img src="../../../../assets/img/blog/scom-2019-naar-scom-2025-migratie-10/1.webp?v=1ab23ea0cb" alt="Migration dashboard showing, per operating system, how many agents moved from SCOM 2019 to SCOM 2025 (server names anonymised)" width="1861" height="1152" loading="lazy"></a></figure><p>
 <h2>Step 5: SquaredUp and dashboards</h2>
 <p>The environment used SquaredUp for its dashboards. For a migration like this, SquaredUp provides a temporary license key, so you can set up the new installation while the old one is still running. I installed SquaredUp on the new environment and moved the dashboards, again leaving out whatever the customer no longer needed.</p>
 <h2>Step 6: clean up the alerts</h2>
