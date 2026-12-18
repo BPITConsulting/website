@@ -103,6 +103,11 @@ def home_block(c, keys: list[str] | None = None, muted: bool = False) -> str:
     items = [k for k in cases(c) if keys is None or k["key"] in keys]
     cards = "".join(case_card(c, k) for k in items)
     cls = "section section--muted" if muted else "section"
+    more_cls, more_btn = "", ""
+    if len(items) > 2:  # on phones: show two cases, the rest behind a button (desktop shows all)
+        more_cls = " cases--teaser"
+        more_btn = (f'\n    <div class="cases-more"><button class="btn btn--secondary" type="button" data-cases-more aria-controls="cases-list" aria-expanded="false">'
+                    f'{t("Bekijk meer opdrachten", "See more assignments")} ({len(items) - 2})</button></div>')
     return f"""
 <section class="{cls}" id="cases" aria-labelledby="cases-title">
   <div class="container stack" style="--stack-gap: var(--spacing-8)">
@@ -112,6 +117,6 @@ def home_block(c, keys: list[str] | None = None, muted: bool = False) -> str:
       <p class="lead">{t("Een greep uit recente opdrachten. Klantnamen laat ik weg, de aanpak en het resultaat niet.",
                          "A selection of recent assignments. I leave out client names, not the approach and the result.")}</p>
     </div>
-    <div class="cases">{cards}</div>
+    <div class="cases{more_cls}" id="cases-list">{cards}</div>{more_btn}
   </div>
 </section>"""

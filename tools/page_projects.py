@@ -234,7 +234,7 @@ def home_block(c) -> str:
     """'Side projects' teaser for the home page, below the blog block."""
     t = b.t
     return f"""
-<section class="section section--muted" aria-labelledby="projects-title">
+<section class="section section--muted home-projects" aria-labelledby="projects-title">
   <div class="container stack" style="--stack-gap: var(--spacing-6)">
     <div class="section-head" style="margin-bottom: 0">
       <span class="eyebrow">{t("Eigen projecten", "Side projects")}</span>

@@ -25,9 +25,9 @@
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png?v=efde02ba84">
 <link rel="preload" href="../assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/tokens.css?v=36dbb2f238">
-<link rel="stylesheet" href="../assets/css/site.css?v=b7f8c987e8">
+<link rel="stylesheet" href="../assets/css/site.css?v=7e35def4c4">
 <script>try{var m=localStorage.getItem("bpit-theme");if(m)document.documentElement.dataset.theme=m}catch(_){}</script>
-<script src="../assets/js/site.js?v=57ca854d73" defer></script>
+<script src="../assets/js/site.js?v=e0e8637297" defer></script>
 <script async src="https://plausible.io/js/pa-h3RH0-Z1JlqJ1YJIdvRC6.js"></script>
 <script>window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};plausible.init()</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProfessionalService", "@id": "https://www.bpitconsulting.be/#org", "name": "BP IT Consulting", "url": "https://www.bpitconsulting.be/", "logo": {"@type": "ImageObject", "url": "https://www.bpitconsulting.be/assets/img/logo-original.jpg"}, "image": "https://www.bpitconsulting.be/assets/img/og-nl.png", "description": "IT consultancy in Wevelgem, Belgium: Odoo implementation, monitoring with SCOM, endpoint management with SCCM and Intune, and 3D printing on demand.", "email": "hello@bpitconsulting.be", "telephone": "+32491621266", "vatID": "BE0731635861", "address": {"@type": "PostalAddress", "streetAddress": "Menenstraat 413", "postalCode": "8560", "addressLocality": "Wevelgem", "addressRegion": "West-Vlaanderen", "addressCountry": "BE"}, "areaServed": {"@type": "Country", "name": "Belgium"}, "priceRange": "€€", "founder": {"@id": "https://www.bpitconsulting.be/#bert"}, "sameAs": ["https://www.linkedin.com/in/pinoyb/", "https://github.com/BPITConsulting"], "knowsAbout": ["Odoo", "ERP", "Peppol e-invoicing", "System Center Operations Manager (SCOM)", "Microsoft Configuration Manager (SCCM)", "Microsoft Intune", "SquaredUp", "VMware vSphere monitoring", "Windows Server", "3D printing"]}, {"@type": "WebSite", "@id": "https://www.bpitconsulting.be/#website", "url": "https://www.bpitconsulting.be/", "name": "BP IT Consulting", "inLanguage": ["nl-BE", "en"], "publisher": {"@id": "https://www.bpitconsulting.be/#org"}}, {"@type": "Person", "@id": "https://www.bpitconsulting.be/#bert", "name": "Bert Pinoy", "sameAs": ["https://www.linkedin.com/in/pinoyb/"]}, {"@type": "WebPage", "@id": "https://www.bpitconsulting.be/en/#webpage", "url": "https://www.bpitconsulting.be/en/", "name": "BP IT Consulting · SCOM, SCCM and Odoo consultant, Belgium", "description": "SCOM, SCCM and Intune consultant with 15+ years of experience in Microsoft infrastructure, in Belgium. Also an official Odoo learning partner for SMEs.", "inLanguage": "en", "isPartOf": {"@id": "https://www.bpitconsulting.be/#website"}, "publisher": {"@id": "https://www.bpitconsulting.be/#org"}, "primaryImageOfPage": "https://www.bpitconsulting.be/assets/img/og-en.png", "about": {"@id": "https://www.bpitconsulting.be/#org"}}]}</script>
@@ -111,7 +111,7 @@
   </div>
 </section>
 
-<section class="section" aria-labelledby="why-title">
+<section class="section home-why" aria-labelledby="why-title">
   <div class="container">
     <div class="section-head">
       <span class="eyebrow">Why BP IT Consulting</span>
@@ -121,7 +121,7 @@
   </div>
 </section>
 
-<section class="section section--muted" id="clients" aria-labelledby="clients-title">
+<section class="section section--muted home-clients" id="clients" aria-labelledby="clients-title">
   <div class="container stack" style="--stack-gap: var(--spacing-12)">
     <div class="section-head">
       <span class="eyebrow">Clients</span>
@@ -145,7 +145,7 @@
       <h2 id="cases-title">Recent assignments</h2>
       <p class="lead">A selection of recent assignments. I leave out client names, not the approach and the result.</p>
     </div>
-    <div class="cases">
+    <div class="cases cases--teaser" id="cases-list">
       <article class="card case" id="case-scom-migratie" data-reveal>
         <div class="case-head"><span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/></svg></span><span class="case-sector">International industrial group</span></div>
         <h3>From SCOM 2019 to SCOM 2025, without a blind spot</h3>
@@ -190,6 +190,7 @@
         </dl>
         <a class="case-link" href="../en/blog/squaredup-5/iis-lekken-december-patchcompliance-squaredup-12/">Read more about the dashboards <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
       </article></div>
+    <div class="cases-more"><button class="btn btn--secondary" type="button" data-cases-more aria-controls="cases-list" aria-expanded="false">See more assignments (2)</button></div>
   </div>
 </section>
 
@@ -211,7 +212,7 @@
   </div>
 </section>
 
-<section class="section" aria-labelledby="blog-title">
+<section class="section home-blog" aria-labelledby="blog-title">
   <div class="container stack" style="--stack-gap: var(--spacing-6)">
     <div class="section-head" style="margin-bottom: 0">
       <span class="eyebrow">Blog</span>
@@ -222,7 +223,7 @@
   </div>
 </section>
 
-<section class="section section--muted" aria-labelledby="projects-title">
+<section class="section section--muted home-projects" aria-labelledby="projects-title">
   <div class="container stack" style="--stack-gap: var(--spacing-6)">
     <div class="section-head" style="margin-bottom: 0">
       <span class="eyebrow">Side projects</span>

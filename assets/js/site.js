@@ -22,6 +22,13 @@
   systemDark.addEventListener?.("change", syncThemeBtn);
   syncThemeBtn();
 
+  // ---- Home: "more cases" on phones ----------------------------------------
+  document.querySelectorAll("[data-cases-more]").forEach((btn) => btn.addEventListener("click", () => {
+    document.getElementById(btn.getAttribute("aria-controls"))?.classList.add("is-open");
+    btn.setAttribute("aria-expanded", "true");
+    btn.closest(".cases-more")?.remove();
+  }));
+
   // ---- Mobile navigation -------------------------------------------------
   const menuBtn = document.querySelector("[data-menu-toggle]");
   const nav = document.getElementById("site-nav");

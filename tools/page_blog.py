@@ -231,12 +231,12 @@ def page_post(c) -> str:
     return b.layout(c, p["title"], excerpt(p, 155), body)
 
 
-def latest_block(c, category_keys: tuple[str, ...], n: int = 3) -> str:
+def latest_block(c, category_keys: tuple[str, ...], n: int = 3, extra_class: str = "") -> str:
     """'From the blog' block for other pages."""
     t = b.t
     posts = [p for p in POSTS if p["category"] in category_keys][:n]
     return f"""
-<section class="section" aria-labelledby="blog-title">
+<section class="section{(" " + extra_class) if extra_class else ""}" aria-labelledby="blog-title">
   <div class="container stack" style="--stack-gap: var(--spacing-6)">
     <div class="section-head" style="margin-bottom: 0">
       <span class="eyebrow">Blog</span>

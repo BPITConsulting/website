@@ -654,7 +654,7 @@ def page_home(c: Ctx) -> str:
   </div>
 </section>
 
-<section class="section" aria-labelledby="why-title">
+<section class="section home-why" aria-labelledby="why-title">
   <div class="container">
     <div class="section-head">
       <span class="eyebrow">{t("Waarom BP IT Consulting", "Why BP IT Consulting")}</span>
@@ -664,7 +664,7 @@ def page_home(c: Ctx) -> str:
   </div>
 </section>
 
-<section class="section section--muted" id="clients" aria-labelledby="clients-title">
+<section class="section section--muted home-clients" id="clients" aria-labelledby="clients-title">
   <div class="container stack" style="--stack-gap: var(--spacing-12)">
     <div class="section-head">
       <span class="eyebrow">{t("Klanten", "Clients")}</span>
@@ -682,7 +682,7 @@ def page_home(c: Ctx) -> str:
 </section>
 {page_cases.home_block(c)}
 {about_block(c)}
-{page_blog.latest_block(c, tuple(page_blog.CATEGORIES))}
+{page_blog.latest_block(c, tuple(page_blog.CATEGORIES), extra_class="home-blog")}
 {page_projects.home_block(c)}
 {cta_band(c, "home")}"""
     return layout(c, t("BP IT Consulting · SCOM-, SCCM- en Odoo-consultant in Wevelgem", "BP IT Consulting · SCOM, SCCM and Odoo consultant, Belgium"),
