@@ -133,6 +133,16 @@ def page_monitoring(c: b.Ctx) -> str:
       </span>
       <span class="more">{t("Bekijk het management pack", "View the management pack")} {icon('arrow-right')}</span>
     </a>
+    <a class="card card--link vmware-teaser" href="{c.url('veeam')}" data-reveal style="margin-top: var(--spacing-4)">
+      <span class="icon-tile">{icon('database')}</span>
+      <span class="stack" style="--stack-gap: var(--spacing-2)">
+        <span class="eyebrow">{t("Eigen product · testfase", "In-house product · test phase")}</span>
+        <h2 id="veeam">BP IT Veeam Backup &amp; Replication Management Pack</h2>
+        <span class="text-secondary">{t("Back-upjobs, repositories, services en de Veeam-licentie in SCOM: 21 monitors, op de back-upserver zelf en met leesrechten. Nu in testfase, met een gratis proefperiode van 30 dagen.",
+                                        "Backup jobs, repositories, services and the Veeam licence in SCOM: 21 monitors, on the backup server itself and read-only. Now in test phase, with a free 30-day trial.")}</span>
+      </span>
+      <span class="more">{t("Bekijk het management pack", "View the management pack")} {icon('arrow-right')}</span>
+    </a>
   </div>
 </section>
 

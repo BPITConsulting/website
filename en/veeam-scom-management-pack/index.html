@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veeam management pack for SCOM · BP IT Consulting</title>
+<meta name="description" content="Monitor Veeam Backup &amp; Replication in SCOM: backup jobs, repositories, services and licence, with 21 monitors. Runs on the backup server itself, read-only.">
+<meta name="theme-color" content="#F6F5F3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141518" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://www.bpitconsulting.be/en/veeam-scom-management-pack/"><link rel="alternate" hreflang="nl-BE" href="https://www.bpitconsulting.be/veeam-scom-management-pack/"><link rel="alternate" hreflang="en" href="https://www.bpitconsulting.be/en/veeam-scom-management-pack/"><link rel="alternate" hreflang="x-default" href="https://www.bpitconsulting.be/veeam-scom-management-pack/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BP IT Consulting">
+<meta property="og:title" content="Veeam management pack for SCOM · BP IT Consulting">
+<meta property="og:description" content="Monitor Veeam Backup &amp; Replication in SCOM: backup jobs, repositories, services and licence, with 21 monitors. Runs on the backup server itself, read-only.">
+<meta property="og:url" content="https://www.bpitconsulting.be/en/veeam-scom-management-pack/">
+<meta property="og:image" content="https://www.bpitconsulting.be/assets/img/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="BP IT Consulting: Odoo, SCOM monitoring, SCCM &amp; Intune and 3D printing">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="nl_BE">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="../../assets/img/favicon.png?v=6faf3733d2" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png?v=efde02ba84">
+<link rel="preload" href="../../assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/tokens.css?v=36dbb2f238">
+<link rel="stylesheet" href="../../assets/css/site.css?v=8d156fa225">
+<script>try{var m=localStorage.getItem("bpit-theme");if(m)document.documentElement.dataset.theme=m}catch(_){}</script>
+<script src="../../assets/js/site.js?v=1eb28d7f49" defer></script>
+<script async src="https://plausible.io/js/pa-h3RH0-Z1JlqJ1YJIdvRC6.js"></script>
+<script>window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};plausible.init()</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProfessionalService", "@id": "https://www.bpitconsulting.be/#org", "name": "BP IT Consulting", "url": "https://www.bpitconsulting.be/", "logo": {"@type": "ImageObject", "url": "https://www.bpitconsulting.be/assets/img/logo-original.jpg"}, "image": "https://www.bpitconsulting.be/assets/img/og-nl.png", "description": "IT consultancy in Wevelgem, Belgium: Odoo implementation, monitoring with SCOM, endpoint management with SCCM and Intune, and 3D printing on demand.", "email": "hello@bpitconsulting.be", "telephone": "+32491621266", "vatID": "BE0731635861", "address": {"@type": "PostalAddress", "streetAddress": "Menenstraat 413", "postalCode": "8560", "addressLocality": "Wevelgem", "addressRegion": "West-Vlaanderen", "addressCountry": "BE"}, "areaServed": {"@type": "Country", "name": "Belgium"}, "priceRange": "€€", "founder": {"@id": "https://www.bpitconsulting.be/#bert"}, "sameAs": ["https://www.linkedin.com/in/pinoyb/", "https://github.com/BPITConsulting"], "knowsAbout": ["Odoo", "ERP", "Peppol e-invoicing", "System Center Operations Manager (SCOM)", "Microsoft Configuration Manager (SCCM)", "Microsoft Intune", "SquaredUp", "VMware vSphere monitoring", "Windows Server", "3D printing"]}, {"@type": "WebSite", "@id": "https://www.bpitconsulting.be/#website", "url": "https://www.bpitconsulting.be/", "name": "BP IT Consulting", "inLanguage": ["nl-BE", "en"], "publisher": {"@id": "https://www.bpitconsulting.be/#org"}}, {"@type": "Person", "@id": "https://www.bpitconsulting.be/#bert", "name": "Bert Pinoy", "sameAs": ["https://www.linkedin.com/in/pinoyb/"]}, {"@type": "WebPage", "@id": "https://www.bpitconsulting.be/en/veeam-scom-management-pack/#webpage", "url": "https://www.bpitconsulting.be/en/veeam-scom-management-pack/", "name": "Veeam management pack for SCOM · BP IT Consulting", "description": "Monitor Veeam Backup & Replication in SCOM: backup jobs, repositories, services and licence, with 21 monitors. Runs on the backup server itself, read-only.", "inLanguage": "en", "isPartOf": {"@id": "https://www.bpitconsulting.be/#website"}, "publisher": {"@id": "https://www.bpitconsulting.be/#org"}, "primaryImageOfPage": "https://www.bpitconsulting.be/assets/img/og-en.png", "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "item": "https://www.bpitconsulting.be/en/", "name": "Home"}, {"@type": "ListItem", "position": 2, "item": "https://www.bpitconsulting.be/en/monitoring/", "name": "Monitoring"}, {"@type": "ListItem", "position": 3, "item": "https://www.bpitconsulting.be/en/veeam-scom-management-pack/", "name": "Veeam management pack"}]}}, {"@type": "SoftwareApplication", "@id": "https://www.bpitconsulting.be/en/veeam-scom-management-pack/#software", "name": "BP IT Veeam Backup & Replication Management Pack for SCOM", "description": "Management pack for System Center Operations Manager that monitors Veeam Backup & Replication: backup server, backup jobs, repositories and licence, with 21 monitors.", "applicationCategory": "BusinessApplication", "applicationSubCategory": "IT monitoring", "operatingSystem": "Windows Server", "url": "https://www.bpitconsulting.be/en/veeam-scom-management-pack/", "softwareVersion": "0.2", "publisher": {"@id": "https://www.bpitconsulting.be/#org"}, "author": {"@id": "https://www.bpitconsulting.be/#bert"}}]}</script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="../../en/" aria-label="BP IT Consulting, home">
+      <img class="logo logo--light" src="../../assets/img/logo.png?v=0cbea13b97" srcset="../../assets/img/logo@2x.png?v=12639f55d5 2x" alt="BP IT Consulting" width="72" height="72"><img class="logo logo--dark" src="../../assets/img/logo-dark.png?v=3818010cc6" srcset="../../assets/img/logo-dark@2x.png?v=0dacbcd407 2x" alt="BP IT Consulting" width="72" height="72">
+    </a>
+    <nav class="nav" id="site-nav" aria-label="Main menu">
+      <a class="nav-link" href="../../en/monitoring/">Monitoring</a><a class="nav-link" href="../../en/sccm-intune/">SCCM &amp; Intune</a><a class="nav-link" href="../../en/odoo/">Odoo</a><a class="nav-link" href="../../en/blog/">Blog</a><a class="nav-link" href="../../en/faq/">FAQ</a><a class="nav-link" href="../../en/about/">About</a><a class="nav-link" href="../../en/contact/">Contact</a>
+      <a class="btn btn--primary nav-cta" href="../../en/contact/">Get in touch</a>
+    </nav>
+    <div class="header-actions">
+      <a class="lang-switch" href="../../veeam-scom-management-pack/" hreflang="nl" lang="nl"
+         aria-label="NL: Lees deze pagina in het Nederlands">NL</a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false"
+        data-label-dark="Switch to dark mode"
+        data-label-light="Switch to light mode"
+        aria-label="Toggle color mode">
+        <span class="theme-icon-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span><span class="theme-icon-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-14.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>
+      </button>
+      <button class="icon-btn menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-nav"
+        aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <a class="btn btn--primary btn--sm header-cta" href="../../en/contact/">Get in touch</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<section class="hero">
+  <div class="container split">
+    <div class="hero-copy">
+      <span class="eyebrow">In-house product · Management pack for SCOM</span>
+      <h1 class="display">Veeam backups, <em>monitored in SCOM.</em></h1>
+      <p class="lead">The BP IT Veeam Backup & Replication Management Pack monitors your backup server, backup jobs and repositories in System Center Operations Manager. It runs on the backup server itself and only reads Veeam, with a read-only account.</p>
+      <div class="cluster">
+        <a class="btn btn--primary" href="mailto:hello@bpitconsulting.be?subject=Veeam%20management%20pack%3A%20proeflicentie">Request a trial licence <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        <a class="btn btn--secondary" href="#features">What it does</a>
+      </div>
+      <div class="cluster"><span class="status status--progress">Test phase</span><span class="tag">SCOM 2019 · 2022 · 2025</span><span class="tag">Veeam B&amp;R 12.3+</span><span class="tag">30 days free</span></div>
+    </div>
+    <div class="stack" style="--stack-gap: var(--spacing-2)">
+    <div class="board" aria-hidden="true">
+      <div class="board-inner">
+        <div class="board-head"><strong>Veeam · health</strong><span class="tag">SCOM</span></div>
+        <div class="board-rows">
+          <div class="board-row"><span class="app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/></svg></span><span><b>Backup server</b><small>Services and REST API</small></span><span class="status status--live">Healthy</span></div>
+          <div class="board-row"><span class="app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg></span><span><b>Backup job File servers</b><small>Last run successful</small></span><span class="status status--live">Healthy</span></div>
+          <div class="board-row"><span class="app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg></span><span><b>Repository REPO-02</b><small>12% free space</small></span><span class="status status--warning">Warning</span></div>
+          <div class="board-row"><span class="app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3"/></svg></span><span><b>Veeam licence</b><small>Expires in 25 days</small></span><span class="status status--warning">Warning</span></div>
+        </div>
+      </div>
+    </div>
+    <p class="board-note">Example with fictitious data</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--muted" id="features" aria-labelledby="features-title">
+  <div class="container stack" style="--stack-gap: var(--spacing-12)">
+    <div class="split">
+      <div class="stack">
+        <h2 id="features-title">What it does</h2>
+        <div class="rows rows--compact"><div class="row"><h3>Inventory</h3><p>The backup server with its version, the backup jobs, the repositories and the proxies. Every job is an object of its own in SCOM, with its own state, alerts and maintenance mode.</p></div><div class="row"><h3>Backup jobs</h3><p>Per job: the last result (warning or failed), whether the job ran on time according to its own schedule, also when it starts after another job, and whether it runs too long. The alert closes by itself after the next successful run.</p></div><div class="row"><h3>Repositories</h3><p>Free space (warning below 15%, critical below 5%) and whether the repository is online.</p></div><div class="row"><h3>Backup server</h3><p>The 10 core Veeam services, the REST API and its certificate, and the Veeam licence: state, expiry date and instances used.</p></div><div class="row"><h3>Performance data</h3><p>Free space per repository in % and GB, running jobs and licence instances used, for reports and dashboards, for example in SquaredUp.</p></div><div class="row"><h3>Light and read-only</h3><p>The management pack runs on the backup server itself and reads Veeam through the REST API on localhost: no watcher node, no firewall rule. One collection every 5 minutes feeds all monitors together. It changes nothing in Veeam.</p></div></div>
+      </div>
+      <div class="stack">
+        <h2 style="font-size: var(--font-size-xl)">Requirements</h2>
+        <dl class="facts"><div><dt>Veeam</dt><dd>Veeam Backup & Replication 12.3 or later</dd></div><div><dt>SCOM</dt><dd>SCOM 2019, 2022 or 2025</dd></div><div><dt>Agent</dt><dd>SCOM agent on the Veeam backup server, with Windows PowerShell 5.1</dd></div><div><dt>Network</dt><dd>No extra rules: everything over localhost</dd></div><div><dt>Service account</dt><dd>Veeam account with the Veeam Backup Viewer role, as a SCOM Run As account</dd></div></dl>
+        <h2 style="font-size: var(--font-size-xl); margin-top: var(--spacing-6)">Getting started</h2>
+        <ol class="numbered">
+          <li>Create an account in Veeam with the Veeam Backup Viewer role.</li>
+          <li>Request a 30-day trial licence with your backup server's licence ID, and install it on that server.</li>
+          <li>Import the four management packs and link the Veeam account as a Run As account to the management pack's profile.</li>
+          <li>Within a few hours the backup server, the jobs and the repositories appear in SCOM.</li>
+        </ol>
+        <p class="supporting">The licence is checked locally: the management pack does not contact BP IT Consulting or the internet, and sends no data outside your network.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="alerts-title">
+  <div class="container split">
+    <div class="stack">
+      <span class="eyebrow">Alerts</span>
+      <h2 id="alerts-title">What you get an alert for</h2>
+      <p class="text-secondary">Every alert name starts with “Veeam Backup”, so you can easily filter on it in SCOM and SquaredUp. Thresholds can be changed per monitor with overrides.</p>
+      <div class="board-stats" style="grid-template-columns: repeat(2, 1fr)">
+        <div class="stat"><b>21</b><span>monitors</span></div>
+        <div class="stat"><b>5</b><span>performance counters</span></div>
+        <div class="stat"><b>5 min</b><span>collection interval</span></div>
+        <div class="stat"><b>30 days</b><span>free trial</span></div>
+      </div>
+    </div>
+    <dl class="facts"><div><dt>Backup job</dt><dd>Last run failed or with a warning · did not run on time · running too long</dd></div><div><dt>Repository</dt><dd>Low on free space · offline</dd></div><div><dt>Backup server</dt><dd>Service stopped · REST API not reachable · certificate expires</dd></div><div><dt>Veeam licence</dt><dd>Expired or invalid · expires soon · instances nearly used up</dd></div></dl>
+  </div>
+</section>
+
+<section class="section section--muted" id="availability" aria-labelledby="availability-title">
+  <div class="container split">
+    <div class="stack">
+      <span class="eyebrow">Availability</span>
+      <h2 id="availability-title">In test phase</h2>
+      <p class="text-secondary">Version 0.2 has been running at a first customer since December 2026. The management pack cannot be downloaded publicly yet: if you want to test it, I will send you the release and a 30-day trial licence.</p>
+      <div class="cluster"><a class="btn btn--primary" href="mailto:hello@bpitconsulting.be?subject=Veeam%20management%20pack%3A%20proeflicentie">Request a trial licence</a></div>
+    </div>
+    <div class="stack">
+      <h3>Planned for later versions</h3>
+      <ul class="checklist">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span>Other job types: backup copy, agent, file share, tape, SureBackup and replication</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span>Scale-out repositories</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span>Managed servers</span></li>
+      </ul>
+      <p class="supporting">Pricing will follow with the first public version.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="help-title">
+  <div class="container">
+    <div class="callout callout--accent" data-reveal>
+      <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/></svg></span>
+      <div>
+        <h2 id="help-title" style="font-size: var(--font-size-lg)">VMware in SCOM too?</h2>
+        <p>The VMware vSphere management pack monitors vCenter, the ESXi hosts, datastores and VMs, with no agents on ESXi.</p>
+      </div>
+      <a class="btn btn--secondary" href="../../en/vmware-scom-management-pack/">VMware management pack</a>
+    </div>
+    <p class="supporting" style="margin-top: var(--spacing-6)">Veeam is a trademark of Veeam Software. This management pack is an in-house product of BP IT Consulting and is not affiliated with Veeam.</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="cta-title">
+  <div class="container">
+    <div class="cta-band" data-reveal>
+      <h2 id="cta-title">Interested in the Veeam management pack?</h2>
+      <p>Want to test it, or do you have a question about the installation or a custom management pack? Book a 30-minute introductory call or send me a message.</p>
+      <div class="cluster">
+        <a class="btn btn--primary" href="https://bookings.cloud.microsoft/bookwithme/user/c238cbd854d44210991df1fe0a8ef908@bpitconsulting.be/meetingtype/NBb6yANRoEqvSnGSD3MtsA2?anonymous&amp;ismsaljsauthenabled&amp;ep=mlink" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> Book an introductory call</a><a class="btn btn--secondary" href="../../en/contact/">Send a message</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand brand--footer" href="../../en/" aria-label="BP IT Consulting"><img class="logo logo--light" src="../../assets/img/logo.png?v=0cbea13b97" srcset="../../assets/img/logo@2x.png?v=12639f55d5 2x" alt="BP IT Consulting" width="72" height="72"><img class="logo logo--dark" src="../../assets/img/logo-dark.png?v=3818010cc6" srcset="../../assets/img/logo-dark@2x.png?v=0dacbcd407 2x" alt="BP IT Consulting" width="72" height="72"></a>
+        <p>Stable IT, smart processes, one point of contact.</p>
+      </div>
+      <div>
+        <h2>Services</h2>
+        <ul>
+          <li><a href="../../en/monitoring/">Monitoring with SCOM</a></li>
+          <li><a href="../../en/sccm-intune/">Endpoint management (SCCM & Intune)</a></li>
+          <li><a href="../../en/vmware-scom-management-pack/">VMware management pack</a></li>
+          <li><a href="../../en/veeam-scom-management-pack/">Veeam management pack</a></li>
+          <li><a href="../../en/odoo/">Odoo implementation</a></li>
+          <li><a href="../../en/odoo/#hosting">Hosting & licences</a></li>
+          <li><a href="../../en/faq/#support">Support & SLA</a></li>
+          <li><a href="../../en/3d-printing/">3D printing</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Company</h2>
+        <ul>
+          <li><a href="../../en/about/">About</a></li>
+          <li><a href="../../en/#clients">Clients</a></li>
+          <li><a href="../../en/blog/">Blog</a></li>
+          <li><a href="../../en/projects/">Side projects</a></li>
+          <li><a href="../../en/faq/">FAQ</a></li>
+          <li><a href="../../en/contact/">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="mailto:hello@bpitconsulting.be">hello@bpitconsulting.be</a></li>
+          <li><a href="tel:+32491621266">+32 491 62 12 66</a></li>
+          <li><a href="https://www.openstreetmap.org/search?query=Menenstraat%20413%2C%208560%20Wevelgem" rel="noopener" target="_blank">Menenstraat 413<br>8560 Wevelgem</a></li>
+          <li><span class="text-secondary">VAT BE0731.635.861</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 BP IT Consulting</span>
+      <span>This website uses no cookies and does not track you. · <a href="../../en/privacy/">Privacy statement</a></span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
