@@ -10,6 +10,25 @@ TRIAL_MAIL = "mailto:hello@bpitconsulting.be?subject=Veeam%20management%20pack%3
 
 def page_veeam(c: b.Ctx) -> str:
     t = b.t
+    shots = [
+        ("scom-active-alerts", t("Mockup in de stijl van de SCOM-console", "Mockup in the style of the SCOM console"), t("Actieve alerts", "Active alerts"),
+         t("Alerts voor jobs, repositories en proxies, met in de beschrijving het resultaat van de laatste run en de foutmelding van Veeam.",
+           "Alerts for jobs, repositories and proxies, with the result of the last run and the Veeam error message in the description.")),
+        ("scom-jobs", t("Mockup in de stijl van de SCOM-console", "Mockup in the style of the SCOM console"), t("Back-upjobs", "Backup jobs"),
+         t("De status van elke job, met jobtype, workload, repository en beschrijving.",
+           "The state of every job, with its job type, workload, repository and description.")),
+        ("dashboard-veeam-overview", t("Mockup van een dashboard", "Mockup of a dashboard"), t("Veeam-overzicht", "Veeam overview"),
+         t("Gezondheid per objecttype, het aantal lopende jobs, de repositories met de minste vrije ruimte, het laatste resultaat per job en de actieve alerts.",
+           "Health per object type, the number of running jobs, the repositories with the least free space, the last result per job and the active alerts.")),
+        ("dashboard-repositories", t("Mockup van een dashboard", "Mockup of a dashboard"), t("Repositories", "Repositories"),
+         t("Vrije ruimte per repository, nu en over zeven dagen, met capaciteit en beschikbaarheid.",
+           "Free space per repository, now and over seven days, with capacity and availability.")),
+    ]
+    shots_html = "".join(
+        f'<figure class="shot" data-reveal><a href="{c.asset("img/veeam/" + k + ".webp")}" data-lightbox>'
+        f'<img src="{c.asset("img/veeam/" + k + ".webp")}" width="2400" height="1350" loading="lazy" alt="{b.e(lab + ": " + title)}"></a>'
+        f'<figcaption><span class="shot-label">{lab}</span><b>{title}</b><span>{txt}</span></figcaption></figure>'
+        for k, lab, title, txt in shots)
     features = [
         (t("Inventaris", "Inventory"),
          t("De back-upserver met zijn versie, de back-upjobs, de repositories en de proxies. Elke job is een eigen object in SCOM, met een eigen status, eigen alerts en onderhoudsmodus.",
@@ -122,6 +141,21 @@ def page_veeam(c: b.Ctx) -> str:
       </div>
     </div>
     <dl class="facts">{alert_html}</dl>
+  </div>
+</section>
+
+<section class="section" id="screenshots" aria-labelledby="shots-title">
+  <div class="container stack" style="--stack-gap: var(--spacing-8)">
+    <div class="section-head" style="margin-bottom: 0">
+      <h2 id="shots-title">{t("Zo ziet het eruit", "What it looks like")}</h2>
+    </div>
+    <div class="callout callout--accent mockup-note">
+      <span class="icon-tile">{icon('info')}</span>
+      <div><h3>{t("Mockups, geen echte schermafbeeldingen", "Mockups, not real screenshots")}</h3>
+        <p>{t("Deze afbeeldingen zijn nagemaakt met fictieve gegevens (contoso.local). Ze zijn geen echte weergave van de SCOM-console of van SquaredUp, en tonen enkel welke informatie het management pack aanlevert.",
+              "These images were recreated with fictitious data (contoso.local). They are not a real view of the SCOM console or of SquaredUp, and only show what information the management pack provides.")}</p></div>
+    </div>
+    <div class="shots">{shots_html}</div>
   </div>
 </section>
 
