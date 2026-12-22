@@ -71,6 +71,7 @@ PAGES = {
     "about": ("over-ons/", "en/about/"),
     "contact": ("contact/", "en/contact/"),
     "privacy": ("privacy/", "en/privacy/"),
+    "terms": ("algemene-voorwaarden/", "en/terms-and-conditions/"),
 }
 
 LANG = "nl"
@@ -227,7 +228,7 @@ def footer(c: Ctx) -> str:
     </div>
     <div class="footer-bottom">
       <span>© {YEAR} BP IT Consulting</span>
-      <span>{t("Deze website gebruikt geen cookies en volgt u niet.", "This website uses no cookies and does not track you.")} · <a href="{c.url('privacy')}">{t("Privacyverklaring", "Privacy statement")}</a></span>
+      <span>{t("Deze website gebruikt geen cookies en volgt u niet.", "This website uses no cookies and does not track you.")} · <a href="{c.url('privacy')}">{t("Privacyverklaring", "Privacy statement")}</a> · <a href="{c.url('terms')}">{t("Algemene voorwaarden", "Terms and conditions")}</a></span>
     </div>
   </div>
 </footer>"""
@@ -1257,7 +1258,7 @@ OLD_URLS = {
     "helpdesk/klantenservice-1": ("contact", ""),
     "helpdesk/klantenservice-1/knowledgebase": ("faq", ""),
     "3d-printing": ("print", ""),
-    "terms": ("home", ""),
+    "terms": ("terms", ""),
     "website/info": ("home", ""),
     "shop": ("home", ""),
 }
@@ -1320,13 +1321,14 @@ import page_blog  # noqa: E402
 import page_monitoring  # noqa: E402
 import page_sccm  # noqa: E402
 import page_privacy  # noqa: E402
+import page_terms  # noqa: E402
 import page_vmware  # noqa: E402
 import page_veeam  # noqa: E402
 import page_cisco  # noqa: E402
 import page_projects  # noqa: E402
 import page_cases  # noqa: E402
 
-page_monitoring.b = page_sccm.b = page_privacy.b = page_blog.b = page_vmware.b = page_veeam.b = page_cisco.b = page_projects.b = page_cases.b = sys.modules[__name__]
+page_monitoring.b = page_sccm.b = page_privacy.b = page_terms.b = page_blog.b = page_vmware.b = page_veeam.b = page_cisco.b = page_projects.b = page_cases.b = sys.modules[__name__]
 BLOG_RENDERERS = page_blog.register(PAGES)
 
 RENDERERS = {
@@ -1343,6 +1345,7 @@ RENDERERS = {
     "about": page_about,
     "contact": page_contact,
     "privacy": page_privacy.page_privacy,
+    "terms": page_terms.page_terms,
     **BLOG_RENDERERS,
 }
 

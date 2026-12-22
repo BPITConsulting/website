@@ -769,3 +769,6 @@ html.lightbox-open { overflow: hidden; }
   .lightbox__close { inset-block-start: auto; inset-inline-end: auto; inset-block-end: calc(var(--spacing-6) + env(safe-area-inset-bottom)); inset-inline-start: 50%; translate: -50% 0; inline-size: 3.5rem; block-size: 3.5rem; }
   .lightbox img { max-block-size: calc(100dvh - 10rem); }
 }
+
+/* ---- Draft terms: parts still to fill in ------------------------------ */
+mark.todo { background: color-mix(in srgb, var(--color-warning) 22%, transparent); color: var(--color-text-primary); padding: 0 .2em; border-radius: .2em; }
