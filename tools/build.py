@@ -64,6 +64,7 @@ PAGES = {
     "sccm": ("sccm-intune/", "en/sccm-intune/"),
     "vmware": ("vmware-scom-management-pack/", "en/vmware-scom-management-pack/"),
     "veeam": ("veeam-scom-management-pack/", "en/veeam-scom-management-pack/"),
+    "cisco": ("cisco-catalyst-scom-management-pack/", "en/cisco-catalyst-scom-management-pack/"),
     "projects": ("projecten/", "en/projects/"),
     "print": ("3d-printen/", "en/3d-printing/"),
     "faq": ("faq/", "en/faq/"),
@@ -196,6 +197,7 @@ def footer(c: Ctx) -> str:
           <li><a href="{c.url('sccm')}">{t("Endpointbeheer (SCCM & Intune)", "Endpoint management (SCCM & Intune)")}</a></li>
           <li><a href="{c.url('vmware')}">{t("VMware-management pack", "VMware management pack")}</a></li>
           <li><a href="{c.url('veeam')}">{t("Veeam-management pack", "Veeam management pack")}</a></li>
+          <li><a href="{c.url('cisco')}">{t("Cisco-management pack", "Cisco management pack")}</a></li>
           <li><a href="{c.url('odoo')}">{t("Odoo-implementatie", "Odoo implementation")}</a></li>
           <li><a href="{c.url('odoo', anchor='hosting')}">{t("Hosting & licenties", "Hosting & licences")}</a></li>
           <li><a href="{c.url('faq', anchor='support')}">{t("Support & SLA", "Support & SLA")}</a></li>
@@ -242,6 +244,9 @@ CTA_TOPICS = {
     "vmware": (("Vragen over het management pack?", "Questions about the management pack?"),
                ("Over de installatie, de licentie of een management pack op maat voor een ander onderdeel: plan een kennismaking van 30 minuten of stuur me een bericht.",
                 "About the installation, the licence or a custom management pack for another component: book a 30-minute introductory call or send me a message.")),
+    "cisco": (("Vragen over het Cisco-management pack?", "Questions about the Cisco management pack?"),
+              ("Over de installatie, de licentie of een management pack op maat voor een ander onderdeel: plan een kennismaking van 30 minuten of stuur me een bericht.",
+               "About the installation, the licence or a custom management pack for another component: book a 30-minute introductory call or send me a message.")),
     "veeam": (("Interesse in het Veeam-management pack?", "Interested in the Veeam management pack?"),
               ("Wilt u het testen, of heeft u een vraag over de installatie of over een management pack op maat? Plan een kennismaking van 30 minuten of stuur me een bericht.",
                "Want to test it, or do you have a question about the installation or a custom management pack? Book a 30-minute introductory call or send me a message.")),
@@ -1311,10 +1316,11 @@ import page_sccm  # noqa: E402
 import page_privacy  # noqa: E402
 import page_vmware  # noqa: E402
 import page_veeam  # noqa: E402
+import page_cisco  # noqa: E402
 import page_projects  # noqa: E402
 import page_cases  # noqa: E402
 
-page_monitoring.b = page_sccm.b = page_privacy.b = page_blog.b = page_vmware.b = page_veeam.b = page_projects.b = page_cases.b = sys.modules[__name__]
+page_monitoring.b = page_sccm.b = page_privacy.b = page_blog.b = page_vmware.b = page_veeam.b = page_cisco.b = page_projects.b = page_cases.b = sys.modules[__name__]
 BLOG_RENDERERS = page_blog.register(PAGES)
 
 RENDERERS = {
@@ -1324,6 +1330,7 @@ RENDERERS = {
     "sccm": page_sccm.page_sccm,
     "vmware": page_vmware.page_vmware,
     "veeam": page_veeam.page_veeam,
+    "cisco": page_cisco.page_cisco,
     "projects": page_projects.page_projects,
     "print": page_print,
     "faq": page_faq,

@@ -143,6 +143,16 @@ def page_monitoring(c: b.Ctx) -> str:
       </span>
       <span class="more">{t("Bekijk het management pack", "View the management pack")} {icon('arrow-right')}</span>
     </a>
+    <a class="card card--link vmware-teaser" href="{c.url('cisco')}" data-reveal style="margin-top: var(--spacing-4)">
+      <span class="icon-tile">{icon('plug')}</span>
+      <span class="stack" style="--stack-gap: var(--spacing-2)">
+        <span class="eyebrow">{t("Eigen product · testfase", "In-house product · test phase")}</span>
+        <h2 id="cisco">BP IT Cisco Catalyst Center Management Pack</h2>
+        <span class="text-secondary">{t("Catalyst Center en uw campusnetwerk in SCOM: switches, access points, wireless controllers en routers, met 15 monitors, P1-issues en prestatiedata, zonder agents. Vanaf € 2.400 per Catalyst Center per jaar, met een gratis proefperiode van 30 dagen.",
+                                        "Catalyst Center and your campus network in SCOM: switches, access points, wireless controllers and routers, with 15 monitors, P1 issues and performance data, without agents. From € 2,400 per Catalyst Center per year, with a free 30-day trial.")}</span>
+      </span>
+      <span class="more">{t("Bekijk het management pack", "View the management pack")} {icon('arrow-right')}</span>
+    </a>
   </div>
 </section>
 
