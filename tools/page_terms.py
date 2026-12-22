@@ -33,7 +33,7 @@ def page_terms(c: b.Ctx) -> str:
   <li>Werk in regie wordt aangerekend per uur, tegen het tarief in de offerte.</li>
   <li>Facturatie: maandelijks voor regiewerk, vooraf voor licenties en onderhoud.</li>
   <li>Betaaltermijn: 30 dagen na factuurdatum.</li>
-  <li>Blijft een factuur onbetaald na een eerste herinnering, dan zijn intrest en een schadevergoeding verschuldigd.</li>
+  <li>Bij laattijdige betaling zijn de intrest en de forfaitaire vergoeding voor invorderingskosten verschuldigd volgens de wet van 2 augustus 2002 betreffende de bestrijding van de betalingsachterstand bij handelstransacties. {T("jurist nakijken: van rechtswege of pas na een eerste herinnering")}</li>
 </ul>
 
 <h2 id="uitvoering">4. Uitvoering van de opdracht</h2>
@@ -73,8 +73,15 @@ def page_terms(c: b.Ctx) -> str:
 <p>Support gebeurt via e-mail, tijdens werkdagen. Voor de eigen management packs is het streefdoel een antwoord binnen 2 werkdagen. Voor maatwerk: {T("in te vullen")}.</p>
 
 <h2 id="aansprakelijkheid">8. Aansprakelijkheid</h2>
-<p>De aansprakelijkheid van BP IT Consulting is beperkt tot het gefactureerde bedrag van de opdracht.</p>
-<p>De klant blijft verantwoordelijk voor back-ups van de eigen systemen en voor het testen van wijzigingen voor ze in productie gaan.</p>
+<ul>
+  <li>BP IT Consulting is alleen aansprakelijk voor schade die het rechtstreekse gevolg is van een fout bij de uitvoering van de opdracht.</li>
+  <li>De aansprakelijkheid is per schadegeval beperkt tot het bedrag dat voor de betrokken opdracht gefactureerd werd. Bij licenties en onderhoud is dat het bedrag van het lopende jaar.</li>
+  <li>BP IT Consulting is niet aansprakelijk voor indirecte schade, zoals winstderving, omzetverlies, onderbreking van activiteiten, verlies of beschadiging van gegevens, en aanspraken van derden.</li>
+  <li>BP IT Consulting is niet aansprakelijk voor schade door software, hardware of diensten van derden, of door updates daarvan, ook niet als BP IT Consulting ze installeerde of configureerde in opdracht van de klant.</li>
+  <li>Een management pack en andere monitoring melden problemen die ze kunnen vaststellen. Ze garanderen niet dat elke storing tijdig opgemerkt wordt.</li>
+  <li>De klant blijft verantwoordelijk voor back-ups van de eigen systemen, voor het beheer van toegangen, en voor het testen van wijzigingen voor ze in productie gaan.</li>
+  <li>Deze beperkingen gelden niet bij opzet of fraude. {T("jurist nakijken: ook bij grove fout?")}</li>
+</ul>
 
 <h2 id="vertrouwelijkheid">9. Vertrouwelijkheid</h2>
 <p>Beide partijen houden vertrouwelijke informatie die ze van elkaar krijgen geheim, ook na het einde van de overeenkomst. Toegangsgegevens van de klant gebruikt BP IT Consulting alleen voor de opdracht.</p>
