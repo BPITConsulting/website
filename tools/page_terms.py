@@ -67,10 +67,10 @@ def page_terms(c: b.Ctx) -> str:
   <li><strong>Lokale controle:</strong> de licentie wordt gecontroleerd op de server van de klant. Het management pack contacteert BP IT Consulting of het internet niet.</li>
   <li><strong>Prijzen en kortingen:</strong> zoals vermeld op de pagina van elk management pack op het moment van de bestelling.</li>
 </ul>
-<p>De licentie is niet overdraagbaar. De klant mag het management pack niet wijzigen, decompileren of aan derden bezorgen. {T("voorstel, bevestigen")}</p>
+<p>Het is verboden om de licentie over te dragen of het management pack te wijzigen.</p>
 
 <h2 id="support">7. Support</h2>
-<p>Support gebeurt via e-mail, tijdens werkdagen. Voor de eigen management packs is het streefdoel een antwoord binnen 2 werkdagen. Voor maatwerk: {T("in te vullen")}.</p>
+<p>Support gebeurt via e-mail, tijdens werkdagen. Voor de eigen management packs is het streefdoel een antwoord binnen 2 werkdagen. Voor maatwerk is dat binnen 5 werkdagen.</p>
 
 <h2 id="aansprakelijkheid">8. Aansprakelijkheid</h2>
 <ul>
@@ -87,7 +87,7 @@ def page_terms(c: b.Ctx) -> str:
 <p>Beide partijen houden vertrouwelijke informatie die ze van elkaar krijgen geheim, ook na het einde van de overeenkomst. Toegangsgegevens van de klant gebruikt BP IT Consulting alleen voor de opdracht.</p>
 
 <h2 id="gegevens">10. Persoonsgegevens</h2>
-<p>Hoe BP IT Consulting met persoonsgegevens omgaat, staat in de <a href="{c.url('privacy')}">privacyverklaring</a>. Verwerkt BP IT Consulting persoonsgegevens in opdracht van de klant, dan {T("verwerkersovereenkomst: in te vullen")}.</p>
+<p>Hoe BP IT Consulting met persoonsgegevens omgaat, staat in de <a href="{c.url('privacy')}">privacyverklaring</a>.</p>
 
 <h2 id="einde">11. Duur en beëindiging</h2>
 <p>Een overeenkomst van onbepaalde duur kan beëindigd worden in onderling overleg, of door een partij bij een ernstige tekortkoming van de andere partij.</p>
