@@ -52,7 +52,7 @@
   "date": "2026-12-22"
  },
  "https://www.bpitconsulting.be/algemene-voorwaarden/": {
-  "hash": "1702705f732f4723",
+  "hash": "075898fd748151e7",
   "date": "2026-12-22"
  },
  "https://www.bpitconsulting.be/blog/": {
@@ -141,6 +141,10 @@
  },
  "https://www.bpitconsulting.be/en/privacy/": {
   "hash": "caf8f39638c64025",
+  "date": "2026-12-22"
+ },
+ "https://www.bpitconsulting.be/en/terms-and-conditions/": {
+  "hash": "0969d26aa4ccb79f",
   "date": "2026-12-22"
  },
  "https://www.bpitconsulting.be/en/blog/": {

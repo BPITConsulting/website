@@ -15,7 +15,6 @@ def todo(text: str) -> str:
 
 def page_terms(c: b.Ctx) -> str:
     t, C = b.t, b.COMPANY
-    c.canonical_lang = "nl"  # Dutch only for now; the English URL shows the Dutch text
     T = todo
 
     nl = f"""
@@ -99,14 +98,92 @@ def page_terms(c: b.Ctx) -> str:
 <p>{VERSION[0]}.</p>
 """
 
+    en = f"""
+<p><em>This is a translation of the Dutch terms and conditions. In case of any difference, the Dutch version prevails.</em></p>
+
+<h2 id="scope">1. Scope</h2>
+<p>These terms and conditions apply to all quotes, agreements, services and licences of {C['name']}, {C['street']}, {C['postal']} {C['city']}, Belgium, company number {C['vat']} (hereinafter "BP IT Consulting"), unless otherwise agreed in writing.</p>
+<p>The services and licences are intended for companies and organisations, not for consumers.</p>
+<p>The client's general terms and conditions apply only if BP IT Consulting accepts them in writing. If a quote or agreement differs from these terms, the quote or agreement prevails.</p>
+
+<h2 id="quotes">2. Quotes and agreement</h2>
+<p>A quote is valid for 14 days. The agreement is concluded when the client accepts the quote, by signing it or by a written or electronic confirmation.</p>
+
+<h2 id="prices">3. Prices and payment</h2>
+<ul>
+  <li>All prices are in euro, excluding VAT.</li>
+  <li>Time-and-materials work is charged per hour, at the rate in the quote.</li>
+  <li>Invoicing: monthly for time-and-materials work, in advance for licences and maintenance.</li>
+  <li>Payment term: 30 days from the invoice date.</li>
+  <li>In case of late payment, interest and the fixed compensation for recovery costs are due in accordance with the Belgian Act of 2 August 2002 on combating late payment in commercial transactions. {T("legal review: automatically or only after a first reminder")}</li>
+</ul>
+
+<h2 id="performance">4. Performance of the assignment</h2>
+<p>BP IT Consulting carries out assignments to the best of its ability and in accordance with good professional practice. This is an obligation of means, unless a specific result was expressly agreed.</p>
+<p>The client provides the access, accounts, information and cooperation needed, in good time. The work is done remotely, unless otherwise agreed.</p>
+
+<h2 id="custom">5. Custom management packs</h2>
+<h3>5.1 Rights</h3>
+<p>The intellectual property rights to a management pack built by BP IT Consulting remain with BP IT Consulting. The client receives a right to use it within its own organisation.</p>
+<h3>5.2 Reuse</h3>
+<p>BP IT Consulting may reuse the management pack, and what was developed for it, and offer it to other organisations. Data, names and configuration from the client's environment are never reused.</p>
+<h3>5.3 Maintenance</h3>
+<p>Maintenance is optional and runs per year. It covers:</p>
+<ul>
+  <li>changes when the monitored application or SCOM gets a new version;</li>
+  <li>tuning monitors and thresholds;</li>
+  <li>new versions of the management pack;</li>
+  <li>support by e-mail.</li>
+</ul>
+<p>Maintenance runs for one year and is renewed automatically. It can be cancelled by e-mail to BP IT Consulting, no later than the expiry date of the current maintenance year.</p>
+<h3>5.4 End of maintenance</h3>
+<p>If maintenance ends, the management pack keeps working with the last version the client received. Support by e-mail and new versions stop then.</p>
+
+<h2 id="licences">6. Licences for BP IT Consulting's own management packs</h2>
+<p>This section applies to the management packs published by BP IT Consulting itself, such as those for VMware vSphere, Veeam Backup &amp; Replication and Cisco Catalyst Center.</p>
+<ul>
+  <li><strong>Per installation:</strong> a licence applies per monitored system, as described on the page of each management pack (for example per vCenter or per Catalyst Center).</li>
+  <li><strong>Trial licence:</strong> 30 days, with full functionality.</li>
+  <li><strong>Yearly subscription:</strong> includes all new versions released during the subscription and support by e-mail. The subscription is renewed automatically and can be cancelled by e-mail, no later than the last day of the current subscription year.</li>
+  <li><strong>Perpetual licence:</strong> paid once. The first year includes new versions and support by e-mail. After that, maintenance is optional; without maintenance the licence keeps working with the last version the client received.</li>
+  <li><strong>Local check:</strong> the licence is checked on the client's server. The management pack does not contact BP IT Consulting or the internet.</li>
+  <li><strong>Prices and discounts:</strong> as stated on the page of each management pack at the time of the order.</li>
+</ul>
+<p>Transferring the licence or modifying the management pack is not permitted.</p>
+
+<h2 id="support">7. Support</h2>
+<p>Support is provided by e-mail, on business days. For BP IT Consulting's own management packs, the target is an answer within 2 business days. For custom work, it is within 5 business days.</p>
+
+<h2 id="liability">8. Liability</h2>
+<ul>
+  <li>BP IT Consulting is only liable for damage that is the direct result of a fault in carrying out the assignment.</li>
+  <li>Liability is limited, per claim, to the amount invoiced for the assignment concerned. For licences and maintenance, this is the amount for the current year.</li>
+  <li>BP IT Consulting is not liable for indirect damage, such as loss of profit, loss of revenue, business interruption, loss or corruption of data, and third-party claims.</li>
+  <li>BP IT Consulting is not liable for damage caused by third-party software, hardware or services, or by updates to them, even if BP IT Consulting installed or configured them at the client's request.</li>
+  <li>A management pack and other monitoring report the problems they can detect. They do not guarantee that every failure is noticed in time.</li>
+  <li>The client remains responsible for backups of its own systems, for managing access, and for testing changes before they go into production.</li>
+  <li>These limitations do not apply in case of intent or fraud. {T("legal review: also in case of gross negligence?")}</li>
+</ul>
+
+<h2 id="confidentiality">9. Confidentiality</h2>
+<p>Both parties keep confidential information they receive from each other secret, also after the agreement ends. BP IT Consulting uses the client's access credentials only for the assignment.</p>
+
+<h2 id="personal-data">10. Personal data</h2>
+<p>How BP IT Consulting handles personal data is described in the <a href="{c.url('privacy')}">privacy statement</a>.</p>
+
+<h2 id="termination">11. Duration and termination</h2>
+<p>An agreement of indefinite duration can be ended by mutual agreement, or by one party in case of a serious breach by the other party.</p>
+
+<h2 id="law">12. Applicable law and competent court</h2>
+<p>These terms and all agreements are governed by Belgian law. Disputes are submitted to the competent court of the judicial district of West Flanders, Kortrijk division.</p>
+
+<h2 id="version">Version</h2>
+<p>{VERSION[1]}.</p>
+"""
+
     draft_note = t(
         "Dit is een ontwerp en nog niet geldig. Geel gemarkeerde delen moeten nog ingevuld of bevestigd worden, en de volledige tekst moet juridisch nagekeken worden.",
         "This is a draft and not yet valid. The parts highlighted in yellow still have to be filled in or confirmed, and the full text has to be reviewed by a lawyer.")
-    en_note = "" if c.lang == "nl" else (
-        '<div class="callout" style="max-width: var(--size-measure)"><span class="icon-tile">' + icon('globe') + '</span>'
-        '<div><p>These terms and conditions are currently available in Dutch only. If you have a question about them, '
-        f'mail <a href="mailto:{C["email"]}">{C["email"]}</a>.</p></div></div>')
-
     body = f"""
 {b.page_header(c, t("Voorwaarden", "Terms"), t("Algemene voorwaarden", "Terms and conditions"),
                t("De voorwaarden voor offertes, opdrachten, maatwerk en licenties van BP IT Consulting.",
@@ -117,8 +194,7 @@ def page_terms(c: b.Ctx) -> str:
       <span class="icon-tile">{icon('info')}</span>
       <div><h2 style="font-size: var(--font-size-lg)">{t("Ontwerp", "Draft")}</h2><p>{draft_note}</p></div>
     </div>
-    {en_note}
-    <article class="prose" lang="nl">{nl}</article>
+    <article class="prose">{t(nl, en)}</article>
   </div>
 </section>"""
     return b.layout(c, t("Algemene voorwaarden", "Terms and conditions"),
