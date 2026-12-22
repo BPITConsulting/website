@@ -5,7 +5,7 @@ from icons import icon
 
 b = None  # set by build.py to the running build module (shared LANG state)
 
-UPDATED = ("15 december 2026", "15 December 2026")
+UPDATED = ("22 december 2026", "22 December 2026")
 
 
 def page_privacy(c: b.Ctx) -> str:
@@ -53,7 +53,7 @@ def page_privacy(c: b.Ctx) -> str:
 <p>GitHub en Microsoft zijn Amerikaanse bedrijven. Waar gegevens buiten de Europese Unie verwerkt worden, gebeurt dat op basis van het EU-VS Data Privacy Framework of de standaardcontractbepalingen van de Europese Commissie.</p>
 
 <h2 id="links">Links naar andere websites</h2>
-<p>De website linkt naar onder meer LinkedIn, GitHub, OpenStreetMap en, voor een proeflicentie van het VMware-management pack, een formulier van Microsoft Forms. Klikt u door, dan geldt het privacybeleid van die diensten. Het VMware-management pack zelf stuurt geen gegevens naar mij of naar het internet.</p>
+<p>De website linkt naar onder meer LinkedIn, GitHub, OpenStreetMap en, voor een proeflicentie van de management packs voor VMware en Cisco, formulieren van Microsoft Forms. Klikt u door, dan geldt het privacybeleid van die diensten. Een proeflicentie voor het Veeam-management pack vraagt u aan per e-mail; daarvoor geldt wat hierboven staat over rechtstreeks mailen. De management packs zelf controleren hun licentie lokaal en sturen geen gegevens naar mij of naar het internet.</p>
 
 <h2 id="rechten">Uw rechten</h2>
 <p>U kan me altijd vragen om uw gegevens in te kijken, te verbeteren, te wissen of over te dragen, of om de verwerking te beperken. U kan ook bezwaar maken tegen een verwerking op basis van gerechtvaardigd belang. Mail daarvoor naar <a href="mailto:{C['email']}">{C['email']}</a>; ik antwoord binnen een maand.</p>
@@ -101,7 +101,7 @@ def page_privacy(c: b.Ctx) -> str:
 <p>GitHub and Microsoft are US companies. Where data is processed outside the European Union, this is based on the EU-US Data Privacy Framework or the European Commission's standard contractual clauses.</p>
 
 <h2 id="links">Links to other websites</h2>
-<p>The website links to LinkedIn, GitHub, OpenStreetMap and, for a VMware management pack trial licence, a Microsoft Forms form, among others. If you follow those links, their privacy policies apply. The VMware management pack itself sends no data to me or to the internet.</p>
+<p>The website links to LinkedIn, GitHub, OpenStreetMap and, for a trial licence of the VMware and Cisco management packs, Microsoft Forms forms, among others. If you follow those links, their privacy policies apply. You request a trial licence for the Veeam management pack by e-mail; what is said above about mailing me directly applies to that. The management packs themselves check their licence locally and send no data to me or to the internet.</p>
 
 <h2 id="rights">Your rights</h2>
 <p>You can always ask me to see, correct, delete or transfer your data, or to restrict its processing. You can also object to processing based on legitimate interest. E-mail <a href="mailto:{C['email']}">{C['email']}</a>; I reply within one month.</p>
