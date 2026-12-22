@@ -1,0 +1,206 @@
+{
+ "https://www.bpitconsulting.be/": {
+  "hash": "5faa9355f749382b",
+  "date": "2026-12-22"
+ },
+ "https://www.bpitconsulting.be/odoo/": {
+  "hash": "265dbf0612814203",
+  "date": "2026-12-18"
+ },
+ "https://www.bpitconsulting.be/monitoring/": {
+  "hash": "2858879000551f7e",
+  "date": "2026-12-22"
+ },
+ "https://www.bpitconsulting.be/sccm-intune/": {
+  "hash": "de35b66f46ae97c4",
+  "date": "2026-12-18"
+ },
+ "https://www.bpitconsulting.be/vmware-scom-management-pack/": {
+  "hash": "729697be2cfc85ad",
+  "date": "2026-12-18"
+ },
+ "https://www.bpitconsulting.be/veeam-scom-management-pack/": {
+  "hash": "17fa30a96010746d",
+  "date": "2026-12-21"
+ },
+ "https://www.bpitconsulting.be/cisco-catalyst-scom-management-pack/": {
+  "hash": "db2f13a8bba2ef29",
+  "date": "2026-12-22"
+ },
+ "https://www.bpitconsulting.be/projecten/": {
+  "hash": "cb0dd69cbe54e8f5",
+  "date": "2026-12-18"
+ },
+ "https://www.bpitconsulting.be/3d-printen/": {
+  "hash": "8146c3d6f5e1afd0",
+  "date": "2026-12-18"
+ },
+ "https://www.bpitconsulting.be/faq/": {
+  "hash": "e0c9ea77e55ffc77",
+  "date": "2026-12-18"
+ },
+ "https://www.bpitconsulting.be/over-ons/": {
+  "hash": "d9f42bfa9fa163a2",
+  "date": "2026-12-18"
+ },
+ "https://www.bpitconsulting.be/contact/": {
+  "hash": "62ce33a83b908f15",
+  "date": "2026-12-18"
+ },
+ "https://www.bpitconsulting.be/privacy/": {
+  "hash": "67c2486e61c9cd9a",
+  "date": "2026-12-15"
+ },
+ "https://www.bpitconsulting.be/blog/": {
+  "hash": "073c9e879c2bc94e",
+  "date": "2026-12-18"
+ },
+ "https://www.bpitconsulting.be/blog/scom-4/": {
+  "hash": "fe77dc70d8c66c5f",
+  "date": "2026-12-18"
+ },
+ "https://www.bpitconsulting.be/blog/squaredup-5/": {
+  "hash": "e7b2bd1762b78841",
+  "date": "2026-12-18"
+ },
+ "https://www.bpitconsulting.be/blog/odoo-6/": {
+  "hash": "752ae662c428f829",
+  "date": "2026-12-18"
+ },
+ "https://www.bpitconsulting.be/blog/zabbix-7/": {
+  "hash": "fdc78d7688003fc5",
+  "date": "2026-12-18"
+ },
+ "https://www.bpitconsulting.be/blog/squaredup-5/iis-lekken-december-patchcompliance-squaredup-12/": {
+  "hash": "2217659a30b2a10c",
+  "date": "2026-12-18"
+ },
+ "https://www.bpitconsulting.be/blog/zabbix-7/zabbix-eigen-apps-bewaken-11/": {
+  "hash": "43a25972b37afe49",
+  "date": "2026-12-18"
+ },
+ "https://www.bpitconsulting.be/blog/scom-4/scom-2019-naar-scom-2025-migratie-10/": {
+  "hash": "2d064a24ada74dc4",
+  "date": "2026-12-18"
+ },
+ "https://www.bpitconsulting.be/blog/odoo-6/bp-it-consulting-is-een-odoo-learning-partner-9/": {
+  "hash": "13d0173110872157",
+  "date": "2026-12-18"
+ },
+ "https://www.bpitconsulting.be/en/": {
+  "hash": "c4bb0ecbbe76c7e6",
+  "date": "2026-12-22"
+ },
+ "https://www.bpitconsulting.be/en/odoo/": {
+  "hash": "3c47c3ab69ba0d28",
+  "date": "2026-12-18"
+ },
+ "https://www.bpitconsulting.be/en/monitoring/": {
+  "hash": "819de9526bcc35b5",
+  "date": "2026-12-22"
+ },
+ "https://www.bpitconsulting.be/en/sccm-intune/": {
+  "hash": "3ad4786d5b575900",
+  "date": "2026-12-18"
+ },
+ "https://www.bpitconsulting.be/en/vmware-scom-management-pack/": {
+  "hash": "9a7d9f0ce0413253",
+  "date": "2026-12-18"
+ },
+ "https://www.bpitconsulting.be/en/veeam-scom-management-pack/": {
+  "hash": "a2a1f3d9eb6437fa",
+  "date": "2026-12-21"
+ },
+ "https://www.bpitconsulting.be/en/cisco-catalyst-scom-management-pack/": {
+  "hash": "2f65b281c34bdfc3",
+  "date": "2026-12-22"
+ },
+ "https://www.bpitconsulting.be/en/projects/": {
+  "hash": "2706eae4a8e236bd",
+  "date": "2026-12-18"
+ },
+ "https://www.bpitconsulting.be/en/3d-printing/": {
+  "hash": "37627c615613d804",
+  "date": "2026-12-18"
+ },
+ "https://www.bpitconsulting.be/en/faq/": {
+  "hash": "cecd1153c07e3e29",
+  "date": "2026-12-18"
+ },
+ "https://www.bpitconsulting.be/en/about/": {
+  "hash": "fc407a34d6826c4f",
+  "date": "2026-12-18"
+ },
+ "https://www.bpitconsulting.be/en/contact/": {
+  "hash": "93acec2af0104d03",
+  "date": "2026-12-18"
+ },
+ "https://www.bpitconsulting.be/en/privacy/": {
+  "hash": "3a45327ed26b78a0",
+  "date": "2026-12-15"
+ },
+ "https://www.bpitconsulting.be/en/blog/": {
+  "hash": "c95a0b38f694243e",
+  "date": "2026-12-18"
+ },
+ "https://www.bpitconsulting.be/en/blog/scom-4/": {
+  "hash": "d61c17b52ee5c441",
+  "date": "2026-12-18"
+ },
+ "https://www.bpitconsulting.be/en/blog/squaredup-5/": {
+  "hash": "cb30c8cd3dbb4793",
+  "date": "2026-12-18"
+ },
+ "https://www.bpitconsulting.be/en/blog/odoo-6/": {
+  "hash": "afb4f1d736d934f8",
+  "date": "2026-12-18"
+ },
+ "https://www.bpitconsulting.be/en/blog/zabbix-7/": {
+  "hash": "ecb0d3c944c06928",
+  "date": "2026-12-18"
+ },
+ "https://www.bpitconsulting.be/en/blog/squaredup-5/iis-lekken-december-patchcompliance-squaredup-12/": {
+  "hash": "d03d6dd1d7631c1a",
+  "date": "2026-12-18"
+ },
+ "https://www.bpitconsulting.be/en/blog/zabbix-7/zabbix-eigen-apps-bewaken-11/": {
+  "hash": "8b109ae83a386534",
+  "date": "2026-12-18"
+ },
+ "https://www.bpitconsulting.be/en/blog/scom-4/scom-2019-naar-scom-2025-migratie-10/": {
+  "hash": "76ce04ffeb6a17cb",
+  "date": "2026-12-18"
+ },
+ "https://www.bpitconsulting.be/en/blog/scom-4/file-count-management-pack-updated-8/": {
+  "hash": "5431c40dc95367b2",
+  "date": "2026-12-18"
+ },
+ "https://www.bpitconsulting.be/en/blog/scom-4/servers-without-perf-data-7/": {
+  "hash": "1e170aa1b5bb986a",
+  "date": "2026-12-18"
+ },
+ "https://www.bpitconsulting.be/en/blog/scom-4/powershell-monitor-6/": {
+  "hash": "2a4c3d91cba06efd",
+  "date": "2026-12-18"
+ },
+ "https://www.bpitconsulting.be/en/blog/scom-4/create-windows-service-monitors-5/": {
+  "hash": "364ae20fc98bd23e",
+  "date": "2026-12-18"
+ },
+ "https://www.bpitconsulting.be/en/blog/scom-4/file-count-management-pack-4/": {
+  "hash": "96d61010245b26d5",
+  "date": "2026-12-18"
+ },
+ "https://www.bpitconsulting.be/en/blog/squaredup-5/visualize-windows-update-info-from-sccm-in-squared-up-3/": {
+  "hash": "241257ed8ffb9b77",
+  "date": "2026-12-18"
+ },
+ "https://www.bpitconsulting.be/en/blog/scom-4/quick-tip-exchange-queue-length-monitor-2/": {
+  "hash": "cafe5f6e9f48b2b4",
+  "date": "2026-12-18"
+ },
+ "https://www.bpitconsulting.be/en/blog/scom-4/html-report-certificate-expiration-1/": {
+  "hash": "474a299edff380a3",
+  "date": "2026-12-18"
+ }
+}

@@ -1342,6 +1342,17 @@ RENDERERS = {
 }
 
 
+LASTMOD_FILE = ROOT / "tools" / "sitemap_lastmod.json"
+
+
+def main_fingerprint(page: str) -> str:
+    """Hash of a page's <main> content, without the asset version strings: header and footer
+    changes or a new CSS file do not count as a change of the page itself."""
+    m = re.search(r'<main id="main">(.*)</main>', page, re.S)
+    body = re.sub(r"\?v=[0-9a-f]{10}", "", m.group(1) if m else page)
+    return hashlib.sha256(body.encode("utf-8")).hexdigest()[:16]
+
+
 def write(rel: str, content: str) -> None:
     out = ROOT / rel
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -1351,14 +1362,16 @@ def write(rel: str, content: str) -> None:
 
 def main() -> None:
     global LANG
-    urls = []
+    urls, prints = [], {}
     for lang in ("nl", "en"):
         LANG = lang
         for key, render in RENDERERS.items():
             c = Ctx(key, lang)
-            write(f"{c.path}index.html", render(c))
+            page = render(c)
+            write(f"{c.path}index.html", page)
             if c.canonical_lang in (None, lang):  # only canonical URLs in the sitemap
                 urls.append((c.abs_url(key, lang), c.canonical_lang is None and key, lang))
+                prints[urls[-1][0]] = main_fingerprint(page)
     LANG = "nl"
     write("404.html", page_404(Ctx("404", "nl")))
 
@@ -1371,6 +1384,14 @@ def main() -> None:
                 continue
             write(f"{rel}index.html", redirect_page(old, lang, key, anchor))
 
+    # lastmod: the date the <main> content of a page last changed. tools/sitemap_lastmod.json keeps
+    # the fingerprint and date per URL; commit it with the build so CI produces the same dates.
+    old = json.loads(LASTMOD_FILE.read_text(encoding="utf-8")) if LASTMOD_FILE.exists() else {}
+    today = _dt.date.today().isoformat()
+    lastmod = {u: (old[u] if u in old and old[u]["hash"] == h else {"hash": h, "date": today}) for u, h in prints.items()}
+    if lastmod != old:
+        LASTMOD_FILE.write_text(json.dumps(lastmod, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+
     def entry(u: str, key, lang: str) -> str:
         alts = ""
         if key:  # page exists in both languages: list the hreflang set (Google's sitemap method)
@@ -1378,7 +1399,7 @@ def main() -> None:
             alts = (f'<xhtml:link rel="alternate" hreflang="nl-BE" href="{nl}"/>'
                     f'<xhtml:link rel="alternate" hreflang="en" href="{en}"/>'
                     f'<xhtml:link rel="alternate" hreflang="x-default" href="{nl}"/>')
-        return f"<url><loc>{u}</loc>{alts}</url>\n"
+        return f"<url><loc>{u}</loc><lastmod>{lastmod[u]['date']}</lastmod>{alts}</url>\n"
     sitemap = "".join(entry(*u) for u in urls)
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
                          f'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n{sitemap}</urlset>\n')

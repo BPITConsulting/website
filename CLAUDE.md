@@ -12,6 +12,8 @@ en zonder onnodige verkooppraatjes. Concreet boven beloftes (geen "zonder kinder
 ## Werkwijze
 - Eerst een mockup (screenshots), pas online na goedkeuring ("zet het online").
 - Live zetten: push de werkbranch en daarna `git push origin <branch>:main`; controleer de deploy en de live site.
+- `tools/build.py` houdt in `tools/sitemap_lastmod.json` per URL bij wanneer de inhoud van `<main>` laatst wijzigde
+  (voor `<lastmod>` in de sitemap). Commit dat bestand altijd mee met de build.
 - Verzin geen feiten, cijfers of resultaten; geef aan welke formulering afgeleid is.
 - Klantnamen weglaten uit tekst en screenshots (RealDolmen en Barco mogen wel).
 
