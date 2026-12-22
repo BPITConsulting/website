@@ -593,7 +593,8 @@ def page_home(c: Ctx) -> str:
          t("SCOM-healthcheck aan een vaste prijs van ", "SCOM health check at a fixed price of ") + page_monitoring.eur(1950),
          t("Updates en toestellen beheren met SCCM en Intune", "Updates and devices managed with SCCM and Intune"),
          t("Dashboards in SquaredUp, op maat van uw team", "SquaredUp dashboards tailored to your team"),
-         f'<a href="{c.url("vmware")}">' + t("Eigen VMware vSphere-management pack voor SCOM", "In-house VMware vSphere management pack for SCOM") + "</a>"],
+         t("Eigen management packs voor ", "In-house management packs for ") + f'<a href="{c.url("vmware")}">VMware</a>, <a href="{c.url("veeam")}">Veeam</a> '
+         + t("en", "and") + f' <a href="{c.url("cisco")}">Cisco</a>'],
         "",
         f'<a class="btn btn--primary btn--sm" href="{c.url("monitoring")}">{t("Monitoring met SCOM", "Monitoring with SCOM")} {icon("arrow-right", "arrow")}</a>'
         f'<a class="btn btn--secondary btn--sm" href="{c.url("sccm")}">SCCM &amp; Intune</a>')
