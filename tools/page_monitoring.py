@@ -28,8 +28,10 @@ def page_monitoring(c: b.Ctx) -> str:
          t("Best practices toepassen, alerting verbeteren en ruis wegwerken, zodat een melding betekent dat er iets moet gebeuren.",
            "Applying best practices, improving alerting and removing noise, so every alert actually matters.")),
         ("box", t("Maatwerk management packs", "Custom management packs"),
-         t("Eigen management packs, gebouwd in Visual Studio, voor componenten waarvoor geen management pack bestaat.",
-           "Custom management packs, built in Visual Studio, for components that have no management pack of their own.")),
+         t("Voor onderdelen zonder (goed) management pack: ik bouw het, test het in uw omgeving en houd het desgewenst actueel. "
+           f'<a href="#maatwerk">Meer over maatwerk</a>',
+           "For components without a (good) management pack: I build it, test it in your environment and, if you want, keep it up to date. "
+           f'<a href="#maatwerk">More about custom work</a>')),
         ("kanban", t("Dashboards met SquaredUp", "Dashboards with SquaredUp"),
          t("Interactieve dashboards op maat van elke doelgroep: van het operations-team tot het management.",
            "Interactive dashboards tailored to each audience: from the operations team to management.")),
@@ -153,6 +155,44 @@ def page_monitoring(c: b.Ctx) -> str:
       </span>
       <span class="more">{t("Bekijk het management pack", "View the management pack")} {icon('arrow-right')}</span>
     </a>
+  </div>
+</section>
+
+<section class="section" id="maatwerk" aria-labelledby="custom-title">
+  <div class="container split">
+    <div class="stack">
+      <span class="eyebrow">{t("Maatwerk", "Custom work")}</span>
+      <h2 id="custom-title">{t("Maatwerk management packs", "Custom management packs")}</h2>
+      <p class="lead">{t("Een applicatie, appliance of dienst zonder management pack, of met een pack dat vooral ruis geeft? Ik bouw een management pack dat bewaakt wat voor uw team telt, en houd het desgewenst actueel.",
+                         "An application, appliance or service without a management pack, or with one that mostly produces noise? I build a management pack that monitors what matters to your team, and keep it up to date if you want.")}</p>
+      <ol class="numbered">
+        <li>{t("Intake: welke onderdelen, welke storingen een alert moeten geven, en welke niet.", "Intake: which components, which failures should raise an alert, and which should not.")}</li>
+        <li>{t("Bouw in Visual Studio en test in uw omgeving.", "Build in Visual Studio and test in your environment.")}</li>
+        <li>{t("Ingebruikname en overdracht, met documentatie van monitors, drempels en overrides.", "Go-live and handover, with documentation of the monitors, thresholds and overrides.")}</li>
+        <li>{t("Optioneel: onderhoud per jaar.", "Optional: yearly maintenance.")}</li>
+      </ol>
+      <p class="supporting">{t("Zo bouw ik ook mijn eigen management packs voor", "This is also how I build my own management packs for")} <a href="{c.url('vmware')}">VMware</a>, <a href="{c.url('veeam')}">Veeam</a> {t("en", "and")} <a href="{c.url('cisco')}">Cisco</a>.</p>
+    </div>
+    <article class="card offer" data-reveal>
+      <span class="icon-tile">{icon('refresh')}</span>
+      <h3>{t("Onderhoud (optioneel)", "Maintenance (optional)")}</h3>
+      <p class="price-amount"><span>{t("Per jaar, prijs op aanvraag na de intake", "Per year, price on request after the intake")}</span></p>
+      <ul class="checklist">
+        <li>{icon('check-circle')}<span>{t("Aanpassingen wanneer de applicatie of SCOM een nieuwe versie krijgt", "Changes when the application or SCOM gets a new version")}</span></li>
+        <li>{icon('check-circle')}<span>{t("Bijsturen van monitors en drempels die te veel of te weinig melden", "Tuning monitors and thresholds that alert too much or too little")}</span></li>
+        <li>{icon('check-circle')}<span>{t("Nieuwe versies van het management pack", "New versions of the management pack")}</span></li>
+        <li>{icon('check-circle')}<span>{t("Support via e-mail", "Support by e-mail")}</span></li>
+      </ul>
+      <div class="offer-note">
+        <p><strong>{t("Stopt u met onderhoud?", "Stopping maintenance?")}</strong>
+        {t("Het management pack blijft werken met de laatste versie die u kreeg. Support via e-mail en nieuwe versies stoppen dan.",
+           "The management pack keeps working with the last version you received. Support by e-mail and new versions stop then.")}</p>
+        <p><strong>{t("Hergebruik.", "Reuse.")}</strong>
+        {t("Blijkt het management pack ook nuttig voor andere organisaties, dan mag ik het hergebruiken, zonder gegevens of namen uit uw omgeving. Verbeteringen die daaruit voortkomen, krijgt u met onderhoud ook.",
+           "If the management pack turns out to be useful for other organisations too, I may reuse it, without any data or names from your environment. Improvements that come out of that reach you as well, with maintenance.")}</p>
+      </div>
+      <div>{b.book_button("intro", t("Bespreek uw idee", "Discuss your idea"), "btn--primary")}</div>
+    </article>
   </div>
 </section>
 
