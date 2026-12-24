@@ -11,8 +11,10 @@ import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TEXT = {
-    "nl": ("IT-partner voor kmo's", "Odoo-implementatie<br>SCOM-monitoring<br>SCCM &amp; Intune<br>3D&#8209;printen", "Wevelgem, België"),
-    "en": ("IT partner for SMEs", "Odoo implementation<br>SCOM monitoring<br>SCCM &amp; Intune<br>3D printing", "Wevelgem, Belgium"),
+    "nl": ("Microsoft-infrastructuur <em>die gewoon werkt.</em>",
+           "SCOM-monitoring · SCCM &amp; Intune<br>Eigen management packs<br>Officiële Odoo Learning Partner", "Bert Pinoy · Wevelgem, België"),
+    "en": ("Microsoft infrastructure <em>that simply works.</em>",
+           "SCOM monitoring · SCCM &amp; Intune<br>In-house management packs<br>Official Odoo Learning Partner", "Bert Pinoy · Wevelgem, Belgium"),
 }
 
 
@@ -25,14 +27,15 @@ def html(lang: str) -> str:
 body{{width:1200px;height:630px;font-family:Figtree,sans-serif;background:#F6F5F3;color:#16181B;position:relative;overflow:hidden}}
 .bar{{position:absolute;left:0;top:0;bottom:0;width:24px;background:#F4783A}}
 .wrap{{position:absolute;inset:0 0 0 24px;padding:72px 88px;display:flex;flex-direction:column;justify-content:flex-end;gap:56px}}
-img{{position:absolute;right:88px;top:72px;width:330px;height:auto}}
-h1{{max-width:640px;font-size:76px;font-weight:700;letter-spacing:-0.02em;line-height:1.05}}
-p{{max-width:640px;font-size:30px;color:#4A4E55;margin-top:24px;line-height:1.35}}
+img{{position:absolute;right:88px;top:72px;width:300px;height:auto}}
+h1{{max-width:660px;font-size:72px;font-weight:700;letter-spacing:-0.02em;line-height:1.05}}
+h1 em{{font-style:normal;color:#C2501A}}
+p{{max-width:640px;font-size:29px;color:#4A4E55;margin-top:24px;line-height:1.35}}
 .foot{{display:flex;justify-content:space-between;font-size:26px;color:#4A4E55;border-top:2px solid #E2E0DC;padding-top:28px}}
 .foot b{{color:#C2501A;font-weight:600}}
 </style></head><body><div class="bar"></div><div class="wrap">
 <img src="{(a/'img/logo@2x.png').as_uri()}" alt="">
-<div style="margin-bottom:auto;margin-top:40px"><h1>{head}</h1><p>{line}</p></div>
+<div style="margin-bottom:auto;margin-top:24px"><h1>{head}</h1><p>{line}</p></div>
 <div class="foot"><span>{place}</span><b>www.bpitconsulting.be</b></div>
 </div></body></html>"""
 

@@ -354,7 +354,8 @@ def service_node(c: "Ctx", name: str, service_type: str, description: str, **ext
 
 def og_image_url(c: Ctx) -> str:
     """Absolute URL of the page's share image (1200x630)."""
-    return f"{SITE_URL}/assets/{c.og_image[0] if c.og_image else f'img/og-{c.lang}.png'}"
+    path = c.og_image[0] if c.og_image else f"img/og-{c.lang}.png"
+    return f"{SITE_URL}/assets/{path}?v={asset_hash(path)}"  # new URL when the image changes: share previews refresh
 
 
 def json_ld(c: Ctx, full_title: str, description: str, page_url: str) -> str:
@@ -421,7 +422,7 @@ def layout(c: Ctx, title: str, description: str, body: str) -> str:
 <meta property="og:image" content="{og_image_url(c)}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{e(c.og_image[1] if c.og_image else t("BP IT Consulting: Odoo, SCOM-monitoring, SCCM & Intune en 3D-printen", "BP IT Consulting: Odoo, SCOM monitoring, SCCM & Intune and 3D printing"))}">
+<meta property="og:image:alt" content="{e(c.og_image[1] if c.og_image else t("BP IT Consulting: Microsoft-infrastructuur die gewoon werkt. SCOM-monitoring, SCCM & Intune, eigen management packs en officiële Odoo Learning Partner", "BP IT Consulting: Microsoft infrastructure that simply works. SCOM monitoring, SCCM & Intune, in-house management packs and official Odoo Learning Partner"))}">
 <meta property="og:locale" content="{'nl_BE' if c.lang == 'nl' else 'en_GB'}">
 <meta property="og:locale:alternate" content="{'en_GB' if c.lang == 'nl' else 'nl_BE'}">
 <meta name="twitter:card" content="summary_large_image">
