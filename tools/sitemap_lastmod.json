@@ -1,7 +1,7 @@
 {
  "https://www.bpitconsulting.be/": {
-  "hash": "5faa9355f749382b",
-  "date": "2026-12-22"
+  "hash": "61895d776f1bdf9f",
+  "date": "2026-12-24"
  },
  "https://www.bpitconsulting.be/odoo/": {
   "hash": "265dbf0612814203",
@@ -52,24 +52,32 @@
   "date": "2026-12-22"
  },
  "https://www.bpitconsulting.be/blog/": {
-  "hash": "073c9e879c2bc94e",
-  "date": "2026-12-18"
+  "hash": "0c48220b30038bea",
+  "date": "2026-12-24"
  },
  "https://www.bpitconsulting.be/blog/scom-4/": {
-  "hash": "fe77dc70d8c66c5f",
-  "date": "2026-12-18"
+  "hash": "d2e2a4a857567b80",
+  "date": "2026-12-24"
  },
  "https://www.bpitconsulting.be/blog/squaredup-5/": {
-  "hash": "e7b2bd1762b78841",
-  "date": "2026-12-18"
+  "hash": "64cae71ff44e4332",
+  "date": "2026-12-24"
  },
  "https://www.bpitconsulting.be/blog/odoo-6/": {
-  "hash": "752ae662c428f829",
-  "date": "2026-12-18"
+  "hash": "44cbd8e020edfafd",
+  "date": "2026-12-24"
  },
  "https://www.bpitconsulting.be/blog/zabbix-7/": {
-  "hash": "fdc78d7688003fc5",
-  "date": "2026-12-18"
+  "hash": "6a9189ac97271d9d",
+  "date": "2026-12-24"
+ },
+ "https://www.bpitconsulting.be/blog/home-assistant-8/": {
+  "hash": "df3bb00a349efa52",
+  "date": "2026-12-24"
+ },
+ "https://www.bpitconsulting.be/blog/home-assistant-8/home-assistant-energie-thuis-13/": {
+  "hash": "07ae8c5e62e15805",
+  "date": "2026-12-24"
  },
  "https://www.bpitconsulting.be/blog/squaredup-5/iis-lekken-december-patchcompliance-squaredup-12/": {
   "hash": "2217659a30b2a10c",
@@ -84,12 +92,12 @@
   "date": "2026-12-18"
  },
  "https://www.bpitconsulting.be/blog/odoo-6/bp-it-consulting-is-een-odoo-learning-partner-9/": {
-  "hash": "13d0173110872157",
-  "date": "2026-12-18"
+  "hash": "bf8b470bcc7a1d6a",
+  "date": "2026-12-24"
  },
  "https://www.bpitconsulting.be/en/": {
-  "hash": "c4bb0ecbbe76c7e6",
-  "date": "2026-12-22"
+  "hash": "3951396008edbf07",
+  "date": "2026-12-24"
  },
  "https://www.bpitconsulting.be/en/odoo/": {
   "hash": "3c47c3ab69ba0d28",
@@ -140,24 +148,28 @@
   "date": "2026-12-22"
  },
  "https://www.bpitconsulting.be/en/blog/": {
-  "hash": "c95a0b38f694243e",
-  "date": "2026-12-18"
+  "hash": "5406fb38514d835c",
+  "date": "2026-12-24"
  },
  "https://www.bpitconsulting.be/en/blog/scom-4/": {
-  "hash": "d61c17b52ee5c441",
-  "date": "2026-12-18"
+  "hash": "69262dbcfa553979",
+  "date": "2026-12-24"
  },
  "https://www.bpitconsulting.be/en/blog/squaredup-5/": {
-  "hash": "cb30c8cd3dbb4793",
-  "date": "2026-12-18"
+  "hash": "d23e4fe3cbe7d306",
+  "date": "2026-12-24"
  },
  "https://www.bpitconsulting.be/en/blog/odoo-6/": {
-  "hash": "afb4f1d736d934f8",
-  "date": "2026-12-18"
+  "hash": "8a447b92153fc1f3",
+  "date": "2026-12-24"
  },
  "https://www.bpitconsulting.be/en/blog/zabbix-7/": {
-  "hash": "ecb0d3c944c06928",
-  "date": "2026-12-18"
+  "hash": "ea5ffdfc4651d52e",
+  "date": "2026-12-24"
+ },
+ "https://www.bpitconsulting.be/en/blog/home-assistant-8/": {
+  "hash": "35d77b4bc62a4f33",
+  "date": "2026-12-24"
  },
  "https://www.bpitconsulting.be/en/blog/squaredup-5/iis-lekken-december-patchcompliance-squaredup-12/": {
   "hash": "d03d6dd1d7631c1a",

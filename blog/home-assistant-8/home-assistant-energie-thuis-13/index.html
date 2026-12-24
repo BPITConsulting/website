@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="nl-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Energie thuis onder controle met Home Assistant: zon, batterijen, boiler en capaciteitstarief</title>
+<meta name="description" content="Zonnepanelen, thuisbatterijen, een boiler en een laadpaal in één Home Assistant: wat elk toestel kost, of de batterijen renderen, de boiler op zonne-overschot en een waarschuwing voor het capaciteitstarief.">
+<meta name="theme-color" content="#F6F5F3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141518" media="(prefers-color-scheme: dark)">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="BP IT Consulting">
+<meta property="og:title" content="Energie thuis onder controle met Home Assistant: zon, batterijen, boiler en capaciteitstarief">
+<meta property="og:description" content="Zonnepanelen, thuisbatterijen, een boiler en een laadpaal in één Home Assistant: wat elk toestel kost, of de batterijen renderen, de boiler op zonne-overschot en een waarschuwing voor het capaciteitstarief.">
+<meta property="og:url" content="https://www.bpitconsulting.be/blog/home-assistant-8/home-assistant-energie-thuis-13/">
+<meta property="og:image" content="https://www.bpitconsulting.be/assets/img/og-nl.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="BP IT Consulting: Odoo, SCOM-monitoring, SCCM &amp; Intune en 3D-printen">
+<meta property="og:locale" content="nl_BE">
+<meta property="og:locale:alternate" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://www.bpitconsulting.be/blog/home-assistant-8/home-assistant-energie-thuis-13/">
+<link rel="icon" href="../../../assets/img/favicon.png?v=6faf3733d2" type="image/png">
+<link rel="apple-touch-icon" href="../../../assets/img/apple-touch-icon.png?v=efde02ba84">
+<link rel="preload" href="../../../assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/css/tokens.css?v=36dbb2f238">
+<link rel="stylesheet" href="../../../assets/css/site.css?v=8d156fa225">
+<script>try{var m=localStorage.getItem("bpit-theme");if(m)document.documentElement.dataset.theme=m}catch(_){}</script>
+<script src="../../../assets/js/site.js?v=1eb28d7f49" defer></script>
+<script async src="https://plausible.io/js/pa-h3RH0-Z1JlqJ1YJIdvRC6.js"></script>
+<script>window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};plausible.init()</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProfessionalService", "@id": "https://www.bpitconsulting.be/#org", "name": "BP IT Consulting", "url": "https://www.bpitconsulting.be/", "logo": {"@type": "ImageObject", "url": "https://www.bpitconsulting.be/assets/img/logo-original.jpg"}, "image": "https://www.bpitconsulting.be/assets/img/og-nl.png", "description": "IT-consultancy in Wevelgem: Microsoft System Center (monitoring met SCOM, endpointbeheer met SCCM en Intune), Windows-infrastructuur, Odoo-implementatie, en 3D-printen op aanvraag.", "email": "hello@bpitconsulting.be", "telephone": "+32491621266", "vatID": "BE0731635861", "address": {"@type": "PostalAddress", "streetAddress": "Menenstraat 413", "postalCode": "8560", "addressLocality": "Wevelgem", "addressRegion": "West-Vlaanderen", "addressCountry": "BE"}, "areaServed": {"@type": "Country", "name": "Belgium"}, "priceRange": "€€", "founder": {"@id": "https://www.bpitconsulting.be/#bert"}, "sameAs": ["https://www.linkedin.com/in/pinoyb/", "https://github.com/BPITConsulting"], "knowsAbout": ["Odoo", "ERP", "Peppol e-invoicing", "System Center Operations Manager (SCOM)", "Microsoft Configuration Manager (SCCM)", "Microsoft Intune", "SquaredUp", "VMware vSphere monitoring", "Windows Server", "3D printing"]}, {"@type": "WebSite", "@id": "https://www.bpitconsulting.be/#website", "url": "https://www.bpitconsulting.be/", "name": "BP IT Consulting", "inLanguage": ["nl-BE", "en"], "publisher": {"@id": "https://www.bpitconsulting.be/#org"}}, {"@type": "Person", "@id": "https://www.bpitconsulting.be/#bert", "name": "Bert Pinoy", "sameAs": ["https://www.linkedin.com/in/pinoyb/"]}, {"@type": "WebPage", "@id": "https://www.bpitconsulting.be/blog/home-assistant-8/home-assistant-energie-thuis-13/#webpage", "url": "https://www.bpitconsulting.be/blog/home-assistant-8/home-assistant-energie-thuis-13/", "name": "Energie thuis onder controle met Home Assistant: zon, batterijen, boiler en capaciteitstarief", "description": "Zonnepanelen, thuisbatterijen, een boiler en een laadpaal in één Home Assistant: wat elk toestel kost, of de batterijen renderen, de boiler op zonne-overschot en een waarschuwing voor het capaciteitstarief.", "inLanguage": "nl-BE", "isPartOf": {"@id": "https://www.bpitconsulting.be/#website"}, "publisher": {"@id": "https://www.bpitconsulting.be/#org"}, "primaryImageOfPage": "https://www.bpitconsulting.be/assets/img/og-nl.png", "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "item": "https://www.bpitconsulting.be/", "name": "Start"}, {"@type": "ListItem", "position": 2, "item": "https://www.bpitconsulting.be/blog/", "name": "Blog"}, {"@type": "ListItem", "position": 3, "item": "https://www.bpitconsulting.be/blog/home-assistant-8/", "name": "Home Assistant"}, {"@type": "ListItem", "position": 4, "item": "https://www.bpitconsulting.be/blog/home-assistant-8/home-assistant-energie-thuis-13/", "name": "Energie thuis onder controle met Home Assistant: zon, batterijen, boiler en capaciteitstarief"}]}}, {"@type": "BlogPosting", "@id": "https://www.bpitconsulting.be/blog/home-assistant-8/home-assistant-energie-thuis-13/#post", "headline": "Energie thuis onder controle met Home Assistant: zon, batterijen, boiler en capaciteitstarief", "description": "Zonnepanelen, thuisbatterijen, een boiler en een laadpaal in één Home Assistant: wat elk toestel kost, of de batterijen renderen, de boiler op zonne-overschot en een waarschuwing voor het capaciteitstarief.", "inLanguage": "nl-BE", "url": "https://www.bpitconsulting.be/blog/home-assistant-8/home-assistant-energie-thuis-13/", "mainEntityOfPage": {"@id": "https://www.bpitconsulting.be/blog/home-assistant-8/home-assistant-energie-thuis-13/#webpage"}, "image": "https://www.bpitconsulting.be/assets/img/og-nl.png", "author": {"@id": "https://www.bpitconsulting.be/#bert"}, "publisher": {"@id": "https://www.bpitconsulting.be/#org"}, "about": "Home Assistant", "datePublished": "2026-12-24"}]}</script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Ga naar de inhoud</a>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="../../../" aria-label="BP IT Consulting, naar de startpagina">
+      <img class="logo logo--light" src="../../../assets/img/logo.png?v=0cbea13b97" srcset="../../../assets/img/logo@2x.png?v=12639f55d5 2x" alt="BP IT Consulting" width="72" height="72"><img class="logo logo--dark" src="../../../assets/img/logo-dark.png?v=3818010cc6" srcset="../../../assets/img/logo-dark@2x.png?v=0dacbcd407 2x" alt="BP IT Consulting" width="72" height="72">
+    </a>
+    <nav class="nav" id="site-nav" aria-label="Hoofdmenu">
+      <a class="nav-link" href="../../../monitoring/">Monitoring</a><a class="nav-link" href="../../../sccm-intune/">SCCM &amp; Intune</a><a class="nav-link" href="../../../odoo/">Odoo</a><a class="nav-link" href="../../../blog/">Blog</a><a class="nav-link" href="../../../faq/">FAQ</a><a class="nav-link" href="../../../over-ons/">Over mij</a><a class="nav-link" href="../../../contact/">Contact</a>
+      <a class="btn btn--primary nav-cta" href="../../../contact/">Neem contact op</a>
+    </nav>
+    <div class="header-actions">
+      <a class="lang-switch" href="../../../en/blog/home-assistant-8/home-assistant-energie-thuis-13/" hreflang="en" lang="en"
+         aria-label="EN: Read this page in English">EN</a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false"
+        data-label-dark="Donkere modus inschakelen"
+        data-label-light="Lichte modus inschakelen"
+        aria-label="Kleurmodus wisselen">
+        <span class="theme-icon-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span><span class="theme-icon-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-14.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>
+      </button>
+      <button class="icon-btn menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-nav"
+        aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <a class="btn btn--primary btn--sm header-cta" href="../../../contact/">Neem contact op</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<article class="section post" style="padding-top: var(--spacing-12)">
+  <div class="container post-layout">
+    <div class="post-main">
+      <p class="breadcrumb"><a href="../../../blog/">Blog</a> / <a href="../../../blog/home-assistant-8/">Home Assistant</a></p>
+      <h1 lang="nl">Energie thuis onder controle met Home Assistant: zon, batterijen, boiler en capaciteitstarief</h1>
+      <p class="post-byline supporting">Bert Pinoy · BP IT Consulting · <time datetime="2026-12-24">24 december 2026</time></p>
+      <div class="prose post-body" lang="nl"><p>Thuis heb ik zonnepanelen, twee thuisbatterijen, een elektrische boiler, een laadpaal en een digitale meter. Elk toestel heeft zijn eigen app, en geen enkele app vertelt me wat ik eigenlijk wil weten: wat kost elk toestel, renderen de batterijen, en wanneer laat ik de boiler best opwarmen? Daarom bracht ik alles samen in Home Assistant. In dit artikel beschrijf ik wat ik bouwde en wat ik onderweg leerde.</p>
+<h2>De bouwstenen</h2>
+<p>Home Assistant draait bij mij als Home Assistant OS op een eigen toestel in huis. De gegevens komen zoveel mogelijk lokaal binnen, zonder omweg via de cloud:</p>
+<ul>
+<li><strong>Zonnepanelen</strong>: de omvormer wordt rechtstreeks uitgelezen. De maandopbrengsten van de voorbije jaren importeerde ik uit het portaal van de fabrikant, zodat ik jaren kan vergelijken.</li>
+<li><strong>Digitale meter</strong>: een P1-dongle van HomeWizard geeft afname, injectie en het kwartiervermogen voor het capaciteitstarief.</li>
+<li><strong>Toestellen</strong>: slimme stopcontacten van HomeWizard meten en schakelen de boiler, de pc en de 3D-printer. Twee plug-in-thuisbatterijen hangen ook aan zo'n stopcontact.</li>
+<li><strong>Prijzen en voorspelling</strong>: de day-ahead-prijzen van Nord Pool en een zonnevoorspelling per dag.</li>
+</ul>
+<p>Er zijn drie dashboards: een tablet aan de muur, een groot scherm in mijn bureau en een eenvoudig dashboard op mijn iPhone met enkel de knoppen. De volledige configuratie, ook de dashboards, staat in YAML in een Git-repository. Zo heb ik versiebeheer en kan ik elke wijziging terugdraaien.</p>
+</p><figure class="post-figure"><a href="../../../assets/img/blog/home-assistant-energie-thuis-13/overzicht.webp?v=9885b37520" data-lightbox><img src="../../../assets/img/blog/home-assistant-energie-thuis-13/overzicht.webp?v=9885b37520" alt="Home Assistant-dashboard met de energiestroom tussen zon, net, batterij en huis, het verbruik van vandaag en het capaciteitstarief" width="985" height="500" loading="lazy"></a></figure><p>
+<h2>Renderen de thuisbatterijen?</h2>
+<p>Het eerste wat ik wilde weten, was of de batterijen hun geld waard zijn. Het stopcontact meet elke kWh die erin gaat en eruit komt. Daarmee rekent Home Assistant het rendement uit, en ook wat de batterijen opbrengen aan de tarieven van mijn contract.</p>
+<p>Het resultaat: van elke kWh die ik laad, komt 70 à 80 % terug. De rest gaat verloren in de omvormer en aan stand-by. In de winter laden ze bovendien nauwelijks, omdat er dan weinig overschot is. Daaruit volgt ook dat het met een contract met één vaste prijs geen zin heeft om de batterijen 's nachts uit het net te laden. U betaalt dan voor elke kWh die u terugkrijgt 25 à 40 % meer dan wanneer u die stroom gewoon rechtstreeks van het net zou nemen. Met een dynamisch contract, waarbij de prijs per kwartier verschilt, kan dat wel anders uitvallen.</p>
+<p>Op dezelfde pagina staan het zelfverbruik en de zelfvoorziening, en de opbrengst van de zonnepanelen per maand, voor elk jaar sinds de installatie.</p>
+</p><figure class="post-figure"><a href="../../../assets/img/blog/home-assistant-energie-thuis-13/batterijen.webp?v=02f1457d73" data-lightbox><img src="../../../assets/img/blog/home-assistant-energie-thuis-13/batterijen.webp?v=02f1457d73" alt="Dashboard met het rendement en de waarde van de thuisbatterijen, zelfverbruik en zelfvoorziening, en de zonne-opbrengst per maand voor elk jaar" width="2000" height="1190" loading="lazy"></a></figure><p>
+<h2>Wat kost elk toestel, ook in stand-by?</h2>
+<p>Home Assistant bewaart van elke vermogenssensor een gemiddelde per uur en per vijf minuten. Met één SQL-query op die statistieken bereken ik voor elk toestel het verbruik deze maand, vorige maand en de voorbije 30 dagen, maal de all-in-prijs per kWh. Het sluimerverbruik is het tiende percentiel van de vijfminutenwaarden over een week: het niveau waar een toestel bijna altijd minstens op zit.</p>
+<p>Wat niet apart gemeten wordt, komt in "Rest van het huis". Een nieuw slim stopcontact verschijnt vanzelf in de tabel, zonder dat ik iets moet aanpassen. Een vaststelling die me verraste: het hele huis verbruikt in rust ongeveer 90 W. Dat lijkt weinig, maar over een jaar is het bijna 800 kWh.</p>
+</p><figure class="post-figure"><a href="../../../assets/img/blog/home-assistant-energie-thuis-13/apparaten.webp?v=41ad2e9614" data-lightbox><img src="../../../assets/img/blog/home-assistant-energie-thuis-13/apparaten.webp?v=41ad2e9614" alt="Tabel met de kost per apparaat en het sluimerverbruik, en een grafiek met het verbruik per apparaat per dag" width="2000" height="1095" loading="lazy"></a></figure><p>
+<h2>De boiler op zonne-overschot</h2>
+<p>De boiler (150 liter, 1 800 W) heeft geen eigen sturing. Wel een thermostaat: als het water warm is, trekt hij geen stroom meer. Een slim stopcontact beslist dus alleen <em>wanneer</em> hij mag opwarmen. Daarvoor bouwde ik een eenvoudig dagschema:</p>
+<ul>
+<li><strong>22:00–05:00</strong>: uit, om geen nachtelijke pieken te hebben.</li>
+<li><strong>05:00–07:00</strong>: aan, zodat er 's ochtends warm water is.</li>
+<li><strong>07:00–14:00</strong>: alleen aan als er genoeg zonne-overschot is. Het overschot is wat naar het net gaat plus wat de batterijen op dat moment laden. Zonnestroom in de boiler gebruik ik volledig nuttig; in de batterijen gaat een deel verloren.</li>
+<li><strong>Vanaf 14:00</strong>: aan tot hij één keer op temperatuur is, ook zonder zon, zodat er 's avonds warm water is. Daarna uit tot 05:00.</li>
+</ul>
+<p>Om te weten wanneer de boiler op temperatuur is, kijk ik naar het stopcontact: staat het aan en trekt de boiler tien minuten lang minder dan 50 W, dan is de thermostaat afgeslagen. Daarnaast is er een knop "Nu opwarmen" voor uitzonderingen. Op een aparte pagina staat het hele schema, met wat de boiler vandaag effectief deed, zodat ik later nog weet hoe het in elkaar zit.</p>
+</p><figure class="post-figure"><a href="../../../assets/img/blog/home-assistant-energie-thuis-13/boiler.webp?v=f387b1ca14" data-lightbox><img src="../../../assets/img/blog/home-assistant-energie-thuis-13/boiler.webp?v=f387b1ca14" alt="Pagina met het dagschema van de boiler per modus, de uitleg van de sturing, een tijdlijn van de laatste 24 uur en de instellingen" width="2000" height="1233" loading="lazy"></a></figure><p>
+<h2>Een waarschuwing voor het capaciteitstarief</h2>
+<p>In Vlaanderen betaalt u netkosten op uw hoogste kwartier van de maand, met een minimum van 2,5 kW. De digitale meter geeft het gemiddelde van het lopende kwartier. Elke tien seconden rekent Home Assistant uit waar het kwartier zal eindigen als het huis blijft verbruiken wat het nu verbruikt: het gemiddelde tot nu, aangevuld met het huidige vermogen voor de resterende minuten.</p>
+<p>Komt die prognose boven de piek van deze maand, dan krijg ik een melding op mijn iPhone met de grote verbruikers die op dat moment aanstaan, zolang er nog minstens drie minuten over zijn. Warmt de boiler op dat moment op, dan pauzeert Home Assistant hem tot het volgende kwartier, maximaal vier kwartieren per dag. Een tabel toont de piek per maand en wat het gemiddelde u per jaar kost.</p>
+<h2>Een dynamisch contract simuleren</h2>
+<p>Mijn huidige contract heeft een vaste prijs, maar voor de elektrische wagen kan een dynamisch contract interessant zijn. Daarom houdt Home Assistant per laadbeurt bij wat die gekost heeft met mijn huidige contract, wat ze gekost zou hebben met een dynamisch contract op hetzelfde moment, en wat ze gekost zou hebben als de wagen in de goedkoopste kwartieren tot het vertrek geladen had. Na een paar maanden weet ik zo op basis van mijn eigen laadgedrag of een overstap iets oplevert.</p>
+<h2>Veilig thuis en onderweg</h2>
+<p>De tablet aan de muur meldt zich zonder wachtwoord aan, maar alleen vanaf zijn eigen IP-adres in het thuisnetwerk. Op dat dashboard staat daarom niets wat de wagen kan ontgrendelen of een alarm kan uitschakelen. Mijn eigen account heeft tweestapsverificatie. Van buitenaf bereik ik Home Assistant via Tailscale, zonder dat er een poort openstaat naar het internet.</p>
+<h2>Wat ik onderweg leerde</h2>
+<ul>
+<li><strong>Geen <code>initial</code> op helpers.</strong> Een helper met <code>initial</code> springt bij elke herstart terug naar die waarde. Een standaardwaarde zet ik daarom met een automatisering bij het opstarten, alleen als de helper nog leeg is.</li>
+<li><strong>Statistieken vragen een <code>state_class</code>.</strong> De maandpiek van de meter had er geen, en dan bewaart Home Assistant geen langetermijnstatistieken. Een eigen template-sensor met <code>state_class: measurement</code> lost dat op.</li>
+<li><strong>Detecteer toestanden robuust.</strong> Mijn eerste versie keek of het stopcontact al tien minuten aanstond. Na een herstart of een korte onderbreking begon die tijd opnieuw. Een sensor met <code>delay_on</code> op het vermogen werkt wel betrouwbaar.</li>
+<li><strong>Uitleg op het dashboard zelf.</strong> Een tooltip werkt niet in de markdown-kaart van Home Assistant. Een inklapbaar <code>&lt;details&gt;</code>-blok wel: de uitleg is er als u ze nodig hebt, en neemt geen plaats in als u ze niet nodig hebt.</li>
+</ul>
+<h2>Hoe ik het bouwde</h2>
+<p>Ik werkte met Claude Code, een AI-assistent die rechtstreeks in de Git-repository werkt. Ik beschreef wat ik wilde, de assistent schreef de YAML, de SQL-query's en de dashboards, en ik testte elke stap in Home Assistant en stuurde screenshots en traces terug als iets niet klopte. De beslissingen bleven bij mij: wat ik wilde meten, wat veilig op de tablet mag, en wanneer de boiler mag opwarmen. Zo ging het veel sneller dan alles zelf uit te zoeken, en de volledige geschiedenis van elke wijziging staat in Git.</p>
+<p>Op het lijstje staan nog een jaarprognose tegenover de voorschotfacturen en de vergelijking met vorig jaar. En als ik ooit overstap naar een dynamisch contract, laat ik de batterijen en de boiler meesturen op de spotprijs.</p></div>
+    </div>
+    <aside class="post-aside">
+      <div class="card">
+        <h2 style="font-size: var(--font-size-lg)">Meer eigen projecten</h2>
+        <p>Naast mijn werk voor klanten bouw ik ook eigen projecten.</p>
+        <a class="btn btn--primary btn--sm" href="../../../projecten/">Meer info <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      </div>
+    </aside>
+  </div>
+</article>
+<section class="section section--muted" aria-labelledby="more-title">
+  <div class="container stack" style="--stack-gap: var(--spacing-6)">
+    <h2 id="more-title">Meer artikels</h2>
+    <div class="post-list"><a class="post-row" href="../../../blog/squaredup-5/iis-lekken-december-patchcompliance-squaredup-12/"><span class="post-row__meta"><span class="tag">SquaredUp</span><span class="supporting"><time datetime="2026-12-16">16 december 2026</time></span></span><span class="post-row__text"><b lang="nl">Kritieke IIS-lekken in december: patch-compliance opvolgen met SquaredUp</b><span lang="nl">Op dinsdag 8 december bracht Microsoft zijn maandelijkse beveiligingsupdates uit. Nog geen dag later werd een van de lekken in IIS al op grote schaal misbruikt. Dan wil…</span></span><span class="post-row__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a><a class="post-row" href="../../../blog/zabbix-7/zabbix-eigen-apps-bewaken-11/"><span class="post-row__meta"><span class="tag">Zabbix</span><span class="supporting"><time datetime="2026-12-15">15 december 2026</time></span></span><span class="post-row__text"><b lang="nl">Zo bewaak ik mijn eigen apps met Zabbix</b><span lang="nl">Mijn eigen projecten draaien niet op Windows, dus bewaak ik ze met Zabbix: een webapp op Linux, een serverloze app op Firebase en Odoo-servers.</span></span><span class="post-row__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a><a class="post-row" href="../../../blog/scom-4/scom-2019-naar-scom-2025-migratie-10/"><span class="post-row__meta"><span class="tag">SCOM</span><span class="supporting"><time datetime="2026-12-15">15 december 2026</time></span></span><span class="post-row__text"><b lang="nl">Van SCOM 2019 naar SCOM 2025: aanpak van een side-by-side migratie</b><span lang="nl">Onlangs begeleidde ik een migratie van System Center Operations Manager 2019 naar SCOM 2025. Een in-place upgrade over twee versies heen is niet mogelijk, en de…</span></span><span class="post-row__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a></div>
+    <div><a class="btn btn--secondary" href="../../../blog/">Alle artikels <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand brand--footer" href="../../../" aria-label="BP IT Consulting"><img class="logo logo--light" src="../../../assets/img/logo.png?v=0cbea13b97" srcset="../../../assets/img/logo@2x.png?v=12639f55d5 2x" alt="BP IT Consulting" width="72" height="72"><img class="logo logo--dark" src="../../../assets/img/logo-dark.png?v=3818010cc6" srcset="../../../assets/img/logo-dark@2x.png?v=0dacbcd407 2x" alt="BP IT Consulting" width="72" height="72"></a>
+        <p>Stabiele IT, slimme processen, één aanspreekpunt.</p>
+      </div>
+      <div>
+        <h2>Diensten</h2>
+        <ul>
+          <li><a href="../../../monitoring/">Monitoring met SCOM</a></li>
+          <li><a href="../../../sccm-intune/">Endpointbeheer (SCCM & Intune)</a></li>
+          <li><a href="../../../vmware-scom-management-pack/">VMware-management pack</a></li>
+          <li><a href="../../../veeam-scom-management-pack/">Veeam-management pack</a></li>
+          <li><a href="../../../cisco-catalyst-scom-management-pack/">Cisco-management pack</a></li>
+          <li><a href="../../../odoo/">Odoo-implementatie</a></li>
+          <li><a href="../../../odoo/#hosting">Hosting & licenties</a></li>
+          <li><a href="../../../faq/#support">Support & SLA</a></li>
+          <li><a href="../../../3d-printen/">3D-printen</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Bedrijf</h2>
+        <ul>
+          <li><a href="../../../over-ons/">Over mij</a></li>
+          <li><a href="../../../#clients">Klanten</a></li>
+          <li><a href="../../../blog/">Blog</a></li>
+          <li><a href="../../../projecten/">Eigen projecten</a></li>
+          <li><a href="../../../faq/">FAQ</a></li>
+          <li><a href="../../../contact/">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="mailto:hello@bpitconsulting.be">hello@bpitconsulting.be</a></li>
+          <li><a href="tel:+32491621266">+32 491 62 12 66</a></li>
+          <li><a href="https://www.openstreetmap.org/search?query=Menenstraat%20413%2C%208560%20Wevelgem" rel="noopener" target="_blank">Menenstraat 413<br>8560 Wevelgem</a></li>
+          <li><span class="text-secondary">BTW BE0731.635.861</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 BP IT Consulting</span>
+      <span>Deze website gebruikt geen cookies en volgt u niet. · <a href="../../../privacy/">Privacyverklaring</a></span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
