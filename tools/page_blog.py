@@ -27,6 +27,7 @@ CATEGORIES = {
     "squaredup-5": ("SquaredUp", "monitoring"),
     "odoo-6": ("Odoo", "odoo"),
     "zabbix-7": ("Zabbix", "monitoring"),
+    "home-assistant-8": ("Home Assistant", "projects"),
 }
 
 
@@ -164,7 +165,9 @@ def page_category(c) -> str:
                              "dashboards in SquaredUp, including update data from SCCM"),
               "Odoo": t("Odoo, het alles-in-één ERP voor kmo's", "Odoo, the all-in-one ERP for SMEs"),
               "Zabbix": t("monitoring met Zabbix voor Linux-servers, Odoo en webapplicaties",
-                          "monitoring with Zabbix for Linux servers, Odoo and web applications")}
+                          "monitoring with Zabbix for Linux servers, Odoo and web applications"),
+              "Home Assistant": t("Home Assistant: energie, zonnepanelen en automatisering thuis",
+                                  "Home Assistant: energy, solar panels and home automation")}
     return b.layout(c, t(f"{name}-artikels en tips", f"{name} articles and tips"),
                     t(f"Blogartikels van BP IT Consulting over {topics[name]}. Praktische tips uit echte projecten.",
                       f"Blog articles from BP IT Consulting about {topics[name]}. Practical tips from real projects."), body)
@@ -190,6 +193,10 @@ def page_post(c) -> str:
         aside_title = t("Hulp nodig met monitoring?", "Need help with monitoring?")
         aside_text = t("Met SCOM voor Windows, of met Zabbix voor Linux, Odoo en webapplicaties.",
                        "With SCOM for Windows, or with Zabbix for Linux, Odoo and web applications.")
+    elif p["category"] == "home-assistant-8":
+        aside_title = t("Meer eigen projecten", "More of my own projects")
+        aside_text = t("Naast mijn werk voor klanten bouw ik ook eigen projecten.",
+                       "Besides my work for clients, I also build projects of my own.")
     elif related == "monitoring":
         aside_title = t("Hulp nodig met SCOM?", "Need help with SCOM?")
         aside_text = t("Van healthcheck tot maatwerk management packs en SquaredUp-dashboards.",
