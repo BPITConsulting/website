@@ -96,7 +96,7 @@
   "date": "2026-12-24"
  },
  "https://www.bpitconsulting.be/en/": {
-  "hash": "3951396008edbf07",
+  "hash": "817d1b9514f38544",
   "date": "2026-12-24"
  },
  "https://www.bpitconsulting.be/en/odoo/": {
@@ -148,7 +148,7 @@
   "date": "2026-12-22"
  },
  "https://www.bpitconsulting.be/en/blog/": {
-  "hash": "5406fb38514d835c",
+  "hash": "2bb5f8b8c75e04dc",
   "date": "2026-12-24"
  },
  "https://www.bpitconsulting.be/en/blog/scom-4/": {
@@ -168,7 +168,11 @@
   "date": "2026-12-24"
  },
  "https://www.bpitconsulting.be/en/blog/home-assistant-8/": {
-  "hash": "35d77b4bc62a4f33",
+  "hash": "d385c6e08b067d24",
+  "date": "2026-12-24"
+ },
+ "https://www.bpitconsulting.be/en/blog/home-assistant-8/home-assistant-energie-thuis-13/": {
+  "hash": "ae5858d14c40be75",
   "date": "2026-12-24"
  },
  "https://www.bpitconsulting.be/en/blog/squaredup-5/iis-lekken-december-patchcompliance-squaredup-12/": {
